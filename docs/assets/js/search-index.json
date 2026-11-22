@@ -1,5 +1,11 @@
 [
   {
+    "title": "讓 Claude 連接 NotebookLM 官方 MCP：五步設定與功能限制 - Hermes Docs",
+    "url": "videos/claude-notebooklm-mcp-setup.html",
+    "date": "2026-11-22 06:44",
+    "content": "讓 Claude 連接 NotebookLM 官方 MCP：五步設定與功能限制 - Hermes Docs 返回首頁 讓 Claude 連接 NotebookLM 官方 MCP：五步設定與功能限制 發布時間：2026-11-22 14:44 🌙 YouTube 影片重點整理 讓 Claude 連接 NotebookLM 官方 MCP：五步設定與功能限制 📺 Jerry_AI 工具X實作X新知 ⏱ 01:54 🗓 2026-11-22 🌐 zh-Hant 🔗 https://youtube.com/shorts/Jtai7w6d4hk?si=9vVo33o1asOT40QP 影片示範將 Claude 網頁版接上 Google Gemini Notebook（NotebookLM）的官方 MCP。連接後可由 Claude 管理筆記本與來源；影片以五個設定步驟說明接法，並交代目前預覽版的支援範圍與限制。 01 連接後可做什麼 00:16 影片把 Gemini Notebook 說明為大家熟悉的 NotebookLM ，並將 MCP 比喻成讓 AI 使用外部工具的「萬用插座」。 接上後，Cla"
+  },
+  {
     "title": "AI 寫的程式怎麼驗證！2 分鐘看懂 Claude Code 的驗證訣竅 - Hermes Docs",
     "url": "videos/claude-code-verification.html",
     "date": "2026-11-17 23:48",
