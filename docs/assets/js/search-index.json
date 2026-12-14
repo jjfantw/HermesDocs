@@ -1,5 +1,11 @@
 [
   {
+    "title": "PDF 轉 Markdown：供 Agent 批量閱讀資料的本地工具 - Hermes Docs",
+    "url": "videos/pdf-to-markdown-agent.html",
+    "date": "2026-12-14 11:45",
+    "content": "PDF 轉 Markdown：供 Agent 批量閱讀資料的本地工具 - Hermes Docs 返回首頁 PDF 轉 Markdown：供 Agent 批量閱讀資料的本地工具 發布時間：2026-12-14 19:45 🌙 YouTube 影片重點整理 PDF 轉 Markdown：供 Agent 批量閱讀資料的本地工具 📺 qingqing wang ⏱ 0:45 🗓 2026-11-04 🌐 en 🔗 https://youtube.com/shorts/CLjiaHyrot0?si=yWL4dVOhxVrjUo3F 影片介紹一款為 Agent 資料清理設計的開源 PDF 解析工具。它先辨識 PDF 類型；對文字型 PDF 可直接轉成保留原始結構的 Markdown，讓 Agent 免經 OCR 即可讀取。影片並稱其核心以 Rust 撰寫、不依賴大型模型或雲端上傳，能在瀏覽器直接執行。 01 先辨識 PDF 類型，再決定解析路徑 0:06 影片稱工具會先將 PDF 區分為文字型、掃描型、圖像型或混合型，辨識耗時約 20 毫秒。這個分類步驟是後續解析流程的一部分。 02 文字型 P"
+  },
+  {
     "title": "讓 Claude 連接 NotebookLM 官方 MCP：五步設定與功能限制 - Hermes Docs",
     "url": "videos/claude-notebooklm-mcp-setup.html",
     "date": "2026-11-22 06:44",

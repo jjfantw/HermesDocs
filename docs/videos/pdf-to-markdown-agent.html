@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF 轉 Markdown：供 Agent 批量閱讀資料的本地工具 - Hermes Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; line-height: 1.8; color: var(--fg, #333); background: var(--bg, #f8f9fa); transition: background .2s, color .2s; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .back-bar { background: var(--card, #343a40); padding: 12px 0; transition: background .2s; }
+    .back-bar a { color: var(--fg, #fff); text-decoration: none; font-size: 0.95rem; }
+    .back-bar a:hover { text-decoration: underline; }
+    .back-bar a::before { content: "← "; }
+    article { background: var(--card, #fff); border-radius: 8px; padding: 40px; margin: 24px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: background .2s, box-shadow .2s; }
+    article h1 { font-size: 1.8rem; margin-bottom: 12px; color: var(--fg, #212529); }
+    article .meta { color: var(--muted, #868e96); font-size: 0.9rem; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border, #e9ecef); }
+    article .content { font-size: 1rem; }
+    article .content p { margin-bottom: 16px; }
+    article .content img { max-width: 100%; height: auto; border-radius: 4px; margin: 16px 0; }
+    article .content pre { background: var(--card, #f1f3f5); padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content code { background: var(--card, #f1f3f5); padding: 2px 6px; border-radius: 3px; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content ul, article .content ol { margin: 8px 0 16px 24px; }
+    article .content blockquote { border-left: 4px solid var(--accent, #667eea); padding-left: 16px; color: var(--muted, #495057); margin: 16px 0; }
+    footer { background: var(--card, #343a40); color: var(--muted, #868e96); text-align: center; padding: 20px 0; font-size: 0.9rem; margin-top: 40px; transition: background .2s, color .2s; }
+
+    @media (max-width: 600px) {
+      article { padding: 20px; }
+      article h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="back-bar">
+    <div class="container">
+      <a href="../index.html">返回首頁</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <article>
+      <h1>PDF 轉 Markdown：供 Agent 批量閱讀資料的本地工具</h1>
+      <div class="meta">
+        <span class="date">發布時間：2026-12-14 19:45</span>
+      </div>
+      <div class="content">
+        <style>
+
+:root {
+  --bg:#0f0f12; --card:#1a1a20; --fg:#e8e8ea; --muted:#9a9aa3;
+  --accent:#d4a574; --accent-soft:#f0d9b8; --border:#2a2a32; --quote-bg:#2a2018;
+}
+:root.light {
+  --bg:#f8f9fa; --card:#ffffff; --fg:#1a1a2e; --muted:#6b7280;
+  --accent:#b8860b; --accent-soft:#8b6914; --border:#e5e7eb; --quote-bg:#fef3e2;
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background:var(--bg); color:var(--fg); line-height:1.75; }
+.wrap { max-width: 800px; margin: 0 auto; padding: 40px 24px 72px; }
+header.hero { text-align:center; border-bottom:1px solid var(--border); padding-bottom:2rem; margin-bottom:2.5rem; }
+.eyebrow { color: var(--accent); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; font-weight:700; }
+h1 { margin:0 0 12px; font-size: 28px; line-height: 1.4; color:var(--fg); font-weight:700; }
+.meta { display:flex; flex-wrap:wrap; justify-content:center; gap: 8px 16px; color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+.meta a { color: var(--accent); text-decoration:none; }
+.meta a:hover { text-decoration:underline; }
+h2 { font-size: 18px; margin: 0 0 12px; padding-left: 12px; border-left: 4px solid var(--accent); color:var(--fg); }
+section { margin-bottom: 28px; }
+.card { background: var(--card); border:1px solid var(--border); border-radius: 12px; padding: 18px 24px; }
+.intro { background: var(--card); border-left: 3px solid var(--accent); padding: 1.5rem 1.75rem; border-radius: 4px; }
+.intro p { color: var(--muted); }
+.intro p + p { margin-top: 0.75rem; }
+.lesson { background: var(--card); border:1px solid var(--border); border-radius:8px; padding: 1.75rem 1.75rem 1.5rem; margin-bottom:1.25rem; }
+.lesson-head { display:flex; align-items:baseline; gap:0.75rem; margin-bottom:0.75rem; flex-wrap:wrap; }
+.lesson .num { font-family: Georgia, serif; font-size:1.6rem; font-weight:700; color: var(--accent); line-height:1; }
+.lesson h2 { flex:1; margin:0; padding:0; border:none; font-size:1.2rem; }
+.lesson .ts-badge { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12px; color: var(--muted); background: var(--card); padding:2px 8px; border-radius:999px; border:1px solid var(--border); }
+.lesson .tag { display:inline-block; background: var(--quote-bg); color: var(--accent-soft); font-size:0.8rem; padding:0.15rem 0.6rem; border-radius:3px; border:1px solid var(--accent); margin-top:0.6rem; }
+.lesson .body p { margin-top:0.5rem; color: var(--fg); }
+.lesson .body strong { color: var(--accent-soft); }
+.closing { background: linear-gradient(135deg, var(--quote-bg) 0%, var(--card) 100%); border:1px solid var(--accent); border-radius:8px; padding:2rem; text-align:center; }
+.closing .quote { font-size:1.05rem; color: var(--accent-soft); font-style:italic; line-height:1.6; }
+.lesson-cmds { margin-top:1rem; padding-top:0.75rem; border-top:1px dashed var(--border); }
+.cmds-heading { font-size:0.85rem; color: var(--accent); margin:0 0 0.5rem; font-weight:600; }
+.cmds-list { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.cmds-list li { display:inline-block; }
+.cmds-list code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12.5px; background: var(--quote-bg); color: var(--accent-soft); padding:3px 10px; border-radius:4px; border:1px solid var(--border); white-space:nowrap; }
+.key-points ol { list-style:none; margin:0; padding:0; }
+.key-points li { display:flex; gap:14px; padding:10px 0; border-bottom:1px dashed var(--border); }
+.key-points li:last-child { border-bottom:none; }
+.key-points .ts { color: var(--accent); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:13px; min-width:52px; padding-top:2px; flex-shrink:0; }
+.tags-box { display:flex; flex-wrap:wrap; gap:8px; }
+.tag-chip { background: var(--quote-bg); color: var(--accent-soft); border-radius:999px; padding:4px 12px; font-size:13px; border:1px solid var(--border); }
+.uncertain li, .glossary td { color: var(--accent-soft); }
+table.glossary { width:100%; border-collapse:collapse; font-size:13.5px; }
+table.glossary td, table.glossary th { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; }
+details.raw-appendix { border:1px dashed var(--border); border-radius:8px; padding: 4px 18px; }
+details.raw-appendix summary { cursor:pointer; padding:12px 0; color: var(--muted); font-size:13.5px; user-select:none; }
+details.raw-appendix summary:hover { color: var(--accent); }
+.raw-block { margin: 8px 0 16px; }
+.raw-block .raw-label { font-size:12px; color: var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+.raw-block pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size:13.5px; color: var(--muted); background: var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height: 420px; overflow-y:auto; }
+.raw-block .copy-btn { float:right; background:var(--card); border:1px solid var(--border); border-radius:6px; padding:3px 10px; font-size:12px; color:var(--muted); cursor:pointer; transition:all .15s; margin-top:-2px; }
+.raw-block .copy-btn:hover { color:var(--accent); border-color:var(--accent); background:var(--quote-bg); }
+.raw-block .copy-btn.copied { color:var(--accent-soft); border-color:var(--accent); background:var(--quote-bg); }
+footer { color: var(--muted); font-size:12px; text-align:center; margin-top:32px; padding-top:1.5rem; border-top:1px solid var(--border); }
+footer a { color: var(--accent); }
+@media (max-width: 600px) { h1 { font-size: 22px; } .lesson { padding: 1.25rem; } .lesson h2 { flex-basis: 100%; } }
+
+/* ── Theme toggle ─────────────────────────────────────────────── */
+.theme-toggle-wrap { position:absolute; top:0; right:0; padding:0.5rem; }
+#theme-toggle { background:none; border:1px solid var(--border); border-radius:999px; padding:4px 10px; cursor:pointer; font-size:16px; line-height:1; color:var(--fg); transition:background .15s; }
+#theme-toggle:hover { background:var(--card); }
+header.hero { position:relative; }
+
+</style>
+<div class="wrap" data-field="report">
+  <header class="hero">
+    <div class="theme-toggle-wrap"><button id="theme-toggle" onclick="toggleTheme()" aria-label="切換深淺色模式">🌙</button></div>
+    <div class="eyebrow">YouTube 影片重點整理</div>
+    <h1 data-field="title">PDF 轉 Markdown：供 Agent 批量閱讀資料的本地工具</h1>
+    <div class="meta"><span data-field="channel">📺 qingqing wang</span><span data-field="duration">⏱ 0:45</span><span data-field="published_date">🗓 2026-11-04</span><span data-field="original_language">🌐 en</span><a data-field="source_url" href="https://youtube.com/shorts/CLjiaHyrot0?si=yWL4dVOhxVrjUo3F" target="_blank" rel="noopener">🔗 https://youtube.com/shorts/CLjiaHyrot0?si=yWL4dVOhxVrjUo3F</a></div>
+  </header>
+
+  <section class="intro" data-field="summary"><p>影片介紹一款為 Agent 資料清理設計的開源 PDF 解析工具。它先辨識 PDF 類型；對文字型 PDF 可直接轉成保留原始結構的 Markdown，讓 Agent 免經 OCR 即可讀取。影片並稱其核心以 Rust 撰寫、不依賴大型模型或雲端上傳，能在瀏覽器直接執行。</p></section>
+  <section class="lessons" data-field="lessons"><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">01</span><h2 data-field="lesson_title">先辨識 PDF 類型，再決定解析路徑</h2><span class="ts-badge" data-field="lesson_timestamp">0:06</span></div><div class="body" data-field="lesson_body"><p>影片稱工具會先將 PDF 區分為文字型、掃描型、圖像型或混合型，辨識耗時約 20 毫秒。這個分類步驟是後續解析流程的一部分。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">02</span><h2 data-field="lesson_title">文字型 PDF 可直接轉為 Markdown</h2><span class="ts-badge" data-field="lesson_timestamp">0:13</span></div><div class="body" data-field="lesson_body"><p>影片表示文字型 PDF 可在約 200 毫秒內轉為乾淨的 Markdown，使 Agent 不必經過 OCR 就能直接讀取內容。</p><p>轉換時會整理標題、清單、程式碼區塊和表格；影片稱複雜財報表格與多欄研究論文也能維持原始結構。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">03</span><h2 data-field="lesson_title">可在本地或瀏覽器執行</h2><span class="ts-badge" data-field="lesson_timestamp">0:27</span></div><div class="body" data-field="lesson_body"><p>影片稱工具核心以 Rust 撰寫，解析不使用大型模型、無須將資料上傳雲端，也可在瀏覽器中直接執行。</p><p>影片以論文、財報、合約與產業報告為例，說明 Agent 可直接擷取這些資料中的內容，取得可供分析的資料。</p></div></article></section>
+  
+  
+
+  <section class="key-points" data-field="key_points">
+    <h2>重點時間戳索引</h2>
+    <div class="card"><ol><li data-field="key_point" data-timestamp="0:02"><span class="ts">0:02</span><span class="text" data-field="key_point_text">工具定位為專供 Agent 使用的開源資料清理工具；影片稱 GitHub 星數接近 2 萬。</span></li><li data-field="key_point" data-timestamp="0:06"><span class="ts">0:06</span><span class="text" data-field="key_point_text">影片稱可在 2.8 秒解析 200 份 PDF，並先以約 20 毫秒區分文字型、掃描型、圖像型與混合型 PDF。</span></li><li data-field="key_point" data-timestamp="0:13"><span class="ts">0:13</span><span class="text" data-field="key_point_text">文字型 PDF 可在約 200 毫秒內轉成乾淨的 Markdown，讓 Agent 跳過 OCR 直接閱讀。</span></li><li data-field="key_point" data-timestamp="0:18"><span class="ts">0:18</span><span class="text" data-field="key_point_text">轉換結果會整理標題、清單、程式碼區塊與表格；影片稱可處理複雜財報表格及多欄研究論文，並保留原始結構。</span></li><li data-field="key_point" data-timestamp="0:27"><span class="ts">0:27</span><span class="text" data-field="key_point_text">核心以 Rust 撰寫，解析不依賴大型模型、不必上傳雲端，且可直接在瀏覽器中執行。</span></li><li data-field="key_point" data-timestamp="0:33"><span class="ts">0:33</span><span class="text" data-field="key_point_text">影片列舉論文、財報、合約與產業報告等可讓 Agent 直接擷取內容的資料類型。</span></li></ol></div>
+  </section>
+
+  <section class="tags" data-field="tags">
+    <h2>關鍵字</h2>
+    <div class="card tags-box"><span class="tag-chip" data-tag="PDF">PDF</span><span class="tag-chip" data-tag="Markdown">Markdown</span><span class="tag-chip" data-tag="Agent">Agent</span><span class="tag-chip" data-tag="資料清理">資料清理</span><span class="tag-chip" data-tag="開源工具">開源工具</span><span class="tag-chip" data-tag="Rust">Rust</span></div>
+  </section>
+
+  <section class="uncertain" data-field="uncertain_items"><h2>⚠️ 未確認 / 無法核對項目</h2><div class="card"><ul><li>影片未說明工具名稱、GitHub 專案連結與效能測試條件；未在報告中推定。</li></ul></div></section>
+  
+  <details class="raw-appendix" data-field="raw_source"><summary>📎 原始內容（查證 / AI 追查用，非閱讀主文，點擊展開）</summary><div class="raw-block" data-field="raw_source_item" data-raw-type="description"><div class="raw-label">YouTube 影片描述（原文）<button class="copy-btn" id="raw_description_4340377856_srt" onclick="copyRaw(this,'raw_description_4340377856_srt')">📋 複製 SRT</button><button class="copy-btn" id="raw_description_4340377856_text" onclick="copyRawText(this,'raw_description_4340377856_text')">📋 複製純文字</button></div><pre>给Agent喂资料，先把PDF整理干净！文本型PDF直接提取，转成结构清晰的Markdown，省去不必要的OCR。本地就能跑，论文、财报、行业报告都能用上。点赞收藏，需要的时候回来抄作业！
+
+#AI工具 #开源项目 #Agent #效率工具 #干货分享</pre></div><div class="raw-block" data-field="raw_source_item" data-raw-type="transcript"><div class="raw-label">YouTube 自動字幕（原文）<button class="copy-btn" id="raw_transcript_4340242496_srt" onclick="copyRaw(this,'raw_transcript_4340242496_srt')">📋 複製 SRT</button><button class="copy-btn" id="raw_transcript_4340242496_text" onclick="copyRawText(this,'raw_transcript_4340242496_text')">📋 複製純文字</button></div><pre>0:00 Black magic for PDF conversion is finally here! This open-source data cleaning tool, built specifically for Agents, saves you a ton of work on GH—it’s already hit nearly 20k stars. It parses 200 PDFs in just 2.8 seconds. The secret is to categorize before parsing, taking only 20ms to distinguish between text-based, scanned, image-based, or hybrid types. For text-based PDFs, it converts them into clean MD files within 200ms, allowing Agents to skip OCR and read them directly. It also organizes headers, lists, code blocks, and tables into MD, handling complex financial tables and multi-column research papers while preserving their original structure. What&#x27;s more, the core is written in Rust. Parsing doesn&#x27;t rely on large models, requires no cloud uploads, and can even run directly in your browser. This means Agents can extract content directly from papers, financial reports, contracts, and industry reports without extra steps, getting clear, analysis-ready data much faster. It’s a lifesaver when reading massive amounts of data; when you need to archive it, you can instantly pull back huge multi-page files.</pre></div></details>
+
+  <footer>
+    <p>來源：<a href="https://youtube.com/shorts/CLjiaHyrot0?si=yWL4dVOhxVrjUo3F" target="_blank" rel="noopener">https://youtube.com/shorts/CLjiaHyrot0?si=yWL4dVOhxVrjUo3F</a></p>
+    <p>本報告由 youtube-content skill 從結構化 JSON 自動渲染，JSON 為唯一資料源。</p>
+  </footer>
+</div>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme-toggle'),s=localStorage.getItem('yt-theme');if(s==='light'){r.classList.add('light');b.textContent='☀️'}else if(!s&&window.matchMedia('(prefers-color-scheme:light)').matches){r.classList.add('light');b.textContent='☀️'}window.toggleTheme=function(){r.classList.toggle('light');var l=r.classList.contains('light');b.textContent=l?'☀️':'🌙';localStorage.setItem('yt-theme',l?'light':'dark')}})()
+
+function copyRaw(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var txt=pre.textContent;navigator.clipboard.writeText(txt).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製 SRT';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+function copyRawText(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var lines=pre.textContent.split('\n');var txt='';for(var i=0;i<lines.length;i++){var l=lines[i].trim();if(!/^\d+$/.test(l)&&!/^\d{2}:\d{2}:\d{2},\d{3}\s*-->/.test(l)&&l!==''){txt+=lines[i]+'\n'}}navigator.clipboard.writeText(txt.trim()).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製純文字';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+</script>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Hermes Docs. Powered by AI.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
