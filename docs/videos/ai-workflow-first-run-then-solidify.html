@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>別急著裝 AI 外掛：先跑通流程，再把規則寫成檢查 - Hermes Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; line-height: 1.8; color: var(--fg, #333); background: var(--bg, #f8f9fa); transition: background .2s, color .2s; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .back-bar { background: var(--card, #343a40); padding: 12px 0; transition: background .2s; }
+    .back-bar a { color: var(--fg, #fff); text-decoration: none; font-size: 0.95rem; }
+    .back-bar a:hover { text-decoration: underline; }
+    .back-bar a::before { content: "← "; }
+    article { background: var(--card, #fff); border-radius: 8px; padding: 40px; margin: 24px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: background .2s, box-shadow .2s; }
+    article h1 { font-size: 1.8rem; margin-bottom: 12px; color: var(--fg, #212529); }
+    article .meta { color: var(--muted, #868e96); font-size: 0.9rem; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border, #e9ecef); }
+    article .content { font-size: 1rem; }
+    article .content p { margin-bottom: 16px; }
+    article .content img { max-width: 100%; height: auto; border-radius: 4px; margin: 16px 0; }
+    article .content pre { background: var(--card, #f1f3f5); padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content code { background: var(--card, #f1f3f5); padding: 2px 6px; border-radius: 3px; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content ul, article .content ol { margin: 8px 0 16px 24px; }
+    article .content blockquote { border-left: 4px solid var(--accent, #667eea); padding-left: 16px; color: var(--muted, #495057); margin: 16px 0; }
+    footer { background: var(--card, #343a40); color: var(--muted, #868e96); text-align: center; padding: 20px 0; font-size: 0.9rem; margin-top: 40px; transition: background .2s, color .2s; }
+
+    @media (max-width: 600px) {
+      article { padding: 20px; }
+      article h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="back-bar">
+    <div class="container">
+      <a href="../index.html">返回首頁</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <article>
+      <h1>別急著裝 AI 外掛：先跑通流程，再把規則寫成檢查</h1>
+      <div class="meta">
+        <span class="date">發布時間：2026-12-17 20:19</span>
+      </div>
+      <div class="content">
+        <style>
+
+:root {
+  --bg:#0f0f12; --card:#1a1a20; --fg:#e8e8ea; --muted:#9a9aa3;
+  --accent:#d4a574; --accent-soft:#f0d9b8; --border:#2a2a32; --quote-bg:#2a2018;
+}
+:root.light {
+  --bg:#f8f9fa; --card:#ffffff; --fg:#1a1a2e; --muted:#6b7280;
+  --accent:#b8860b; --accent-soft:#8b6914; --border:#e5e7eb; --quote-bg:#fef3e2;
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background:var(--bg); color:var(--fg); line-height:1.75; }
+.wrap { max-width: 800px; margin: 0 auto; padding: 40px 24px 72px; }
+header.hero { text-align:center; border-bottom:1px solid var(--border); padding-bottom:2rem; margin-bottom:2.5rem; }
+.eyebrow { color: var(--accent); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; font-weight:700; }
+h1 { margin:0 0 12px; font-size: 28px; line-height: 1.4; color:var(--fg); font-weight:700; }
+.meta { display:flex; flex-wrap:wrap; justify-content:center; gap: 8px 16px; color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+.meta a { color: var(--accent); text-decoration:none; }
+.meta a:hover { text-decoration:underline; }
+h2 { font-size: 18px; margin: 0 0 12px; padding-left: 12px; border-left: 4px solid var(--accent); color:var(--fg); }
+section { margin-bottom: 28px; }
+.card { background: var(--card); border:1px solid var(--border); border-radius: 12px; padding: 18px 24px; }
+.intro { background: var(--card); border-left: 3px solid var(--accent); padding: 1.5rem 1.75rem; border-radius: 4px; }
+.intro p { color: var(--muted); }
+.intro p + p { margin-top: 0.75rem; }
+.lesson { background: var(--card); border:1px solid var(--border); border-radius:8px; padding: 1.75rem 1.75rem 1.5rem; margin-bottom:1.25rem; }
+.lesson-head { display:flex; align-items:baseline; gap:0.75rem; margin-bottom:0.75rem; flex-wrap:wrap; }
+.lesson .num { font-family: Georgia, serif; font-size:1.6rem; font-weight:700; color: var(--accent); line-height:1; }
+.lesson h2 { flex:1; margin:0; padding:0; border:none; font-size:1.2rem; }
+.lesson .ts-badge { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12px; color: var(--muted); background: var(--card); padding:2px 8px; border-radius:999px; border:1px solid var(--border); }
+.lesson .tag { display:inline-block; background: var(--quote-bg); color: var(--accent-soft); font-size:0.8rem; padding:0.15rem 0.6rem; border-radius:3px; border:1px solid var(--accent); margin-top:0.6rem; }
+.lesson .body p { margin-top:0.5rem; color: var(--fg); }
+.lesson .body strong { color: var(--accent-soft); }
+.closing { background: linear-gradient(135deg, var(--quote-bg) 0%, var(--card) 100%); border:1px solid var(--accent); border-radius:8px; padding:2rem; text-align:center; }
+.closing .quote { font-size:1.05rem; color: var(--accent-soft); font-style:italic; line-height:1.6; }
+.lesson-cmds { margin-top:1rem; padding-top:0.75rem; border-top:1px dashed var(--border); }
+.cmds-heading { font-size:0.85rem; color: var(--accent); margin:0 0 0.5rem; font-weight:600; }
+.cmds-list { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.cmds-list li { display:inline-block; }
+.cmds-list code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12.5px; background: var(--quote-bg); color: var(--accent-soft); padding:3px 10px; border-radius:4px; border:1px solid var(--border); white-space:nowrap; }
+.key-points ol { list-style:none; margin:0; padding:0; }
+.key-points li { display:flex; gap:14px; padding:10px 0; border-bottom:1px dashed var(--border); }
+.key-points li:last-child { border-bottom:none; }
+.key-points .ts { color: var(--accent); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:13px; min-width:52px; padding-top:2px; flex-shrink:0; }
+.tags-box { display:flex; flex-wrap:wrap; gap:8px; }
+.tag-chip { background: var(--quote-bg); color: var(--accent-soft); border-radius:999px; padding:4px 12px; font-size:13px; border:1px solid var(--border); }
+.uncertain li, .glossary td { color: var(--accent-soft); }
+table.glossary { width:100%; border-collapse:collapse; font-size:13.5px; }
+table.glossary td, table.glossary th { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; }
+details.raw-appendix { border:1px dashed var(--border); border-radius:8px; padding: 4px 18px; }
+details.raw-appendix summary { cursor:pointer; padding:12px 0; color: var(--muted); font-size:13.5px; user-select:none; }
+details.raw-appendix summary:hover { color: var(--accent); }
+.raw-block { margin: 8px 0 16px; }
+.raw-block .raw-label { font-size:12px; color: var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+.raw-block pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size:13.5px; color: var(--muted); background: var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height: 420px; overflow-y:auto; }
+.raw-block .copy-btn { float:right; background:var(--card); border:1px solid var(--border); border-radius:6px; padding:3px 10px; font-size:12px; color:var(--muted); cursor:pointer; transition:all .15s; margin-top:-2px; }
+.raw-block .copy-btn:hover { color:var(--accent); border-color:var(--accent); background:var(--quote-bg); }
+.raw-block .copy-btn.copied { color:var(--accent-soft); border-color:var(--accent); background:var(--quote-bg); }
+footer { color: var(--muted); font-size:12px; text-align:center; margin-top:32px; padding-top:1.5rem; border-top:1px solid var(--border); }
+footer a { color: var(--accent); }
+@media (max-width: 600px) { h1 { font-size: 22px; } .lesson { padding: 1.25rem; } .lesson h2 { flex-basis: 100%; } }
+
+/* ── Theme toggle ─────────────────────────────────────────────── */
+.theme-toggle-wrap { position:absolute; top:0; right:0; padding:0.5rem; }
+#theme-toggle { background:none; border:1px solid var(--border); border-radius:999px; padding:4px 10px; cursor:pointer; font-size:16px; line-height:1; color:var(--fg); transition:background .15s; }
+#theme-toggle:hover { background:var(--card); }
+header.hero { position:relative; }
+
+</style>
+<div class="wrap" data-field="report">
+  <header class="hero">
+    <div class="theme-toggle-wrap"><button id="theme-toggle" onclick="toggleTheme()" aria-label="切換深淺色模式">🌙</button></div>
+    <div class="eyebrow">YouTube 影片重點整理</div>
+    <h1 data-field="title">別急著裝 AI 外掛：先跑通流程，再把規則寫成檢查</h1>
+    <div class="meta"><span data-field="channel">📺 昌健胡說</span><span data-field="duration">⏱ 02:48</span><span data-field="published_date">🗓 2026-12-14</span><span data-field="original_language">🌐 zh-Hans</span><a data-field="source_url" href="https://youtube.com/shorts/xjC1TnMXEbA" target="_blank" rel="noopener">🔗 https://youtube.com/shorts/xjC1TnMXEbA</a></div>
+  </header>
+
+  <section class="intro" data-field="summary"><p>影片以語音說明兩個 AI 使用原則：先在人工監看下把任務流程跑通、確認穩定後再固化為工作流程；若反覆出錯，不要持續小修小補，而是以明確目標要求重新推導，並把重複錯誤轉為硬性檢查。</p></section>
+  <section class="lessons" data-field="lessons"><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">01</span><h2 data-field="lesson_title">先直接做，跑通後才固化流程</h2><span class="ts-badge" data-field="lesson_timestamp">00:24</span></div><div class="body" data-field="lesson_body"><p>影片反對在任務開始前先堆入大量外掛、模板與規則；它指出，AI 同時需要處理的內容越多，越可能忘記任務。</p><p>以報銷資料為例，第一次讓 AI 從信箱找資料並填入系統時，應由人盯著執行、找出易錯步驟並立即修正。整套步驟穩定後，再存為固定流程，另開新視窗測試，直到一句指令即可正確完成。</p><span class="tag" data-field="lesson_tag">工作流程</span></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">02</span><h2 data-field="lesson_title">錯了別一直補丁；重做並把錯誤變成檢查</h2><span class="ts-badge" data-field="lesson_timestamp">01:15</span></div><div class="body" data-field="lesson_body"><p>影片認為反覆要求 AI 局部修改，容易變成拆東牆補西牆；補丁越多，整份內容可能最後連 AI 自己也難以理解。</p><p>片中說法是給出明確且幅度大的目標，例如大幅提速或刪減多餘內容但保留核心功能，要求 AI 重新推導。若重複犯同一錯誤，則應將規則寫為硬性檢查，不符合就不能通過。</p><span class="tag" data-field="lesson_tag">品質控制</span></div></article></section>
+  
+  
+
+  <section class="key-points" data-field="key_points">
+    <h2>重點時間戳索引</h2>
+    <div class="card"><ol><li data-field="key_point" data-timestamp="00:24"><span class="ts">00:24</span><span class="text" data-field="key_point_text">不要一開始就塞入大量網路模板與外掛；影片認為規則與呼叫內容越多，AI 越可能遺忘任務。</span></li><li data-field="key_point" data-timestamp="00:44"><span class="ts">00:44</span><span class="text" data-field="key_point_text">第一次執行任務時應人工監看、辨識常出錯的步驟並當場修正；完整跑通後，再存成固定工作流程並以新視窗測試。</span></li><li data-field="key_point" data-timestamp="01:15"><span class="ts">01:15</span><span class="text" data-field="key_point_text">AI 出錯時避免持續打補丁；可給出大幅度目標要求重新推導，並把重複錯誤寫成不符合就不能通過的硬性檢查。</span></li></ol></div>
+  </section>
+
+  <section class="tags" data-field="tags">
+    <h2>關鍵字</h2>
+    <div class="card tags-box"><span class="tag-chip" data-tag="AI 工作流程">AI 工作流程</span><span class="tag-chip" data-tag="提示詞">提示詞</span><span class="tag-chip" data-tag="自動化">自動化</span><span class="tag-chip" data-tag="品質檢查">品質檢查</span></div>
+  </section>
+
+  <section class="uncertain" data-field="uncertain_items"><h2>⚠️ 未確認 / 無法核對項目</h2><div class="card"><ul><li>片頭稱將分享「三個」用法，但可取得的語音內容僅完整展開兩項；未將未展開的第三項補寫。</li><li>Whisper 對少數名稱與數字辨識不穩；本報告未採用片頭的組織、人名與更新量等未能可靠核對的說法。</li></ul></div></section>
+  
+  <details class="raw-appendix" data-field="raw_source"><summary>📎 原始內容（查證 / AI 追查用，非閱讀主文，點擊展開）</summary><div class="raw-block" data-field="raw_source_item" data-raw-type="whisper"><div class="raw-label">Whisper 原始輸出<button class="copy-btn" id="raw_whisper_4380541120_srt" onclick="copyRaw(this,'raw_whisper_4380541120_srt')">📋 複製 SRT</button><button class="copy-btn" id="raw_whisper_4380541120_text" onclick="copyRawText(this,'raw_whisper_4380541120_text')">📋 複製純文字</button></div><pre>1
+00:00:00,000 --&gt; 00:00:01,660
+有个人靠指挥AI干活
+
+2
+00:00:01,660 --&gt; 00:00:04,220
+带队一个月完成了11000次的产品更新
+
+3
+00:00:04,220 --&gt; 00:00:06,280
+而他的出色反攻率还不到千分之五
+
+4
+00:00:06,280 --&gt; 00:00:08,940
+他在马斯克的SpaceX是管AI的核心团队的
+
+5
+00:00:08,940 --&gt; 00:00:11,180
+也是硅谷公认最会用AI的实战牌
+
+6
+00:00:11,180 --&gt; 00:00:12,960
+本来大家以为他的电脑里面
+
+7
+00:00:12,960 --&gt; 00:00:15,700
+肯定装满了几百个高级插件和神迹的提示词
+
+8
+00:00:15,700 --&gt; 00:00:16,820
+结果他一开口
+
+9
+00:00:16,820 --&gt; 00:00:19,200
+直接把外面90%的AI教程都给推翻了
+
+10
+00:00:19,200 --&gt; 00:00:20,660
+我刚把这场演讲看了一遍
+
+11
+00:00:20,660 --&gt; 00:00:22,200
+给你分享三个最反常识
+
+12
+00:00:22,200 --&gt; 00:00:23,900
+普通人今天就能招着超的用法
+
+13
+00:00:23,900 --&gt; 00:00:24,700
+先说了一个
+
+14
+00:00:24,700 --&gt; 00:00:26,740
+前往表一上来就瞎装什么AI插件
+
+15
+00:00:26,740 --&gt; 00:00:29,360
+他说有很多人一打开AI活还没开始干呢
+
+16
+00:00:29,360 --&gt; 00:00:32,260
+先把网上抄来的模板和插件都塞到电脑里面
+
+17
+00:00:32,260 --&gt; 00:00:35,240
+但这种长篇大论的文字和规矩其实是最脆弱的
+
+18
+00:00:35,240 --&gt; 00:00:36,480
+而AI调用的东西越多
+
+19
+00:00:36,480 --&gt; 00:00:37,060
+他任务越重
+
+20
+00:00:37,060 --&gt; 00:00:38,420
+他转身就能全部忘光
+
+21
+00:00:38,420 --&gt; 00:00:39,680
+那他自己怎么做的呢
+
+22
+00:00:39,680 --&gt; 00:00:40,800
+就是完全反着来
+
+23
+00:00:40,800 --&gt; 00:00:41,680
+什么插件都不装
+
+24
+00:00:41,680 --&gt; 00:00:42,960
+先直接上手去用
+
+25
+00:00:42,960 --&gt; 00:00:44,380
+他还举了一个报销单的例子
+
+26
+00:00:44,380 --&gt; 00:00:46,620
+你让AI帮你去邮箱里面翻这个月的数据
+
+27
+00:00:46,620 --&gt; 00:00:48,400
+然后再帮你自动填进报销系统
+
+28
+00:00:48,400 --&gt; 00:00:49,520
+在他第一次干的时候
+
+29
+00:00:49,520 --&gt; 00:00:50,760
+你必须要亲自盯着他看
+
+30
+00:00:50,760 --&gt; 00:00:52,700
+你要看他哪一步是经常出错的
+
+31
+00:00:52,700 --&gt; 00:00:53,920
+你可以当场地纠认他
+
+32
+00:00:53,920 --&gt; 00:00:55,740
+等他把一整套的步骤都跑通了
+
+33
+00:00:55,740 --&gt; 00:00:57,720
+然后你需要把它存成一个固定的工作流
+
+34
+00:00:57,720 --&gt; 00:00:59,580
+然后你可以开个新的窗口测试一下
+
+35
+00:00:59,580 --&gt; 00:01:00,920
+直到你能发一句指令
+
+36
+00:01:00,920 --&gt; 00:01:02,660
+他就能稳稳地一次全部都做对了
+
+37
+00:01:02,660 --&gt; 00:01:04,240
+到了这个时候你才能彻底放手
+
+38
+00:01:04,240 --&gt; 00:01:05,920
+让他以后自动按这条流程去跑
+
+39
+00:01:05,920 --&gt; 00:01:06,880
+所以说白了
+
+40
+00:01:06,880 --&gt; 00:01:07,700
+所谓的高级插件
+
+41
+00:01:07,700 --&gt; 00:01:09,960
+它本质上就是把你踩过的坑都存下来
+
+42
+00:01:09,960 --&gt; 00:01:11,700
+如果你没有陪AI跑通第一遍
+
+43
+00:01:11,700 --&gt; 00:01:13,420
+你装再多别人的模板都没有用
+
+44
+00:01:13,420 --&gt; 00:01:15,120
+而他第二个用法更反常识
+
+45
+00:01:15,120 --&gt; 00:01:16,480
+如果你的AI干错了
+
+46
+00:01:16,480 --&gt; 00:01:17,720
+千万不要让他打补丁
+
+47
+00:01:17,720 --&gt; 00:01:18,400
+小修小补
+
+48
+00:01:18,400 --&gt; 00:01:20,920
+他说这也是很多人最容易把AI用废的一步
+
+49
+00:01:20,920 --&gt; 00:01:22,480
+你每次让AI这里改一下
+
+50
+00:01:22,480 --&gt; 00:01:23,160
+那里补个漏洞
+
+51
+00:01:23,160 --&gt; 00:01:25,320
+他就会顺着你的话拆东墙补西墙
+
+52
+00:01:25,320 --&gt; 00:01:26,620
+而一旦补丁越打越多
+
+53
+00:01:26,620 --&gt; 00:01:28,300
+最后整份东西就全废掉了
+
+54
+00:01:28,300 --&gt; 00:01:30,100
+最后连AI自己都看不懂了
+
+55
+00:01:30,100 --&gt; 00:01:31,560
+那SpaceX的团队是怎么干的呢
+
+56
+00:01:31,560 --&gt; 00:01:33,640
+他们会直接给他一个极限的大目标
+
+57
+00:01:33,640 --&gt; 00:01:35,300
+然后逼他彻底退到重来
+
+58
+00:01:35,300 --&gt; 00:01:37,060
+比如说让AI给你提速100倍
+
+59
+00:01:37,060 --&gt; 00:01:38,980
+或者让他把多余的东西砍掉一半
+
+60
+00:01:38,980 --&gt; 00:01:40,660
+但核心的功能一点都不能少
+
+61
+00:01:40,660 --&gt; 00:01:41,620
+而更关系的是
+
+62
+00:01:41,620 --&gt; 00:01:43,680
+只要这个AI再反复的犯同一个错误
+
+63
+00:01:43,680 --&gt; 00:01:45,760
+他们不会一遍遍的教这个AI跟他讲道理
+
+64
+00:01:45,760 --&gt; 00:01:48,100
+他们会把这个规矩写死成硬性的检查
+
+65
+00:01:48,100 --&gt; 00:01:49,720
+只要AI再犯同样的错误
+
+66
+00:01:49,720 --&gt; 00:01:51,200
+他就会当场卡死不让通过
+
+67
+00:01:51,200 --&gt; 00:01:52,900
+所以这也是他们一个月能完成
+
+68
+00:01:52,900 --&gt; 00:01:54,140
+一万一千字的产品更新
+
+69
+00:01:54,140 --&gt; 00:01:56,520
+但他的反攻率却不到千分之五的方法
+
+70
+00:01:56,520 --&gt; 00:01:57,080
+说法来就是
+
+71
+00:01:57,080 --&gt; 00:01:59,060
+我们人来推导重做是非常累的
+
+72
+00:01:59,060 --&gt; 00:02:00,840
+但AI来推导重做它只需要10秒
+
+73
+00:02:00,840 --&gt; 00:02:01,940
+所以你越先救它
+
+74
+00:02:01,940 --&gt; 00:02:03,000
+它就越可能给你糊弄
+
+75
+00:02:03,000 --&gt; 00:02:05,020
+以后你自己写方案或者改文章的时候
+
+76
+00:02:05,020 --&gt; 00:02:06,400
+你改了三遍还是不满意
+
+77
+00:02:06,400 --&gt; 00:02:08,300
+你可以直接让它全部推翻重做
+
+78
+00:02:08,300 --&gt; 00:02:09,960
+往往这个时候一步就能到位
+
+79
+00:02:09,960 --&gt; 00:02:11,420
+所以我们人的说话方式
+
+80
+00:02:11,420 --&gt; 00:02:12,920
+正在编成一种新的编程语言
+
+81
+00:02:12,920 --&gt; 00:02:15,240
+你能跟AI精准的表达才是真正的门槛
+
+82
+00:02:15,240 --&gt; 00:02:17,040
+而这一点我自己也是感同身受的
+
+83
+00:02:17,040 --&gt; 00:02:18,380
+之前我自媒体做了三年
+
+84
+00:02:18,380 --&gt; 00:02:19,520
+一直是不温不火的
+
+85
+00:02:19,520 --&gt; 00:02:20,600
+粉丝也一直涨不上去
+
+86
+00:02:20,600 --&gt; 00:02:23,100
+后来我把这个找选题和复判流程全部跑通
+
+87
+00:02:23,100 --&gt; 00:02:24,720
+然后做成一个工作流交给AI
+
+88
+00:02:24,720 --&gt; 00:02:26,100
+我的数据也开始涨了
+
+89
+00:02:26,100 --&gt; 00:02:28,080
+我也做出了好几条百万播放的内容
+
+90
+00:02:28,080 --&gt; 00:02:29,280
+粉丝也从之前的四千
+
+91
+00:02:29,280 --&gt; 00:02:31,020
+直接涨到了接近前往三十万了
+
+92
+00:02:31,020 --&gt; 00:02:32,040
+你也可以回头看一看
+
+93
+00:02:32,040 --&gt; 00:02:33,820
+你自己每天跟AI的聊天记录
+
+94
+00:02:33,820 --&gt; 00:02:35,440
+你是不是一直在反复的给它打补丁
+
+95
+00:02:35,440 --&gt; 00:02:37,280
+要么就是对着满屏的这种插件
+
+96
+00:02:37,280 --&gt; 00:02:38,160
+不知道从哪里掐手
+
+97
+00:02:38,160 --&gt; 00:02:39,200
+你可以检查一下
+
+98
+00:02:39,200 --&gt; 00:02:40,260
+你每天让它干活的时候
+
+99
+00:02:40,260 --&gt; 00:02:42,700
+你可以先把那些话里胡哨的插件和模板关掉
+
+100
+00:02:42,700 --&gt; 00:02:45,140
+你可以先让AI用人话复述一遍你的需求
+
+101
+00:02:45,140 --&gt; 00:02:46,660
+让它用工作流来帮你干活
+
+102
+00:02:46,660 --&gt; 00:02:48,260
+你会发现它像画里一个大脑
+
+</pre></div></details>
+
+  <footer>
+    <p>來源：<a href="https://youtube.com/shorts/xjC1TnMXEbA" target="_blank" rel="noopener">https://youtube.com/shorts/xjC1TnMXEbA</a></p>
+    <p>本報告由 youtube-content skill 從結構化 JSON 自動渲染，JSON 為唯一資料源。</p>
+  </footer>
+</div>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme-toggle'),s=localStorage.getItem('yt-theme');if(s==='light'){r.classList.add('light');b.textContent='☀️'}else if(!s&&window.matchMedia('(prefers-color-scheme:light)').matches){r.classList.add('light');b.textContent='☀️'}window.toggleTheme=function(){r.classList.toggle('light');var l=r.classList.contains('light');b.textContent=l?'☀️':'🌙';localStorage.setItem('yt-theme',l?'light':'dark')}})()
+
+function copyRaw(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var txt=pre.textContent;navigator.clipboard.writeText(txt).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製 SRT';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+function copyRawText(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var lines=pre.textContent.split('\n');var txt='';for(var i=0;i<lines.length;i++){var l=lines[i].trim();if(!/^\d+$/.test(l)&&!/^\d{2}:\d{2}:\d{2},\d{3}\s*-->/.test(l)&&l!==''){txt+=lines[i]+'\n'}}navigator.clipboard.writeText(txt.trim()).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製純文字';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+</script>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Hermes Docs. Powered by AI.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
