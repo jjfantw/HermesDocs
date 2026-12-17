@@ -1,5 +1,11 @@
 [
   {
+    "title": "為什麼多數人不需要一開始就打造多 Agent - Hermes Docs",
+    "url": "videos/multi-agent-vs-single-agent-skills.html",
+    "date": "2026-12-17 21:23",
+    "content": "為什麼多數人不需要一開始就打造多 Agent - Hermes Docs 返回首頁 為什麼多數人不需要一開始就打造多 Agent 發布時間：2026-12-18 05:23 🌙 YouTube 影片重點整理 為什麼多數人不需要一開始就打造多 Agent 📺 Gary Chen ⏱ 12:52 🗓 2026-12-17 🌐 zh-TW 🔗 https://youtu.be/n_dhqjyCb-U 影片主張：多 Agent 並非沒有價值，但大多數日常任務應先把單一 Agent 的能力用到最大，再在明確需要時拆分。影片將多 Agent 的代價歸為維護負擔、資訊交接遺失與成本／速度；適合拆分的情境則是平行深度探索、獨立審查與跨機器分工。單一 Agent 可用「共同背景＋按任務載入的 Skills／工具」兩層方式組織。 01 先理解多 Agent 的三項代價 1:55 影片先指出，架構一旦拆成多個 Agent，維護的對象不只增加：每個 Agent 都有自己的 context、Skills 與工具；個人背景、偏好與長期記憶也要處理同步。 第二是交接造成資訊壓縮。分派時只帶走被判定相關的背景，回報時"
+  },
+  {
     "title": "別急著裝 AI 外掛：先跑通流程，再把規則寫成檢查 - Hermes Docs",
     "url": "videos/ai-workflow-first-run-then-solidify.html",
     "date": "2026-12-17 12:19",

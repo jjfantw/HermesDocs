@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>為什麼多數人不需要一開始就打造多 Agent - Hermes Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; line-height: 1.8; color: var(--fg, #333); background: var(--bg, #f8f9fa); transition: background .2s, color .2s; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .back-bar { background: var(--card, #343a40); padding: 12px 0; transition: background .2s; }
+    .back-bar a { color: var(--fg, #fff); text-decoration: none; font-size: 0.95rem; }
+    .back-bar a:hover { text-decoration: underline; }
+    .back-bar a::before { content: "← "; }
+    article { background: var(--card, #fff); border-radius: 8px; padding: 40px; margin: 24px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: background .2s, box-shadow .2s; }
+    article h1 { font-size: 1.8rem; margin-bottom: 12px; color: var(--fg, #212529); }
+    article .meta { color: var(--muted, #868e96); font-size: 0.9rem; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border, #e9ecef); }
+    article .content { font-size: 1rem; }
+    article .content p { margin-bottom: 16px; }
+    article .content img { max-width: 100%; height: auto; border-radius: 4px; margin: 16px 0; }
+    article .content pre { background: var(--card, #f1f3f5); padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content code { background: var(--card, #f1f3f5); padding: 2px 6px; border-radius: 3px; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content ul, article .content ol { margin: 8px 0 16px 24px; }
+    article .content blockquote { border-left: 4px solid var(--accent, #667eea); padding-left: 16px; color: var(--muted, #495057); margin: 16px 0; }
+    footer { background: var(--card, #343a40); color: var(--muted, #868e96); text-align: center; padding: 20px 0; font-size: 0.9rem; margin-top: 40px; transition: background .2s, color .2s; }
+
+    @media (max-width: 600px) {
+      article { padding: 20px; }
+      article h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="back-bar">
+    <div class="container">
+      <a href="../index.html">返回首頁</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <article>
+      <h1>為什麼多數人不需要一開始就打造多 Agent</h1>
+      <div class="meta">
+        <span class="date">發布時間：2026-12-18 05:23</span>
+      </div>
+      <div class="content">
+        <style>
+
+:root {
+  --bg:#0f0f12; --card:#1a1a20; --fg:#e8e8ea; --muted:#9a9aa3;
+  --accent:#d4a574; --accent-soft:#f0d9b8; --border:#2a2a32; --quote-bg:#2a2018;
+}
+:root.light {
+  --bg:#f8f9fa; --card:#ffffff; --fg:#1a1a2e; --muted:#6b7280;
+  --accent:#b8860b; --accent-soft:#8b6914; --border:#e5e7eb; --quote-bg:#fef3e2;
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background:var(--bg); color:var(--fg); line-height:1.75; }
+.wrap { max-width: 800px; margin: 0 auto; padding: 40px 24px 72px; }
+header.hero { text-align:center; border-bottom:1px solid var(--border); padding-bottom:2rem; margin-bottom:2.5rem; }
+.eyebrow { color: var(--accent); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; font-weight:700; }
+h1 { margin:0 0 12px; font-size: 28px; line-height: 1.4; color:var(--fg); font-weight:700; }
+.meta { display:flex; flex-wrap:wrap; justify-content:center; gap: 8px 16px; color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+.meta a { color: var(--accent); text-decoration:none; }
+.meta a:hover { text-decoration:underline; }
+h2 { font-size: 18px; margin: 0 0 12px; padding-left: 12px; border-left: 4px solid var(--accent); color:var(--fg); }
+section { margin-bottom: 28px; }
+.card { background: var(--card); border:1px solid var(--border); border-radius: 12px; padding: 18px 24px; }
+.intro { background: var(--card); border-left: 3px solid var(--accent); padding: 1.5rem 1.75rem; border-radius: 4px; }
+.intro p { color: var(--muted); }
+.intro p + p { margin-top: 0.75rem; }
+.lesson { background: var(--card); border:1px solid var(--border); border-radius:8px; padding: 1.75rem 1.75rem 1.5rem; margin-bottom:1.25rem; }
+.lesson-head { display:flex; align-items:baseline; gap:0.75rem; margin-bottom:0.75rem; flex-wrap:wrap; }
+.lesson .num { font-family: Georgia, serif; font-size:1.6rem; font-weight:700; color: var(--accent); line-height:1; }
+.lesson h2 { flex:1; margin:0; padding:0; border:none; font-size:1.2rem; }
+.lesson .ts-badge { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12px; color: var(--muted); background: var(--card); padding:2px 8px; border-radius:999px; border:1px solid var(--border); }
+.lesson .tag { display:inline-block; background: var(--quote-bg); color: var(--accent-soft); font-size:0.8rem; padding:0.15rem 0.6rem; border-radius:3px; border:1px solid var(--accent); margin-top:0.6rem; }
+.lesson .body p { margin-top:0.5rem; color: var(--fg); }
+.lesson .body strong { color: var(--accent-soft); }
+.closing { background: linear-gradient(135deg, var(--quote-bg) 0%, var(--card) 100%); border:1px solid var(--accent); border-radius:8px; padding:2rem; text-align:center; }
+.closing .quote { font-size:1.05rem; color: var(--accent-soft); font-style:italic; line-height:1.6; }
+.lesson-cmds { margin-top:1rem; padding-top:0.75rem; border-top:1px dashed var(--border); }
+.cmds-heading { font-size:0.85rem; color: var(--accent); margin:0 0 0.5rem; font-weight:600; }
+.cmds-list { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.cmds-list li { display:inline-block; }
+.cmds-list code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12.5px; background: var(--quote-bg); color: var(--accent-soft); padding:3px 10px; border-radius:4px; border:1px solid var(--border); white-space:nowrap; }
+.key-points ol { list-style:none; margin:0; padding:0; }
+.key-points li { display:flex; gap:14px; padding:10px 0; border-bottom:1px dashed var(--border); }
+.key-points li:last-child { border-bottom:none; }
+.key-points .ts { color: var(--accent); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:13px; min-width:52px; padding-top:2px; flex-shrink:0; }
+.tags-box { display:flex; flex-wrap:wrap; gap:8px; }
+.tag-chip { background: var(--quote-bg); color: var(--accent-soft); border-radius:999px; padding:4px 12px; font-size:13px; border:1px solid var(--border); }
+.uncertain li, .glossary td { color: var(--accent-soft); }
+table.glossary { width:100%; border-collapse:collapse; font-size:13.5px; }
+table.glossary td, table.glossary th { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; }
+details.raw-appendix { border:1px dashed var(--border); border-radius:8px; padding: 4px 18px; }
+details.raw-appendix summary { cursor:pointer; padding:12px 0; color: var(--muted); font-size:13.5px; user-select:none; }
+details.raw-appendix summary:hover { color: var(--accent); }
+.raw-block { margin: 8px 0 16px; }
+.raw-block .raw-label { font-size:12px; color: var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+.raw-block pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size:13.5px; color: var(--muted); background: var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height: 420px; overflow-y:auto; }
+.raw-block .copy-btn { float:right; background:var(--card); border:1px solid var(--border); border-radius:6px; padding:3px 10px; font-size:12px; color:var(--muted); cursor:pointer; transition:all .15s; margin-top:-2px; }
+.raw-block .copy-btn:hover { color:var(--accent); border-color:var(--accent); background:var(--quote-bg); }
+.raw-block .copy-btn.copied { color:var(--accent-soft); border-color:var(--accent); background:var(--quote-bg); }
+footer { color: var(--muted); font-size:12px; text-align:center; margin-top:32px; padding-top:1.5rem; border-top:1px solid var(--border); }
+footer a { color: var(--accent); }
+@media (max-width: 600px) { h1 { font-size: 22px; } .lesson { padding: 1.25rem; } .lesson h2 { flex-basis: 100%; } }
+
+/* ── Theme toggle ─────────────────────────────────────────────── */
+.theme-toggle-wrap { position:absolute; top:0; right:0; padding:0.5rem; }
+#theme-toggle { background:none; border:1px solid var(--border); border-radius:999px; padding:4px 10px; cursor:pointer; font-size:16px; line-height:1; color:var(--fg); transition:background .15s; }
+#theme-toggle:hover { background:var(--card); }
+header.hero { position:relative; }
+
+</style>
+<div class="wrap" data-field="report">
+  <header class="hero">
+    <div class="theme-toggle-wrap"><button id="theme-toggle" onclick="toggleTheme()" aria-label="切換深淺色模式">🌙</button></div>
+    <div class="eyebrow">YouTube 影片重點整理</div>
+    <h1 data-field="title">為什麼多數人不需要一開始就打造多 Agent</h1>
+    <div class="meta"><span data-field="channel">📺 Gary Chen</span><span data-field="duration">⏱ 12:52</span><span data-field="published_date">🗓 2026-12-17</span><span data-field="original_language">🌐 zh-TW</span><a data-field="source_url" href="https://youtu.be/n_dhqjyCb-U" target="_blank" rel="noopener">🔗 https://youtu.be/n_dhqjyCb-U</a></div>
+  </header>
+
+  <section class="intro" data-field="summary"><p>影片主張：多 Agent 並非沒有價值，但大多數日常任務應先把單一 Agent 的能力用到最大，再在明確需要時拆分。影片將多 Agent 的代價歸為維護負擔、資訊交接遺失與成本／速度；適合拆分的情境則是平行深度探索、獨立審查與跨機器分工。單一 Agent 可用「共同背景＋按任務載入的 Skills／工具」兩層方式組織。</p></section>
+  <section class="lessons" data-field="lessons"><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">01</span><h2 data-field="lesson_title">先理解多 Agent 的三項代價</h2><span class="ts-badge" data-field="lesson_timestamp">1:55</span></div><div class="body" data-field="lesson_body"><p>影片先指出，架構一旦拆成多個 Agent，維護的對象不只增加：每個 Agent 都有自己的 context、Skills 與工具；個人背景、偏好與長期記憶也要處理同步。</p><p>第二是交接造成資訊壓縮。分派時只帶走被判定相關的背景，回報時又只帶回整理過的結果；若前段出錯，後段可能把錯誤當成事實延續。</p><p>第三是又貴又慢。每次交接都涉及重新讀指令、背景與推理；因此影片建議先把單一 Agent 做到位。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">02</span><h2 data-field="lesson_title">何時多 Agent 才有明確收益</h2><span class="ts-badge" data-field="lesson_timestamp">4:39</span></div><div class="body" data-field="lesson_body"><p>第一類是大規模的平行深度探索。例如比較多個電商平台優惠時，可讓各子 Agent 分別負責一個平台，沿各自線索追查條件與限制。</p><p>第二類是獨立審查。另一個角色可避開主 Agent 前面的討論，減少先入為主；影片以只能讀檔、不能改檔的審查角色為例。</p><p>第三類是跨機器分工。影片作者讓熟悉本地主機服務、檔案與部署步驟的 Agent 留在該機器處理，主力電腦上的 Agent 只需溝通需求與取得結果。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">03</span><h2 data-field="lesson_title">用兩層架構建立單一 Agent</h2><span class="ts-badge" data-field="lesson_timestamp">7:53</span></div><div class="body" data-field="lesson_body"><p>第一層是共同背景：一份每次開工都先讀的總導覽，例如專案／個人必知資訊，以及遇到不同事情該去哪裡找資料。</p><p>第二層是任務做法：將各類流程寫成 Skills；若某一步需執行實際操作，再為該 Skill 配上工具。影片以記帳為例：同一個 Agent 可透過記帳 Skill 與查帳工具完成任務，不必另外建立記帳 Agent。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">04</span><h2 data-field="lesson_title">讓 Skills 可被找到、按需閱讀、可驗收且可維護</h2><span class="ts-badge" data-field="lesson_timestamp">8:41</span></div><div class="body" data-field="lesson_body"><p>Skill 的名稱與描述要明確指出用途與觸發情境，因為 Agent 會先從短清單判斷該開哪個 Skill。</p><p>內容採漸進式揭露：常用流程放主文件；只在特殊情境使用的規則放參考文件，並在主文件說清楚何時要讀哪份資料。</p><p>完成標準要能逐條核對，例如原始明細是否都有附上、分類加總是否與帳單一致、無法辨識的項目是否被獨立列出。最後需定期實測與整理，刪除重複、過時或不影響行為的規則。</p></div></article></section>
+  <section class="closing" data-field="closing_quote"><p class="quote">影片的收束建議是：記帳、郵件、待辦、健身等不同領域，先用一個 Agent 配多個 Skills；等真正遇到單一 Agent 無法處理的問題，再轉換成多 Agent 架構。</p></section>
+  
+
+  <section class="key-points" data-field="key_points">
+    <h2>重點時間戳索引</h2>
+    <div class="card"><ol><li data-field="key_point" data-timestamp="1:55"><span class="ts">1:55</span><span class="text" data-field="key_point_text">多 Agent 的第一個痛點是維護：每多一個 Agent，就多一套 context、Skills 與工具設定；背景、偏好與長期記憶也需要同步。</span></li><li data-field="key_point" data-timestamp="2:44"><span class="ts">2:44</span><span class="text" data-field="key_point_text">第二個痛點是交接壓縮資訊：主 Agent 與子 Agent 在分派及回報時都會篩選資訊，錯誤可能沿流程傳遞或被放大。</span></li><li data-field="key_point" data-timestamp="3:31"><span class="ts">3:31</span><span class="text" data-field="key_point_text">第三個痛點是成本與速度：交接會讓各 Agent 重讀指令與背景、重新推理再回報。</span></li><li data-field="key_point" data-timestamp="4:39"><span class="ts">4:39</span><span class="text" data-field="key_point_text">值得拆分的情境之一是平行深度探索：多個子 Agent 有明確且互不干擾的調查範圍，可各自沿線索深入。</span></li><li data-field="key_point" data-timestamp="5:29"><span class="ts">5:29</span><span class="text" data-field="key_point_text">另一個適合拆分的情境是獨立審查：讓審查角色避開前面的討論，並以系統強制的唯讀等權限限制進行檢查。</span></li><li data-field="key_point" data-timestamp="6:14"><span class="ts">6:14</span><span class="text" data-field="key_point_text">影片也以跨機器分工為例：讓熟悉本地主機服務與部署細節的 Agent 處理該機器任務，減少人工作為傳話筒。</span></li><li data-field="key_point" data-timestamp="7:53"><span class="ts">7:53</span><span class="text" data-field="key_point_text">單一 Agent 的兩層架構：共同背景檔提供每次開工都需知道的總導覽；各任務則用 Skills 定義做法，必要時再搭配工具。</span></li><li data-field="key_point" data-timestamp="8:41"><span class="ts">8:41</span><span class="text" data-field="key_point_text">Skill 長期好用需解決四件事：能否找到正確 Skill、只讀到所需資訊、知道何時完成，以及能否持續維護。</span></li></ol></div>
+  </section>
+
+  <section class="tags" data-field="tags">
+    <h2>關鍵字</h2>
+    <div class="card tags-box"><span class="tag-chip" data-tag="多 Agent">多 Agent</span><span class="tag-chip" data-tag="單一 Agent">單一 Agent</span><span class="tag-chip" data-tag="Skills">Skills</span><span class="tag-chip" data-tag="Agent 架構">Agent 架構</span><span class="tag-chip" data-tag="漸進式揭露">漸進式揭露</span><span class="tag-chip" data-tag="AI 工作流">AI 工作流</span></div>
+  </section>
+
+  
+  
+  <details class="raw-appendix" data-field="raw_source"><summary>📎 原始內容（查證 / AI 追查用，非閱讀主文，點擊展開）</summary><div class="raw-block" data-field="raw_source_item" data-raw-type="transcript"><div class="raw-label">逐字稿全文<button class="copy-btn" id="raw_transcript_4334727872_srt" onclick="copyRaw(this,'raw_transcript_4334727872_srt')">📋 複製 SRT</button><button class="copy-btn" id="raw_transcript_4334727872_text" onclick="copyRawText(this,'raw_transcript_4334727872_text')">📋 複製純文字</button></div><pre>1
+00:00:00,000 --&gt; 00:00:01,220
+你可能在網上見過很多
+
+2
+00:00:01,220 --&gt; 00:00:03,000
+讓人熱血沸騰的 multi agent 架構
+
+3
+00:00:03,140 --&gt; 00:00:05,539
+有的是一個主管 Agent 派工給一群子 Agent
+
+4
+00:00:05,539 --&gt; 00:00:06,659
+做完再統一彙報
+
+5
+00:00:06,780 --&gt; 00:00:08,600
+有的是像工廠流水線一樣
+
+6
+00:00:08,600 --&gt; 00:00:10,140
+前一個 Agent 交棒給下一個
+
+7
+00:00:10,140 --&gt; 00:00:12,819
+還有的是好幾個 Agent 同時多線探索
+
+8
+00:00:12,819 --&gt; 00:00:13,460
+彼此討論
+
+9
+00:00:13,859 --&gt; 00:00:15,479
+這些畫面看起來很讓人心動
+
+10
+00:00:15,479 --&gt; 00:00:17,879
+彷彿只要多開幾個視窗，多設幾個職位
+
+11
+00:00:17,940 --&gt; 00:00:19,200
+你就能瞬間擁有一支
+
+12
+00:00:19,200 --&gt; 00:00:21,340
+24 小時全自動運作的團隊
+
+13
+00:00:21,520 --&gt; 00:00:24,479
+但如果你想把 AI 真正落地到日常工作或生活裡
+
+14
+00:00:24,600 --&gt; 00:00:25,520
+我的建議是不要對
+
+15
+00:00:25,619 --&gt; 00:00:27,399
+multi agent 這種東西有太大的執念
+
+16
+00:00:27,399 --&gt; 00:00:29,020
+因為大多數狀況下
+
+17
+00:00:29,020 --&gt; 00:00:31,399
+你的 AI 員工還沒開始幫你產出價值
+
+18
+00:00:31,399 --&gt; 00:00:32,400
+你自己先變成了
+
+19
+00:00:32,400 --&gt; 00:00:34,520
+這群 AI 的傳話筒和維護員
+
+20
+00:00:34,520 --&gt; 00:00:37,080
+每天光是在處理它們之間資料沒對齊
+
+21
+00:00:37,139 --&gt; 00:00:39,159
+記憶不同步，就已經精疲力盡
+
+22
+00:00:39,799 --&gt; 00:00:40,799
+但我並不是說
+
+23
+00:00:40,799 --&gt; 00:00:42,500
+網路上那些多 agent 是虛張聲勢
+
+24
+00:00:42,500 --&gt; 00:00:43,279
+一點用都沒有
+
+25
+00:00:43,279 --&gt; 00:00:45,279
+而是那些真正好用的多 agent 系統
+
+26
+00:00:45,319 --&gt; 00:00:48,040
+大部分都是其他人從單一 agent 開始
+
+27
+00:00:48,040 --&gt; 00:00:51,139
+慢慢摸索並根據自己的需求而迭代出來的
+
+28
+00:00:51,139 --&gt; 00:00:52,020
+並不是 Day 1 就以
+
+29
+00:00:52,020 --&gt; 00:00:53,439
+多 Agent 為目標下去實作
+
+30
+00:00:53,959 --&gt; 00:00:55,479
+最近在我的 AI 實戰營裡面
+
+31
+00:00:55,479 --&gt; 00:00:57,740
+也有一些會員提到多 agent 相關的問題
+
+32
+00:00:57,740 --&gt; 00:00:59,919
+有一位夥伴說想打造個人生活助理
+
+33
+00:00:59,919 --&gt; 00:01:02,680
+幫他處理記帳，郵件，待辦和健身紀錄
+
+34
+00:01:02,959 --&gt; 00:01:05,019
+他手頭其實已經寫好了好幾個 Skills
+
+35
+00:01:05,160 --&gt; 00:01:06,500
+卻陷入了選擇困難
+
+36
+00:01:06,660 --&gt; 00:01:08,519
+到底該讓一個全能助理包辦全部
+
+37
+00:01:08,540 --&gt; 00:01:10,580
+還是為每個領域各建一個獨立 Agent
+
+38
+00:01:10,720 --&gt; 00:01:12,099
+每個人負責不同的事情
+
+39
+00:01:12,500 --&gt; 00:01:14,779
+另一位會員則是提出很多人都有的問題
+
+40
+00:01:14,779 --&gt; 00:01:16,879
+像是行銷，健身，記帳這些事情
+
+41
+00:01:17,040 --&gt; 00:01:18,440
+為什麼不能交給同一個 Agent
+
+42
+00:01:18,500 --&gt; 00:01:20,500
+讓它按需求自己去翻不同的 Skills
+
+43
+00:01:20,860 --&gt; 00:01:23,019
+因為他發現，一旦拆成好幾個 Agent
+
+44
+00:01:23,019 --&gt; 00:01:25,220
+緊接著就會衍生一堆問題需要處理
+
+45
+00:01:25,220 --&gt; 00:01:27,000
+像是不同助理的權限怎麼隔離
+
+46
+00:01:27,120 --&gt; 00:01:28,599
+個人的背景和長期記憶
+
+47
+00:01:28,599 --&gt; 00:01:30,160
+又要怎麼同步給每一個 Agent
+
+48
+00:01:30,559 --&gt; 00:01:31,319
+所以這支影片
+
+49
+00:01:31,319 --&gt; 00:01:34,160
+我會先分享 multi agent 在實作上會遇到的痛點
+
+50
+00:01:34,239 --&gt; 00:01:36,480
+以及為什麼大多數的人更適合一個 Agent
+
+51
+00:01:36,739 --&gt; 00:01:37,879
+接著，我也會講一下
+
+52
+00:01:37,879 --&gt; 00:01:40,739
+到底什麼情況才真的值得拆成多個 Agent
+
+53
+00:01:40,739 --&gt; 00:01:43,080
+還有我過去在打造單一 Agent 時的一些小訣竅
+
+54
+00:01:43,540 --&gt; 00:01:44,739
+那我們就直接開始
+
+55
+00:01:45,099 --&gt; 00:01:46,580
+這支影片所說的 multi agent
+
+56
+00:01:46,580 --&gt; 00:01:47,559
+可以是很多個大 agent
+
+57
+00:01:47,739 --&gt; 00:01:49,639
+也可以是一個大 agent 配多個 subagent
+
+58
+00:01:49,760 --&gt; 00:01:51,360
+反正就是多個 Agent 串在一起
+
+59
+00:01:51,360 --&gt; 00:01:54,500
+透過分派，交接或溝通來共同完成任務
+
+60
+00:01:54,660 --&gt; 00:01:55,580
+而這樣的架構
+
+61
+00:01:55,760 --&gt; 00:01:59,300
+第一個痛點，也是最關鍵的痛點就在於難維護
+
+62
+00:01:59,300 --&gt; 00:01:59,980
+每多一個 Agent
+
+63
+00:01:59,980 --&gt; 00:02:01,440
+你就多一套要顧的東西
+
+64
+00:02:01,440 --&gt; 00:02:03,620
+包括它的 context 管理，它的 Skills
+
+65
+00:02:03,720 --&gt; 00:02:05,260
+還有它能用哪些工具
+
+66
+00:02:05,519 --&gt; 00:02:06,699
+以開頭我提到的
+
+67
+00:02:06,699 --&gt; 00:02:08,559
+那位會員想做的個人助理當作例子
+
+68
+00:02:08,720 --&gt; 00:02:11,639
+如果記帳，郵件，待辦，健身各開一個 Agent
+
+69
+00:02:11,779 --&gt; 00:02:14,000
+那你的個人背景，偏好和長期記憶
+
+70
+00:02:14,160 --&gt; 00:02:16,320
+就要想個辦法同步給四個 Agent
+
+71
+00:02:16,820 --&gt; 00:02:18,419
+如果沒有一個好的同步機制
+
+72
+00:02:18,419 --&gt; 00:02:20,259
+哪天你換了工作，改了作息
+
+73
+00:02:20,259 --&gt; 00:02:21,399
+就要一個一個去改
+
+74
+00:02:21,919 --&gt; 00:02:23,699
+更麻煩的是出問題的時候
+
+75
+00:02:23,779 --&gt; 00:02:26,059
+你得沿著整條流程一個一個查
+
+76
+00:02:26,199 --&gt; 00:02:28,740
+到底是誰漏了條件，誰看錯資料
+
+77
+00:02:29,080 --&gt; 00:02:30,679
+Anthropic 也有提醒過
+
+78
+00:02:30,679 --&gt; 00:02:32,520
+很多老闆直接照著自己的組織圖
+
+79
+00:02:32,699 --&gt; 00:02:33,899
+一個部門開一個 Agent
+
+80
+00:02:34,080 --&gt; 00:02:36,619
+最後反而陷入很高的同步和維護負擔
+
+81
+00:02:36,919 --&gt; 00:02:38,660
+但 single agent 就沒有這個問題
+
+82
+00:02:39,000 --&gt; 00:02:40,919
+因為背景只有一份， Skills 只有一套
+
+83
+00:02:40,979 --&gt; 00:02:42,479
+規則改一次就全部生效
+
+84
+00:02:42,479 --&gt; 00:02:44,380
+出了問題，也只要在一個地方找
+
+85
+00:02:44,759 --&gt; 00:02:45,699
+第二個痛點
+
+86
+00:02:45,839 --&gt; 00:02:47,399
+是資訊在交接的時候會掉
+
+87
+00:02:47,440 --&gt; 00:02:48,479
+而且如果有出錯
+
+88
+00:02:48,479 --&gt; 00:02:51,460
+這個錯誤會一路傳下去，甚至被放大
+
+89
+00:02:51,460 --&gt; 00:02:53,000
+主 Agent 在分派任務時
+
+90
+00:02:53,000 --&gt; 00:02:55,520
+通常只會把它認為相關的背景交給子 Agent
+
+91
+00:02:55,699 --&gt; 00:02:56,960
+子 Agent 做完回報時
+
+92
+00:02:56,960 --&gt; 00:02:58,699
+也只回傳整理後的結果
+
+93
+00:02:58,699 --&gt; 00:03:00,800
+資訊每交接一次就被壓縮一次
+
+94
+00:03:00,800 --&gt; 00:03:02,279
+關鍵細節就很容易不見
+
+95
+00:03:02,740 --&gt; 00:03:04,860
+更糟的是，後面的 Agent 拿到的是
+
+96
+00:03:04,860 --&gt; 00:03:05,940
+前面整理好的結論
+
+97
+00:03:06,199 --&gt; 00:03:07,839
+它沒辦法回頭看原始資料
+
+98
+00:03:07,880 --&gt; 00:03:10,699
+只能把前面的結果當成事實繼續往下做
+
+99
+00:03:11,240 --&gt; 00:03:12,360
+Google 的研究就發現
+
+100
+00:03:12,360 --&gt; 00:03:14,419
+在需要一步接一步推理的任務上
+
+101
+00:03:14,419 --&gt; 00:03:16,300
+他們測過的每一種 multi agent 架構
+
+102
+00:03:16,300 --&gt; 00:03:19,699
+表現都比單一 Agent 差了 39% 到 70%
+
+103
+00:03:19,899 --&gt; 00:03:21,820
+而如果是幾個 Agent 各做各的
+
+104
+00:03:21,820 --&gt; 00:03:22,720
+彼此不溝通
+
+105
+00:03:22,720 --&gt; 00:03:24,899
+錯誤甚至會被放大到 17 倍
+
+106
+00:03:24,919 --&gt; 00:03:25,619
+而 single agent
+
+107
+00:03:25,619 --&gt; 00:03:28,479
+從研究，整理到執行都在同一個 context 裡
+
+108
+00:03:28,479 --&gt; 00:03:29,619
+看得到原始資料
+
+109
+00:03:29,720 --&gt; 00:03:32,259
+也記得前面每一步是怎麼決定的
+
+110
+00:03:32,259 --&gt; 00:03:33,339
+一旦發現前面錯了
+
+111
+00:03:33,409 --&gt; 00:03:34,300
+它可以直接回頭改
+
+112
+00:03:34,300 --&gt; 00:03:36,160
+不用再找另一個 Agent 重新對齊
+
+113
+00:03:36,759 --&gt; 00:03:38,660
+第三個痛點是又貴又慢
+
+114
+00:03:38,660 --&gt; 00:03:39,679
+每多一次交接
+
+115
+00:03:39,699 --&gt; 00:03:42,240
+每個 Agent 都要重新讀指令，讀背景
+
+116
+00:03:42,300 --&gt; 00:03:44,059
+重新推理再回報
+
+117
+00:03:44,119 --&gt; 00:03:45,740
+Anthropic 也曾經分享過
+
+118
+00:03:45,740 --&gt; 00:03:47,160
+一個 Agent 做一次任務
+
+119
+00:03:47,160 --&gt; 00:03:49,979
+用掉的 Token 大約等於你跟 AI 聊 4 次天
+
+120
+00:03:50,080 --&gt; 00:03:51,259
+如果換成 multi agent
+
+121
+00:03:51,339 --&gt; 00:03:53,279
+大約等於聊 15 次天
+
+122
+00:03:53,279 --&gt; 00:03:54,860
+Anthropic 另一篇文章也提到
+
+123
+00:03:54,860 --&gt; 00:03:57,039
+做同樣的任務， multi agent 通常會比
+
+124
+00:03:57,039 --&gt; 00:03:59,199
+單一 Agent 多用 3 到 10 倍的 Token
+
+125
+00:03:59,259 --&gt; 00:04:01,080
+但如果把原本拆出去的子 Agent
+
+126
+00:04:01,080 --&gt; 00:04:02,419
+重新合併回單一 Agent
+
+127
+00:04:02,559 --&gt; 00:04:04,500
+再搭配 Skills 和工具使用時
+
+128
+00:04:04,500 --&gt; 00:04:06,740
+不僅執行速度變快， Token 成本下降
+
+129
+00:04:06,800 --&gt; 00:04:08,899
+連最終產出的品質反而還變好了
+
+130
+00:04:09,600 --&gt; 00:04:11,619
+我自己也是完全贊成這個觀點
+
+131
+00:04:11,660 --&gt; 00:04:13,419
+絕大多數的日常與專業任務
+
+132
+00:04:13,419 --&gt; 00:04:14,453
+都是用一個 Agent ＋
+
+133
+00:04:14,539 --&gt; 00:04:15,699
+合適的 Skills 與工具
+
+134
+00:04:15,860 --&gt; 00:04:19,079
+效率就已經能打趴一票複雜的多 Agent 系統
+
+135
+00:04:19,079 --&gt; 00:04:21,579
+OpenAI 在他們的 Agent 開發指南裡也建議
+
+136
+00:04:21,660 --&gt; 00:04:23,700
+先把單一 Agent 的能力用到最大
+
+137
+00:04:23,720 --&gt; 00:04:24,760
+真的有需要時
+
+138
+00:04:24,760 --&gt; 00:04:26,220
+再慢慢擴充成 multi agent
+
+139
+00:04:26,299 --&gt; 00:04:28,239
+才不會事情還沒做得更好
+
+140
+00:04:28,239 --&gt; 00:04:29,920
+先多了一堆帳單和設定要顧
+
+141
+00:04:30,880 --&gt; 00:04:32,679
+好，說了那麼多 multi agent 的缺點
+
+142
+00:04:32,679 --&gt; 00:04:34,399
+搞得好像這種做法一文不值
+
+143
+00:04:34,459 --&gt; 00:04:35,559
+但絕對不是這樣
+
+144
+00:04:35,660 --&gt; 00:04:36,940
+所以接下來我們聊聊
+
+145
+00:04:36,940 --&gt; 00:04:39,799
+哪些狀況確實比較適合多 agent 架構吧
+
+146
+00:04:39,799 --&gt; 00:04:40,140
+第一種
+
+147
+00:04:40,140 --&gt; 00:04:43,700
+就是需要同時往不同方向深入探索的場景
+
+148
+00:04:43,700 --&gt; 00:04:44,480
+假設你想比較
+
+149
+00:04:44,480 --&gt; 00:04:46,220
+各大電商平台年終慶的優惠
+
+150
+00:04:46,339 --&gt; 00:04:48,040
+就可以派很多個 subagents
+
+151
+00:04:48,040 --&gt; 00:04:48,790
+各負責一個平台
+
+152
+00:04:48,920 --&gt; 00:04:50,459
+有的去查折扣和優惠券
+
+153
+00:04:50,500 --&gt; 00:04:52,700
+有的發現刷指定信用卡還有回饋
+
+154
+00:04:53,200 --&gt; 00:04:55,760
+就會順著線索繼續追查適用銀行
+
+155
+00:04:55,760 --&gt; 00:04:56,600
+回饋上限
+
+156
+00:04:56,880 --&gt; 00:04:58,899
+以及能不能跟其他優惠疊加
+
+157
+00:04:59,339 --&gt; 00:05:00,739
+這類工作比較適合拆開
+
+158
+00:05:00,739 --&gt; 00:05:02,380
+讓多個 Agent 進行地毯式搜索
+
+159
+00:05:02,480 --&gt; 00:05:04,299
+因為每個 Agent 的責任範圍很明確
+
+160
+00:05:04,359 --&gt; 00:05:05,480
+彼此不會互相干擾
+
+161
+00:05:05,559 --&gt; 00:05:08,260
+更專心沿著自己找到的線索往下深挖
+
+162
+00:05:08,260 --&gt; 00:05:09,679
+比起一個 Agent 一家一家查
+
+163
+00:05:09,739 --&gt; 00:05:11,859
+更容易做到真正的深度調查
+
+164
+00:05:12,299 --&gt; 00:05:14,600
+Anthropic 也分享過一個很經典的案例
+
+165
+00:05:14,600 --&gt; 00:05:17,140
+他們要讓 agent 找出標普 500 指數裡
+
+166
+00:05:17,140 --&gt; 00:05:19,619
+所有資訊科技類公司的董事會成員
+
+167
+00:05:19,859 --&gt; 00:05:21,799
+面對這種大規模的平行調查
+
+168
+00:05:22,119 --&gt; 00:05:24,040
+multi agent 順利找出了完整名單
+
+169
+00:05:24,179 --&gt; 00:05:25,440
+而單一 Agent 卻因為
+
+170
+00:05:25,440 --&gt; 00:05:27,279
+只能一家公司接著一家慢慢查
+
+171
+00:05:27,420 --&gt; 00:05:29,119
+最後沒能完成任務
+
+172
+00:05:29,119 --&gt; 00:05:30,500
+第二種適合 multi agent 的情況
+
+173
+00:05:30,500 --&gt; 00:05:32,160
+是你希望避免球員兼裁判
+
+174
+00:05:32,279 --&gt; 00:05:33,399
+像是有另一個角色
+
+175
+00:05:33,399 --&gt; 00:05:35,260
+可以略過你跟主 agent 前面的討論
+
+176
+00:05:35,339 --&gt; 00:05:37,040
+避免任何先入為主的觀念
+
+177
+00:05:37,040 --&gt; 00:05:38,559
+來做一次客觀的檢查
+
+178
+00:05:38,940 --&gt; 00:05:41,420
+這就像我們自己寫的論文怎麼看怎麼順
+
+179
+00:05:41,420 --&gt; 00:05:43,040
+但如果找朋友幫你讀一遍
+
+180
+00:05:43,040 --&gt; 00:05:45,179
+他就可以幫你補上許多盲點
+
+181
+00:05:45,339 --&gt; 00:05:47,239
+而且拆成另一個 Agent 還有一個好處
+
+182
+00:05:47,399 --&gt; 00:05:49,200
+你可以限制它能做的事
+
+183
+00:05:49,200 --&gt; 00:05:50,320
+比方說在 Claude Code 裡
+
+184
+00:05:50,440 --&gt; 00:05:52,200
+你可以開一個只能讀檔案
+
+185
+00:05:52,200 --&gt; 00:05:53,339
+不能改檔案的審查員
+
+186
+00:05:53,639 --&gt; 00:05:54,839
+它看得到所有內容
+
+187
+00:05:54,839 --&gt; 00:05:56,160
+但就是改不了任何東西
+
+188
+00:05:56,619 --&gt; 00:05:58,359
+Claude Code 官方文件也特別強調
+
+189
+00:05:58,359 --&gt; 00:06:00,239
+這個限制是系統強制執行的
+
+190
+00:06:00,239 --&gt; 00:06:01,899
+不是在 prompt 裡拜託它不要改
+
+191
+00:06:02,320 --&gt; 00:06:03,980
+這樣審查員就只負責挑問題
+
+192
+00:06:03,980 --&gt; 00:06:05,579
+不會順手把你的東西改掉
+
+193
+00:06:06,140 --&gt; 00:06:07,119
+Code review 這件事情
+
+194
+00:06:07,119 --&gt; 00:06:08,940
+就很適合用多個 agent 來處理
+
+195
+00:06:09,000 --&gt; 00:06:11,239
+我之前那部關於 cross model review 的影片
+
+196
+00:06:11,239 --&gt; 00:06:12,320
+就是在做這件事情
+
+197
+00:06:12,440 --&gt; 00:06:14,140
+有興趣的朋友可以去看看
+
+198
+00:06:14,440 --&gt; 00:06:16,179
+第三種情況是跨機器的分工
+
+199
+00:06:16,299 --&gt; 00:06:17,579
+這是我自己的使用情境
+
+200
+00:06:17,660 --&gt; 00:06:18,880
+不一定是最好的做法
+
+201
+00:06:18,880 --&gt; 00:06:20,739
+但至少對我來說滿方便的
+
+202
+00:06:20,739 --&gt; 00:06:22,440
+所以也分享出來給各位參考
+
+203
+00:06:22,739 --&gt; 00:06:24,579
+簡單來說，我有一台本地主機
+
+204
+00:06:24,739 --&gt; 00:06:26,940
+上面跑著 OpenClaw 還有 Hermes Agent
+
+205
+00:06:27,079 --&gt; 00:06:28,820
+也部署了一些團隊內部的服務
+
+206
+00:06:28,899 --&gt; 00:06:31,299
+但我平常是在另一台主力電腦上做開發
+
+207
+00:06:31,700 --&gt; 00:06:34,019
+所以每當我想改那台電腦上的程式碼
+
+208
+00:06:34,019 --&gt; 00:06:36,000
+或者需要重新部署服務時
+
+209
+00:06:36,000 --&gt; 00:06:37,449
+我就會讓主力電腦上的 Claude
+
+210
+00:06:37,459 --&gt; 00:06:39,540
+直接跟那台本地主機上的 Agent 溝通
+
+211
+00:06:39,700 --&gt; 00:06:41,140
+比方說請它幫忙驗收
+
+212
+00:06:41,320 --&gt; 00:06:43,559
+或者部署有問題時請它提供錯誤代碼
+
+213
+00:06:43,579 --&gt; 00:06:45,260
+方便後續排查
+
+214
+00:06:45,260 --&gt; 00:06:46,640
+其實我也可以讓主力電腦
+
+215
+00:06:46,640 --&gt; 00:06:48,119
+直接連進本地主機操作
+
+216
+00:06:48,179 --&gt; 00:06:50,940
+但那台主機的 Agent 本來就住在那台電腦裡
+
+217
+00:06:50,940 --&gt; 00:06:52,000
+上面有哪些服務
+
+218
+00:06:52,000 --&gt; 00:06:52,839
+檔案放在哪裡
+
+219
+00:06:52,839 --&gt; 00:06:55,720
+部署要走哪些步驟它都已經一清二楚
+
+220
+00:06:55,720 --&gt; 00:06:58,239
+而我主力電腦上的 Agent 也不用知道這些細節
+
+221
+00:06:58,239 --&gt; 00:07:00,559
+只要有問題就問，然後拿到結果就好
+
+222
+00:07:00,559 --&gt; 00:07:01,399
+對我來說兩個 agent
+
+223
+00:07:01,399 --&gt; 00:07:02,480
+就是不同部門的夥伴
+
+224
+00:07:02,480 --&gt; 00:07:04,480
+有時會需要進行跨部門溝通
+
+225
+00:07:04,640 --&gt; 00:07:06,179
+而我希望這個溝通的過程
+
+226
+00:07:06,179 --&gt; 00:07:08,239
+不需要我來當人肉傳話筒
+
+227
+00:07:08,299 --&gt; 00:07:10,500
+在兩台電腦之間複製貼上
+
+228
+00:07:10,579 --&gt; 00:07:12,339
+好，講完三個 multi agent 的優點
+
+229
+00:07:12,339 --&gt; 00:07:13,959
+我們快速整理一下
+
+230
+00:07:14,066 --&gt; 00:07:15,700
+multi agent 的壞處是難維護
+
+231
+00:07:15,880 --&gt; 00:07:17,519
+資訊在交接時比較容易掉
+
+232
+00:07:17,559 --&gt; 00:07:19,260
+過程中的錯誤可能會被放大
+
+233
+00:07:19,260 --&gt; 00:07:20,179
+而且又貴又慢
+
+234
+00:07:20,320 --&gt; 00:07:22,799
+好處主要是可以分頭進行更加深入的探索
+
+235
+00:07:22,899 --&gt; 00:07:24,339
+還有做到 context 隔離
+
+236
+00:07:24,519 --&gt; 00:07:26,619
+找一個客觀的角色來進行審查
+
+237
+00:07:27,119 --&gt; 00:07:28,320
+對大多數人來說
+
+238
+00:07:28,380 --&gt; 00:07:29,959
+最常用到 multi agent 的情況
+
+239
+00:07:29,959 --&gt; 00:07:31,000
+其實就是 research
+
+240
+00:07:31,000 --&gt; 00:07:33,880
+同時派好幾個 Agent 往不同方向查資料
+
+241
+00:07:34,000 --&gt; 00:07:35,440
+最後再把結果整理回來
+
+242
+00:07:35,799 --&gt; 00:07:37,200
+像 Claude 的 Research 功能
+
+243
+00:07:37,200 --&gt; 00:07:38,320
+背後就是這樣的架構
+
+244
+00:07:38,500 --&gt; 00:07:39,859
+你在 Claude Code 裡請它派
+
+245
+00:07:40,009 --&gt; 00:07:40,940
+subagent 分頭去查
+
+246
+00:07:40,980 --&gt; 00:07:42,050
+也是同一個道理
+
+247
+00:07:42,320 --&gt; 00:07:43,140
+除此之外
+
+248
+00:07:43,160 --&gt; 00:07:44,839
+你日常遇到的大部分任務
+
+249
+00:07:44,839 --&gt; 00:07:47,440
+規模通常沒那麼大，又很依賴同一份 context
+
+250
+00:07:47,700 --&gt; 00:07:50,100
+所以我的建議就跟影片一開始說的一樣
+
+251
+00:07:50,100 --&gt; 00:07:52,700
+大多數人，先從 single agent 開始就好
+
+252
+00:07:53,059 --&gt; 00:07:54,880
+而要打造一個好用的 single agent
+
+253
+00:07:54,959 --&gt; 00:07:56,100
+做法其實很簡單
+
+254
+00:07:56,119 --&gt; 00:07:58,420
+就是把它需要的東西分成兩層
+
+255
+00:07:58,432 --&gt; 00:07:59,696
+第一層是共同背景
+
+256
+00:07:59,696 --&gt; 00:08:02,057
+就是一份每次開工都會先讀的檔案
+
+257
+00:08:02,057 --&gt; 00:08:04,016
+像 Claude Code 的 CLAUDE.md
+
+258
+00:08:04,016 --&gt; 00:08:05,237
+它比較像一份總導覽
+
+259
+00:08:05,336 --&gt; 00:08:06,516
+裡面包含關於你
+
+260
+00:08:06,516 --&gt; 00:08:08,537
+或者關於這個專案必須知道的資訊
+
+261
+00:08:08,676 --&gt; 00:08:09,756
+以及遇到什麼事情
+
+262
+00:08:09,756 --&gt; 00:08:10,877
+應該去哪裡找資料
+
+263
+00:08:10,936 --&gt; 00:08:13,697
+這樣就可以避免把細節全部塞進來
+
+264
+00:08:13,697 --&gt; 00:08:15,376
+第二層是各種任務的做法
+
+265
+00:08:15,376 --&gt; 00:08:17,417
+最主流的方式是寫成一個一個 Skill
+
+266
+00:08:17,577 --&gt; 00:08:19,337
+如果某一步需要真的去操作
+
+267
+00:08:19,337 --&gt; 00:08:21,036
+像是查帳，讀 PDF
+
+268
+00:08:21,036 --&gt; 00:08:22,376
+就再配一個工具給它
+
+269
+00:08:22,690 --&gt; 00:08:24,849
+比方說記帳 Skill 裡寫好記帳的步驟
+
+270
+00:08:24,870 --&gt; 00:08:26,430
+走到查帳那一步時
+
+271
+00:08:26,430 --&gt; 00:08:28,590
+Agent 再呼叫查帳工具去查
+
+272
+00:08:28,590 --&gt; 00:08:29,090
+這樣一來
+
+273
+00:08:29,090 --&gt; 00:08:31,050
+你原本想另外開一個記帳 Agent
+
+274
+00:08:31,150 --&gt; 00:08:32,490
+現在只要給同一個 Agent
+
+275
+00:08:32,490 --&gt; 00:08:34,372
+一個 Skill 加一個工具就好
+
+276
+00:08:34,372 --&gt; 00:08:35,434
+這兩層都很重要
+
+277
+00:08:35,773 --&gt; 00:08:37,634
+但今天我想把重點放在第二層
+
+278
+00:08:37,733 --&gt; 00:08:39,953
+因為 Skill 一多，問題就來了
+
+279
+00:08:39,953 --&gt; 00:08:40,833
+要讓 Agent 好用
+
+280
+00:08:41,194 --&gt; 00:08:42,234
+我們得解決四個問題
+
+281
+00:08:42,574 --&gt; 00:08:43,793
+Agent 找不找得到對的 Skill
+
+282
+00:08:44,193 --&gt; 00:08:45,434
+能不能只讀到需要的資訊
+
+283
+00:08:45,873 --&gt; 00:08:47,474
+知不知道怎樣才算把任務做完
+
+284
+00:08:47,714 --&gt; 00:08:49,814
+還有這些 Skill 要怎麼長期保持好用
+
+285
+00:08:50,334 --&gt; 00:08:51,994
+前兩個問題可以用手機 App 來想
+
+286
+00:08:52,113 --&gt; 00:08:53,494
+你的手機可以裝一堆 App
+
+287
+00:08:53,494 --&gt; 00:08:55,773
+但平常它們只是桌面上的圖示和名字
+
+288
+00:08:55,834 --&gt; 00:08:57,353
+看一眼就知道要點哪個
+
+289
+00:08:57,353 --&gt; 00:08:59,373
+點開之後才看到裡面的功能
+
+290
+00:08:59,373 --&gt; 00:09:01,613
+少用的設定藏在更深的選單裡
+
+291
+00:09:01,814 --&gt; 00:09:03,373
+Skills 也是這樣運作的
+
+292
+00:09:03,373 --&gt; 00:09:04,433
+先講第一個問題
+
+293
+00:09:04,574 --&gt; 00:09:06,154
+也就是要讓 Agent 找得到
+
+294
+00:09:06,354 --&gt; 00:09:08,333
+Agent 平常會拿到一份很短的 Skill 清單
+
+295
+00:09:08,473 --&gt; 00:09:10,373
+上面只有每個 Skill 的名稱和描述
+
+296
+00:09:10,454 --&gt; 00:09:12,173
+就像手機桌面上的 App 圖示
+
+297
+00:09:12,454 --&gt; 00:09:14,454
+當你丟一個新任務給它時
+
+298
+00:09:14,600 --&gt; 00:09:15,914
+Agent 先掃一眼這份清單
+
+299
+00:09:16,313 --&gt; 00:09:17,274
+判斷該用哪個 Skill
+
+300
+00:09:17,473 --&gt; 00:09:19,394
+所以描述要寫清楚這個 Skill 是什麼
+
+301
+00:09:19,533 --&gt; 00:09:20,353
+什麼時候該用
+
+302
+00:09:20,829 --&gt; 00:09:22,110
+Agent 會不會打開一個 Skill
+
+303
+00:09:22,110 --&gt; 00:09:23,670
+看的不是裡面寫得多好
+
+304
+00:09:23,670 --&gt; 00:09:25,409
+而是這段描述寫得夠不夠清楚
+
+305
+00:09:25,870 --&gt; 00:09:28,089
+如果你把一個 Skill 取名叫理財小幫手
+
+306
+00:09:28,149 --&gt; 00:09:30,329
+描述只寫幫忙處理跟錢有關的事
+
+307
+00:09:30,389 --&gt; 00:09:32,190
+那不管是存錢規劃，投資分析
+
+308
+00:09:32,190 --&gt; 00:09:34,589
+還是單純記一筆午餐費， Agent 都會搞混
+
+309
+00:09:34,589 --&gt; 00:09:37,069
+但如果你改叫日常消費記帳
+
+310
+00:09:37,110 --&gt; 00:09:39,089
+描述寫整理每日消費明細
+
+311
+00:09:39,089 --&gt; 00:09:41,269
+自動分類花費並更新本月餘額
+
+312
+00:09:41,310 --&gt; 00:09:43,409
+收到帳單或消費紀錄時使用
+
+313
+00:09:43,409 --&gt; 00:09:44,516
+你把帳單丟給它
+
+314
+00:09:44,663 --&gt; 00:09:46,490
+它就更能精準的觸發這個 skill
+
+315
+00:09:46,890 --&gt; 00:09:47,856
+第二個要解決的問題
+
+316
+00:09:47,856 --&gt; 00:09:50,055
+是讓 Agent 可以精準的讀到資訊
+
+317
+00:09:50,196 --&gt; 00:09:51,176
+選好 Skill 之後
+
+318
+00:09:51,176 --&gt; 00:09:54,596
+也不是一口氣把幾萬字的資料全塞進腦袋
+
+319
+00:09:54,769 --&gt; 00:09:55,935
+Agent 大多數時候應該要
+
+320
+00:09:55,935 --&gt; 00:09:57,416
+先讀這個 Skill 的主要內容
+
+321
+00:09:57,496 --&gt; 00:09:59,336
+只有真的碰到特殊狀況時
+
+322
+00:09:59,336 --&gt; 00:10:00,775
+才去讀附帶的參考文件
+
+323
+00:10:00,815 --&gt; 00:10:02,355
+這叫 Progressive Disclosure
+
+324
+00:10:02,736 --&gt; 00:10:04,356
+也就是漸進式揭露
+
+325
+00:10:04,356 --&gt; 00:10:06,356
+實務上的做法是把每次都會用到的
+
+326
+00:10:06,356 --&gt; 00:10:07,016
+放在主文件
+
+327
+00:10:07,195 --&gt; 00:10:09,076
+只有某些情況才會用到的
+
+328
+00:10:09,076 --&gt; 00:10:10,135
+拆出去放參考文件
+
+329
+00:10:10,135 --&gt; 00:10:11,395
+並在主文件裡寫清楚
+
+330
+00:10:11,395 --&gt; 00:10:12,656
+什麼情況要去讀哪一份
+
+331
+00:10:13,029 --&gt; 00:10:14,769
+一樣拿日常消費記帳來說
+
+332
+00:10:14,929 --&gt; 00:10:16,010
+擷取日期，金額
+
+333
+00:10:16,029 --&gt; 00:10:17,330
+歸類到餐飲或交通
+
+334
+00:10:17,490 --&gt; 00:10:20,209
+這些每次記帳都會做，就放在主文件裡
+
+335
+00:10:20,209 --&gt; 00:10:22,029
+至於出國刷外幣怎麼換算匯率
+
+336
+00:10:22,229 --&gt; 00:10:23,570
+信用卡分期怎麼拆帳
+
+337
+00:10:23,669 --&gt; 00:10:25,190
+只有偶爾才碰到
+
+338
+00:10:25,190 --&gt; 00:10:26,769
+就拆出去放一份參考文件
+
+339
+00:10:26,769 --&gt; 00:10:27,810
+主文件只留一句
+
+340
+00:10:27,810 --&gt; 00:10:29,950
+遇到外幣消費或分期帳單時
+
+341
+00:10:29,950 --&gt; 00:10:31,849
+請讀特殊帳務換算規則
+
+342
+00:10:31,849 --&gt; 00:10:33,130
+這樣主文件才會乾淨
+
+343
+00:10:33,190 --&gt; 00:10:35,250
+Agent 也更能專心在主要步驟上
+
+344
+00:10:35,795 --&gt; 00:10:37,036
+第三個要解決的問題
+
+345
+00:10:37,036 --&gt; 00:10:38,755
+是讓 Agent 把事情做對
+
+346
+00:10:38,896 --&gt; 00:10:40,716
+Agent 要知道做到哪裡才算完
+
+347
+00:10:40,716 --&gt; 00:10:42,975
+所以要給它可以檢查的完成標準
+
+348
+00:10:42,975 --&gt; 00:10:44,296
+只在 Skill 最後寫一句
+
+349
+00:10:44,296 --&gt; 00:10:46,575
+請幫我認真完成或把帳算清楚
+
+350
+00:10:46,575 --&gt; 00:10:47,556
+是沒有用的
+
+351
+00:10:47,556 --&gt; 00:10:49,355
+因為 Agent 沒辦法從這句話判斷
+
+352
+00:10:49,355 --&gt; 00:10:51,035
+到底做到什麼程度才算做完
+
+353
+00:10:51,569 --&gt; 00:10:52,550
+比較有效的做法
+
+354
+00:10:52,610 --&gt; 00:10:56,009
+是把完成標準寫成可以一條一條核對的條件
+
+355
+00:10:56,009 --&gt; 00:10:57,829
+例如在記帳 Skill 最後寫清楚
+
+356
+00:10:57,829 --&gt; 00:10:59,889
+每一筆紀錄都附上原始消費明細
+
+357
+00:11:00,050 --&gt; 00:11:02,030
+所有分類加總要跟帳單總額一致
+
+358
+00:11:02,110 --&gt; 00:11:04,030
+看不懂的商家或對不上的金額
+
+359
+00:11:04,030 --&gt; 00:11:05,809
+單獨列出來給我確認
+
+360
+00:11:05,809 --&gt; 00:11:06,689
+有了這份清單
+
+361
+00:11:06,749 --&gt; 00:11:08,850
+Agent 才知道什麼叫做真正做完了
+
+362
+00:11:09,474 --&gt; 00:11:10,720
+最後一個要解決的問題
+
+363
+00:11:10,720 --&gt; 00:11:12,301
+是讓 Skill 保持長期好用
+
+364
+00:11:12,381 --&gt; 00:11:14,320
+其實也就是維護你的 Skill
+
+365
+00:11:14,400 --&gt; 00:11:16,661
+Skill 是需要定期整理和實測的
+
+366
+00:11:17,050 --&gt; 00:11:18,509
+很多人的 Skill 越寫越長
+
+367
+00:11:18,509 --&gt; 00:11:20,329
+遇到一次問題就補一條規則
+
+368
+00:11:20,469 --&gt; 00:11:23,670
+最後整份 Skill 變得又臭又長，前後矛盾
+
+369
+00:11:23,670 --&gt; 00:11:24,750
+所以每隔一段時間
+
+370
+00:11:24,750 --&gt; 00:11:26,310
+都應該回頭檢查一下
+
+371
+00:11:26,310 --&gt; 00:11:27,529
+裡面有沒有重複的內容
+
+372
+00:11:27,529 --&gt; 00:11:28,550
+已經過時的規定
+
+373
+00:11:28,550 --&gt; 00:11:31,250
+或是根本不會對 Agent 行為造成影響的指令
+
+374
+00:11:31,469 --&gt; 00:11:34,409
+比方說實作的時候請小心這種廢話
+
+375
+00:11:34,409 --&gt; 00:11:36,149
+有的話就測試看看刪掉之後
+
+376
+00:11:36,149 --&gt; 00:11:37,350
+產出品質有沒有變差
+
+377
+00:11:37,529 --&gt; 00:11:39,130
+然後大膽刪掉吧
+
+378
+00:11:39,130 --&gt; 00:11:40,850
+現在用 AI 產生一份文件
+
+379
+00:11:40,850 --&gt; 00:11:41,930
+就是幾秒鐘的事情
+
+380
+00:11:41,949 --&gt; 00:11:43,569
+但我一直覺得能有意識地
+
+381
+00:11:43,569 --&gt; 00:11:44,750
+寫出乾淨的 agent 文件
+
+382
+00:11:44,790 --&gt; 00:11:46,730
+讓 agent 讀得懂，人也好維護
+
+383
+00:11:46,790 --&gt; 00:11:47,969
+在 agentic 的時代
+
+384
+00:11:47,969 --&gt; 00:11:49,449
+或許是最寶貴的能力了吧
+
+385
+00:11:50,209 --&gt; 00:11:51,990
+你可以把這部影片丟給你的 AI
+
+386
+00:11:52,009 --&gt; 00:11:53,730
+請它幫你的文件做一次健檢
+
+387
+00:11:53,949 --&gt; 00:11:55,490
+如果你平常沒有特別在維護
+
+388
+00:11:55,649 --&gt; 00:11:58,250
+相信我，它一定會找出不少毛病
+
+389
+00:11:58,250 --&gt; 00:12:00,949
+我自己的做法則是把這部影片提到的一些原則
+
+390
+00:12:00,949 --&gt; 00:12:02,949
+還有之前分享過的 Matt Pocock 心法
+
+391
+00:12:03,050 --&gt; 00:12:04,449
+整理成了一個叫做
+
+392
+00:12:04,449 --&gt; 00:12:06,089
+Clean Document Writing 的 skill
+
+393
+00:12:06,089 --&gt; 00:12:08,170
+不管是寫新的 skill ，整理 CLAUDE.md
+
+394
+00:12:08,529 --&gt; 00:12:09,949
+還是平常的文件整理
+
+395
+00:12:09,990 --&gt; 00:12:11,190
+只要觸發這個 skill
+
+396
+00:12:11,415 --&gt; 00:12:13,870
+agent 在寫文件時就會照著這些習慣來
+
+397
+00:12:13,870 --&gt; 00:12:15,750
+你可以自己根據影片提到的原則
+
+398
+00:12:15,870 --&gt; 00:12:18,329
+還有你的喜好去製作類似的 skill
+
+399
+00:12:18,589 --&gt; 00:12:19,610
+如果懶得自己做
+
+400
+00:12:19,709 --&gt; 00:12:22,409
+這個 skill 我會放在本期的會員文章裡
+
+401
+00:12:22,409 --&gt; 00:12:25,290
+有興趣的朋友可以在影片下方資訊欄找到連結
+
+402
+00:12:25,670 --&gt; 00:12:26,649
+影片的最後
+
+403
+00:12:26,649 --&gt; 00:12:28,350
+如果我們回到開頭那位會員的問題
+
+404
+00:12:28,509 --&gt; 00:12:30,529
+記帳，郵件，待辦，健身
+
+405
+00:12:30,529 --&gt; 00:12:32,649
+針對這四個領域，需要開四個 Agent 嗎
+
+406
+00:12:32,990 --&gt; 00:12:33,730
+我的答案是
+
+407
+00:12:33,730 --&gt; 00:12:36,209
+一個 Agent 配四個 Skill 就夠了
+
+408
+00:12:36,209 --&gt; 00:12:37,409
+等到哪天你真的遇到
+
+409
+00:12:37,409 --&gt; 00:12:38,610
+一個 Agent 處理不了的事
+
+410
+00:12:38,610 --&gt; 00:12:40,050
+你就會發自內心的思考
+
+411
+00:12:40,050 --&gt; 00:12:41,649
+要是我有多個 agent 就好了
+
+412
+00:12:41,649 --&gt; 00:12:44,110
+這時候再來轉換架構也不遲
+
+413
+00:12:44,110 --&gt; 00:12:46,009
+好的，那以上就是今天的內容
+
+414
+00:12:46,009 --&gt; 00:12:47,430
+希望對你們有所幫助
+
+415
+00:12:47,430 --&gt; 00:12:49,909
+各位喜歡的話記得幫我按讚追蹤加分享
+
+416
+00:12:50,050 --&gt; 00:12:51,769
+這是我持續創作下去的動力
+
+417
+00:12:51,870 --&gt; 00:12:52,610
+我們下次見
+
+</pre></div><div class="raw-block" data-field="raw_source_item" data-raw-type="description"><div class="raw-label">YouTube 影片說明<button class="copy-btn" id="raw_description_4334728128_srt" onclick="copyRaw(this,'raw_description_4334728128_srt')">📋 複製 SRT</button><button class="copy-btn" id="raw_description_4334728128_text" onclick="copyRawText(this,'raw_description_4334728128_text')">📋 複製純文字</button></div><pre>網路上很多讓人心動的 multi agent 架構，但多數人真正需要的，是一個 Agent 配上合適的 Skills。這支影片拆解多 Agent 難維護、交接掉資訊、又貴又慢三個痛點，說明平行深度探索、獨立審查、跨機器分工這三種情況才值得拆，最後分享打造單一 Agent 的兩層架構，以及 Skill 一多之後要解決的四個問題。</pre></div></details>
+
+  <footer>
+    <p>來源：<a href="https://youtu.be/n_dhqjyCb-U" target="_blank" rel="noopener">https://youtu.be/n_dhqjyCb-U</a></p>
+    <p>本報告由 youtube-content skill 從結構化 JSON 自動渲染，JSON 為唯一資料源。</p>
+  </footer>
+</div>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme-toggle'),s=localStorage.getItem('yt-theme');if(s==='light'){r.classList.add('light');b.textContent='☀️'}else if(!s&&window.matchMedia('(prefers-color-scheme:light)').matches){r.classList.add('light');b.textContent='☀️'}window.toggleTheme=function(){r.classList.toggle('light');var l=r.classList.contains('light');b.textContent=l?'☀️':'🌙';localStorage.setItem('yt-theme',l?'light':'dark')}})()
+
+function copyRaw(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var txt=pre.textContent;navigator.clipboard.writeText(txt).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製 SRT';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+function copyRawText(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var lines=pre.textContent.split('\n');var txt='';for(var i=0;i<lines.length;i++){var l=lines[i].trim();if(!/^\d+$/.test(l)&&!/^\d{2}:\d{2}:\d{2},\d{3}\s*-->/.test(l)&&l!==''){txt+=lines[i]+'\n'}}navigator.clipboard.writeText(txt.trim()).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製純文字';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+</script>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Hermes Docs. Powered by AI.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
