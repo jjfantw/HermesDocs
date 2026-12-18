@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>把 AI 當成隨時待命的私人教練 - Hermes Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; line-height: 1.8; color: var(--fg, #333); background: var(--bg, #f8f9fa); transition: background .2s, color .2s; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .back-bar { background: var(--card, #343a40); padding: 12px 0; transition: background .2s; }
+    .back-bar a { color: var(--fg, #fff); text-decoration: none; font-size: 0.95rem; }
+    .back-bar a:hover { text-decoration: underline; }
+    .back-bar a::before { content: "← "; }
+    article { background: var(--card, #fff); border-radius: 8px; padding: 40px; margin: 24px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: background .2s, box-shadow .2s; }
+    article h1 { font-size: 1.8rem; margin-bottom: 12px; color: var(--fg, #212529); }
+    article .meta { color: var(--muted, #868e96); font-size: 0.9rem; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border, #e9ecef); }
+    article .content { font-size: 1rem; }
+    article .content p { margin-bottom: 16px; }
+    article .content img { max-width: 100%; height: auto; border-radius: 4px; margin: 16px 0; }
+    article .content pre { background: var(--card, #f1f3f5); padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content code { background: var(--card, #f1f3f5); padding: 2px 6px; border-radius: 3px; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content ul, article .content ol { margin: 8px 0 16px 24px; }
+    article .content blockquote { border-left: 4px solid var(--accent, #667eea); padding-left: 16px; color: var(--muted, #495057); margin: 16px 0; }
+    footer { background: var(--card, #343a40); color: var(--muted, #868e96); text-align: center; padding: 20px 0; font-size: 0.9rem; margin-top: 40px; transition: background .2s, color .2s; }
+
+    @media (max-width: 600px) {
+      article { padding: 20px; }
+      article h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="back-bar">
+    <div class="container">
+      <a href="../index.html">返回首頁</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <article>
+      <h1>把 AI 當成隨時待命的私人教練</h1>
+      <div class="meta">
+        <span class="date">發布時間：2026-12-18 20:12</span>
+      </div>
+      <div class="content">
+        <style>
+
+:root {
+  --bg:#0f0f12; --card:#1a1a20; --fg:#e8e8ea; --muted:#9a9aa3;
+  --accent:#d4a574; --accent-soft:#f0d9b8; --border:#2a2a32; --quote-bg:#2a2018;
+}
+:root.light {
+  --bg:#f8f9fa; --card:#ffffff; --fg:#1a1a2e; --muted:#6b7280;
+  --accent:#b8860b; --accent-soft:#8b6914; --border:#e5e7eb; --quote-bg:#fef3e2;
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background:var(--bg); color:var(--fg); line-height:1.75; }
+.wrap { max-width: 800px; margin: 0 auto; padding: 40px 24px 72px; }
+header.hero { text-align:center; border-bottom:1px solid var(--border); padding-bottom:2rem; margin-bottom:2.5rem; }
+.eyebrow { color: var(--accent); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; font-weight:700; }
+h1 { margin:0 0 12px; font-size: 28px; line-height: 1.4; color:var(--fg); font-weight:700; }
+.meta { display:flex; flex-wrap:wrap; justify-content:center; gap: 8px 16px; color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+.meta a { color: var(--accent); text-decoration:none; }
+.meta a:hover { text-decoration:underline; }
+h2 { font-size: 18px; margin: 0 0 12px; padding-left: 12px; border-left: 4px solid var(--accent); color:var(--fg); }
+section { margin-bottom: 28px; }
+.card { background: var(--card); border:1px solid var(--border); border-radius: 12px; padding: 18px 24px; }
+.intro { background: var(--card); border-left: 3px solid var(--accent); padding: 1.5rem 1.75rem; border-radius: 4px; }
+.intro p { color: var(--muted); }
+.intro p + p { margin-top: 0.75rem; }
+.lesson { background: var(--card); border:1px solid var(--border); border-radius:8px; padding: 1.75rem 1.75rem 1.5rem; margin-bottom:1.25rem; }
+.lesson-head { display:flex; align-items:baseline; gap:0.75rem; margin-bottom:0.75rem; flex-wrap:wrap; }
+.lesson .num { font-family: Georgia, serif; font-size:1.6rem; font-weight:700; color: var(--accent); line-height:1; }
+.lesson h2 { flex:1; margin:0; padding:0; border:none; font-size:1.2rem; }
+.lesson .ts-badge { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12px; color: var(--muted); background: var(--card); padding:2px 8px; border-radius:999px; border:1px solid var(--border); }
+.lesson .tag { display:inline-block; background: var(--quote-bg); color: var(--accent-soft); font-size:0.8rem; padding:0.15rem 0.6rem; border-radius:3px; border:1px solid var(--accent); margin-top:0.6rem; }
+.lesson .body p { margin-top:0.5rem; color: var(--fg); }
+.lesson .body strong { color: var(--accent-soft); }
+.closing { background: linear-gradient(135deg, var(--quote-bg) 0%, var(--card) 100%); border:1px solid var(--accent); border-radius:8px; padding:2rem; text-align:center; }
+.closing .quote { font-size:1.05rem; color: var(--accent-soft); font-style:italic; line-height:1.6; }
+.lesson-cmds { margin-top:1rem; padding-top:0.75rem; border-top:1px dashed var(--border); }
+.cmds-heading { font-size:0.85rem; color: var(--accent); margin:0 0 0.5rem; font-weight:600; }
+.cmds-list { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.cmds-list li { display:inline-block; }
+.cmds-list code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12.5px; background: var(--quote-bg); color: var(--accent-soft); padding:3px 10px; border-radius:4px; border:1px solid var(--border); white-space:nowrap; }
+.key-points ol { list-style:none; margin:0; padding:0; }
+.key-points li { display:flex; gap:14px; padding:10px 0; border-bottom:1px dashed var(--border); }
+.key-points li:last-child { border-bottom:none; }
+.key-points .ts { color: var(--accent); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:13px; min-width:52px; padding-top:2px; flex-shrink:0; }
+.tags-box { display:flex; flex-wrap:wrap; gap:8px; }
+.tag-chip { background: var(--quote-bg); color: var(--accent-soft); border-radius:999px; padding:4px 12px; font-size:13px; border:1px solid var(--border); }
+.uncertain li, .glossary td { color: var(--accent-soft); }
+table.glossary { width:100%; border-collapse:collapse; font-size:13.5px; }
+table.glossary td, table.glossary th { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; }
+details.raw-appendix { border:1px dashed var(--border); border-radius:8px; padding: 4px 18px; }
+details.raw-appendix summary { cursor:pointer; padding:12px 0; color: var(--muted); font-size:13.5px; user-select:none; }
+details.raw-appendix summary:hover { color: var(--accent); }
+.raw-block { margin: 8px 0 16px; }
+.raw-block .raw-label { font-size:12px; color: var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+.raw-block pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size:13.5px; color: var(--muted); background: var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height: 420px; overflow-y:auto; }
+.raw-block .copy-btn { float:right; background:var(--card); border:1px solid var(--border); border-radius:6px; padding:3px 10px; font-size:12px; color:var(--muted); cursor:pointer; transition:all .15s; margin-top:-2px; }
+.raw-block .copy-btn:hover { color:var(--accent); border-color:var(--accent); background:var(--quote-bg); }
+.raw-block .copy-btn.copied { color:var(--accent-soft); border-color:var(--accent); background:var(--quote-bg); }
+footer { color: var(--muted); font-size:12px; text-align:center; margin-top:32px; padding-top:1.5rem; border-top:1px solid var(--border); }
+footer a { color: var(--accent); }
+@media (max-width: 600px) { h1 { font-size: 22px; } .lesson { padding: 1.25rem; } .lesson h2 { flex-basis: 100%; } }
+
+/* ── Theme toggle ─────────────────────────────────────────────── */
+.theme-toggle-wrap { position:absolute; top:0; right:0; padding:0.5rem; }
+#theme-toggle { background:none; border:1px solid var(--border); border-radius:999px; padding:4px 10px; cursor:pointer; font-size:16px; line-height:1; color:var(--fg); transition:background .15s; }
+#theme-toggle:hover { background:var(--card); }
+header.hero { position:relative; }
+
+</style>
+<div class="wrap" data-field="report">
+  <header class="hero">
+    <div class="theme-toggle-wrap"><button id="theme-toggle" onclick="toggleTheme()" aria-label="切換深淺色模式">🌙</button></div>
+    <div class="eyebrow">YouTube 影片重點整理</div>
+    <h1 data-field="title">把 AI 當成隨時待命的私人教練</h1>
+    <div class="meta"><span data-field="channel">📺 夏博士Dr. Yuni Xia</span><span data-field="duration">⏱ 03:01</span><span data-field="published_date">🗓 2026-12-18</span><span data-field="original_language">🌐 中文</span><a data-field="source_url" href="https://youtube.com/shorts/OO5g-nojEZY?si=Ps6DdoE1wM39j2Jh" target="_blank" rel="noopener">🔗 https://youtube.com/shorts/OO5g-nojEZY?si=Ps6DdoE1wM39j2Jh</a></div>
+  </header>
+
+  <section class="intro" data-field="summary"><p>影片主張，一般人現在可藉由 AI 取得隨時可用的指導與回饋。示範中，講者把自己的自媒體影片交給 GPT 分析，取得內容、封面、表達與剪輯方向的具體回饋；同一做法也可用於語言、運動、面試與演講練習。</p></section>
+  <section class="lessons" data-field="lessons"><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">01</span><h2 data-field="lesson_title">AI 把指導與回饋的門檻降低</h2><span class="ts-badge" data-field="lesson_timestamp">00:00</span></div><div class="body" data-field="lesson_body"><p>講者將 AI 描述為不嫌人笨、不嫌人煩、可隨時待命的私人教練。影片以私人教練、作業指導與專業老師為例，指出高品質指導與回饋是加速學習的重要資源。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">02</span><h2 data-field="lesson_title">用影片讓 AI 做可執行的觀察</h2><span class="ts-badge" data-field="lesson_timestamp">00:42</span></div><div class="body" data-field="lesson_body"><p>影片表示 AI 能讀文字、看圖片，也能結合上傳影片的畫面與聲音，觀察使用者的做法並指出可改進處。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">03</span><h2 data-field="lesson_title">自媒體示範：把模糊批評變成具體回饋</h2><span class="ts-badge" data-field="lesson_timestamp">01:11</span></div><div class="body" data-field="lesson_body"><p>講者把自己的影片交給 GPT，要求以專業導演的角度分析。影片列舉的觀察面向包括吸引力、語速、停頓、表情動作、內容、標題、封面、圖片、觀點與剪輯。</p><p>示範中提出的回饋包含影片偏長、封面光線偏暗、眼鏡反光，以及某些內容可能引發爭議；講者也提到前幾秒製造衝突、使用數字與音效、在約 5 到 15 秒切換人物等剪輯意見。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">04</span><h2 data-field="lesson_title">將回饋循環用在各種技能練習</h2><span class="ts-badge" data-field="lesson_timestamp">02:12</span></div><div class="body" data-field="lesson_body"><p>講者說這個方法不限於自媒體，也可用於英語、游泳、網球、面試與演講：先錄下練習影片，再讓 AI 分析可改進處。</p><p>影片以改進週期作結：重複同樣錯誤不等於進步；每天練習、每天獲得回饋、每天改善一點，長期差距可能很大。</p></div></article></section>
+  <section class="closing" data-field="closing_quote"><p class="quote">你現在有一個 24 小時待命的私人教練了。</p></section>
+  
+
+  <section class="key-points" data-field="key_points">
+    <h2>重點時間戳索引</h2>
+    <div class="card"><ol><li data-field="key_point" data-timestamp="00:00"><span class="ts">00:00</span><span class="text" data-field="key_point_text">AI 讓一般人可取得隨時待命的「私人教練」式指導與回饋。</span></li><li data-field="key_point" data-timestamp="00:20"><span class="ts">00:20</span><span class="text" data-field="key_point_text">講者以高品質指導與回饋為例，說明它原本是較稀缺的學習資源。</span></li><li data-field="key_point" data-timestamp="00:42"><span class="ts">00:42</span><span class="text" data-field="key_point_text">AI 能閱讀文字、看圖片，並分析上傳影片的畫面與聲音，協助找出可改進之處。</span></li><li data-field="key_point" data-timestamp="01:11"><span class="ts">01:11</span><span class="text" data-field="key_point_text">示範把自媒體影片交給 GPT 從導演角度分析吸引力、語速、停頓、表情動作、內容與剪輯。</span></li><li data-field="key_point" data-timestamp="02:12"><span class="ts">02:12</span><span class="text" data-field="key_point_text">講者指出可將練習影片交給 AI 分析，應用到英語、游泳、網球、面試與演講；快速回饋循環有助持續改善。</span></li></ol></div>
+  </section>
+
+  <section class="tags" data-field="tags">
+    <h2>關鍵字</h2>
+    <div class="card tags-box"><span class="tag-chip" data-tag="AI">AI</span><span class="tag-chip" data-tag="學習">學習</span><span class="tag-chip" data-tag="回饋">回饋</span><span class="tag-chip" data-tag="自媒體">自媒體</span><span class="tag-chip" data-tag="練習">練習</span></div>
+  </section>
+
+  <section class="uncertain" data-field="uncertain_items"><h2>⚠️ 未確認 / 無法核對項目</h2><div class="card"><ul><li>字幕自動轉寫有少量不清楚字詞；影片提及的「萬能 AI 私人教練提示」位於評論區，未從影片說明文字取得其完整內容。</li></ul></div></section>
+  
+  <details class="raw-appendix" data-field="raw_source"><summary>📎 原始內容（查證 / AI 追查用，非閱讀主文，點擊展開）</summary><div class="raw-block" data-field="raw_source_item" data-raw-type="transcript"><div class="raw-label">逐字稿全文<button class="copy-btn" id="raw_transcript_4316087552_srt" onclick="copyRaw(this,'raw_transcript_4316087552_srt')">📋 複製 SRT</button><button class="copy-btn" id="raw_transcript_4316087552_text" onclick="copyRawText(this,'raw_transcript_4316087552_text')">📋 複製純文字</button></div><pre>1
+00:00:00,239 --&gt; 00:00:04,629
+
+AI時代最幸福的事就是一般人自由請起最好的私
+
+2
+00:00:04,629 --&gt; 00:00:04,639
+AI時代最幸福的事就是一般人自由請起最好的私
+ 
+
+3
+00:00:04,639 --&gt; 00:00:09,510
+AI時代最幸福的事就是一般人自由請起最好的私
+教了。而且啊，這個教練他不嫌你笨，不嫌你煩，還24
+
+4
+00:00:09,510 --&gt; 00:00:09,520
+教了。而且啊，這個教練他不嫌你笨，不嫌你煩，還24
+ 
+
+5
+00:00:09,520 --&gt; 00:00:14,510
+教了。而且啊，這個教練他不嫌你笨，不嫌你煩，還24
+小時待命你。有沒有發現一些有錢人家的孩子為什麼學東西
+
+6
+00:00:14,510 --&gt; 00:00:14,520
+小時待命你。有沒有發現一些有錢人家的孩子為什麼學東西
+ 
+
+7
+00:00:14,520 --&gt; 00:00:15,990
+小時待命你。有沒有發現一些有錢人家的孩子為什麼學東西
+可以很快？
+
+8
+00:00:15,990 --&gt; 00:00:16,000
+可以很快？
+ 
+
+9
+00:00:16,000 --&gt; 00:00:20,110
+可以很快？
+這也不是因為他們很聰明，而是因為他們擁有了一個非常重要的
+
+10
+00:00:20,110 --&gt; 00:00:20,120
+這也不是因為他們很聰明，而是因為他們擁有了一個非常重要的
+ 
+
+11
+00:00:20,120 --&gt; 00:00:25,309
+這也不是因為他們很聰明，而是因為他們擁有了一個非常重要的
+資源，就是高品質的指導和回饋。學滑雪有私人作業，學
+
+12
+00:00:25,309 --&gt; 00:00:25,319
+資源，就是高品質的指導和回饋。學滑雪有私人作業，學
+ 
+
+13
+00:00:25,319 --&gt; 00:00:29,869
+資源，就是高品質的指導和回饋。學滑雪有私人作業，學
+網球也有私人教，學演講有演講老師專業指導，甚至怎麼
+
+14
+00:00:29,869 --&gt; 00:00:29,879
+網球也有私人教，學演講有演講老師專業指導，甚至怎麼
+ 
+
+15
+00:00:29,879 --&gt; 00:00:33,530
+網球也有私人教，學演講有演講老師專業指導，甚至怎麼
+做生意，怎麼談判，怎麼跟人打交道都有人指導。
+
+16
+00:00:33,530 --&gt; 00:00:33,540
+做生意，怎麼談判，怎麼跟人打交道都有人指導。
+ 
+
+17
+00:00:33,540 --&gt; 00:00:37,730
+做生意，怎麼談判，怎麼跟人打交道都有人指導。
+而大部分普通人呢，主打一個自生自滅，完全靠自己摸索，
+
+18
+00:00:37,730 --&gt; 00:00:37,740
+而大部分普通人呢，主打一個自生自滅，完全靠自己摸索，
+ 
+
+19
+00:00:37,740 --&gt; 00:00:42,170
+而大部分普通人呢，主打一個自生自滅，完全靠自己摸索，
+自己悟，那就慢得多 了。但是呢，從現在開始，這種情況完全
+
+20
+00:00:42,170 --&gt; 00:00:42,180
+自己悟，那就慢得多 了。但是呢，從現在開始，這種情況完全
+ 
+
+21
+00:00:42,180 --&gt; 00:00:46,530
+自己悟，那就慢得多 了。但是呢，從現在開始，這種情況完全
+變了，因為有AI，它不僅能讀文字、看圖片，而且現在
+
+22
+00:00:46,530 --&gt; 00:00:46,540
+變了，因為有AI，它不僅能讀文字、看圖片，而且現在
+ 
+
+23
+00:00:46,540 --&gt; 00:00:50,530
+變了，因為有AI，它不僅能讀文字、看圖片，而且現在
+還能分析你上傳的視頻，結合這個畫面和聲音來觀察你
+
+24
+00:00:50,530 --&gt; 00:00:50,540
+還能分析你上傳的視頻，結合這個畫面和聲音來觀察你
+ 
+
+25
+00:00:50,540 --&gt; 00:00:53,890
+還能分析你上傳的視頻，結合這個畫面和聲音來觀察你
+到底是怎麼樣做一的，有什麼可以改進的地方。
+
+26
+00:00:53,890 --&gt; 00:00:53,900
+到底是怎麼樣做一的，有什麼可以改進的地方。
+ 
+
+27
+00:00:53,900 --&gt; 00:00:58,730
+到底是怎麼樣做一的，有什麼可以改進的地方。
+來，我為大家秀一下，讓AI當我的私人自媒體教練。我
+
+28
+00:00:58,730 --&gt; 00:00:58,740
+來，我為大家秀一下，讓AI當我的私人自媒體教練。我
+ 
+
+29
+00:00:58,740 --&gt; 00:01:02,289
+來，我為大家秀一下，讓AI當我的私人自媒體教練。我
+做自媒體也有兩年了，常被批評。
+
+30
+00:01:02,289 --&gt; 00:01:02,299
+做自媒體也有兩年了，常被批評。
+ 
+
+31
+00:01:02,299 --&gt; 00:01:06,610
+做自媒體也有兩年了，常被批評。
+有的時候有網友就留兩個字，知道難看。我也不是他說
+
+32
+00:01:06,610 --&gt; 00:01:06,620
+有的時候有網友就留兩個字，知道難看。我也不是他說
+ 
+
+33
+00:01:06,620 --&gt; 00:01:11,530
+有的時候有網友就留兩個字，知道難看。我也不是他說
+影片難看，還是說我長得難看。這樣的回饋就很難執行啊。
+
+34
+00:01:11,530 --&gt; 00:01:11,540
+影片難看，還是說我長得難看。這樣的回饋就很難執行啊。
+ 
+
+35
+00:01:11,540 --&gt; 00:01:15,250
+影片難看，還是說我長得難看。這樣的回饋就很難執行啊。
+我把自己做的影片上傳給這個GPT專家，他讓
+
+36
+00:01:15,250 --&gt; 00:01:15,260
+我把自己做的影片上傳給這個GPT專家，他讓
+ 
+
+37
+00:01:15,260 --&gt; 00:01:19,970
+我把自己做的影片上傳給這個GPT專家，他讓
+專業導演站起來的角度分析我的表現，讓他 告訴我我哪些地方講得
+
+38
+00:01:19,970 --&gt; 00:01:19,980
+專業導演站起來的角度分析我的表現，讓他 告訴我我哪些地方講得
+ 
+
+39
+00:01:19,980 --&gt; 00:01:24,210
+專業導演站起來的角度分析我的表現，讓他 告訴我我哪些地方講得
+不夠吸引人，哪些地方的語速啊、停頓啊或者表情動作
+
+40
+00:01:24,210 --&gt; 00:01:24,220
+不夠吸引人，哪些地方的語速啊、停頓啊或者表情動作
+ 
+
+41
+00:01:24,220 --&gt; 00:01:28,089
+不夠吸引人，哪些地方的語速啊、停頓啊或者表情動作
+不合適，然後輯有什麼問題，剪怎麼修改。
+
+42
+00:01:28,089 --&gt; 00:01:28,099
+不合適，然後輯有什麼問題，剪怎麼修改。
+ 
+
+43
+00:01:28,099 --&gt; 00:01:31,769
+不合適，然後輯有什麼問題，剪怎麼修改。
+你看啊，AI分析了這一段視頻，它指出了五個地方的地方，它覺得
+
+44
+00:01:31,769 --&gt; 00:01:31,779
+你看啊，AI分析了這一段視頻，它指出了五個地方的地方，它覺得
+ 
+
+45
+00:01:31,779 --&gt; 00:01:36,930
+你看啊，AI分析了這一段視頻，它指出了五個地方的地方，它覺得
+應該改進內容的地方，從視頻的、標題封面、圖片、觀點，
+
+46
+00:01:36,930 --&gt; 00:01:36,940
+應該改進內容的地方，從視頻的、標題封面、圖片、觀點，
+ 
+
+47
+00:01:36,940 --&gt; 00:01:41,049
+應該改進內容的地方，從視頻的、標題封面、圖片、觀點，
+各個方面有哪些問題，該怎麼改進，都寫出來了。
+
+48
+00:01:41,049 --&gt; 00:01:41,059
+各個方面有哪些問題，該怎麼改進，都寫出來了。
+ 
+
+49
+00:01:41,059 --&gt; 00:01:45,689
+各個方面有哪些問題，該怎麼改進，都寫出來了。
+他說我的影片太長，然後呢封面光線偏暗，眼鏡有明顯的
+
+50
+00:01:45,689 --&gt; 00:01:45,699
+他說我的影片太長，然後呢封面光線偏暗，眼鏡有明顯的
+ 
+
+51
+00:01:45,699 --&gt; 00:01:49,970
+他說我的影片太長，然後呢封面光線偏暗，眼鏡有明顯的
+反光，還有我講的哪些內容容易引發爭議，該怎麼改變
+
+52
+00:01:49,970 --&gt; 00:01:49,980
+反光，還有我講的哪些內容容易引發爭議，該怎麼改變
+ 
+
+53
+00:01:49,980 --&gt; 00:01:51,570
+反光，還有我講的哪些內容容易引發爭議，該怎麼改變
+表達方式等等。
+
+54
+00:01:51,570 --&gt; 00:01:51,580
+表達方式等等。
+ 
+
+55
+00:01:51,580 --&gt; 00:01:55,890
+表達方式等等。
+還給了我剪輯的意見，比標題方說前五個要製造衝突，用
+
+56
+00:01:55,890 --&gt; 00:01:55,900
+還給了我剪輯的意見，比標題方說前五個要製造衝突，用
+ 
+
+57
+00:01:55,900 --&gt; 00:02:01,482
+還給了我剪輯的意見，比標題方說前五個要製造衝突，用
+數字對抗 音效依次出現等等，然後5到15秒來切小人物。
+
+58
+00:02:01,482 --&gt; 00:02:01,492
+數字對抗 音效依次出現等等，然後5到15秒來切小人物。
+ 
+
+59
+00:02:01,492 --&gt; 00:02:05,322
+數字對抗 音效依次出現等等，然後5到15秒來切小人物。
+這些回饋意見真的很專業。當然啦，AI給你的意見你不需要
+
+60
+00:02:05,322 --&gt; 00:02:05,332
+這些回饋意見真的很專業。當然啦，AI給你的意見你不需要
+ 
+
+61
+00:02:05,332 --&gt; 00:02:09,081
+這些回饋意見真的很專業。當然啦，AI給你的意見你不需要
+全部採納，但它確實讓你看到了一些你自己看不到的
+
+62
+00:02:09,081 --&gt; 00:02:09,091
+全部採納，但它確實讓你看到了一些你自己看不到的
+ 
+
+63
+00:02:09,091 --&gt; 00:02:12,882
+全部採納，但它確實讓你看到了一些你自己看不到的
+東西。就這個方法，不僅僅可以拿來做自媒體，你如果是比方說
+
+64
+00:02:12,882 --&gt; 00:02:12,892
+東西。就這個方法，不僅僅可以拿來做自媒體，你如果是比方說
+ 
+
+65
+00:02:12,892 --&gt; 00:02:17,442
+東西。就這個方法，不僅僅可以拿來做自媒體，你如果是比方說
+學英語啊，學游泳啊，學要打網球啊，或者是做一次
+
+66
+00:02:17,442 --&gt; 00:02:17,452
+學英語啊，學游泳啊，學要打網球啊，或者是做一次
+ 
+
+67
+00:02:17,452 --&gt; 00:02:22,042
+學英語啊，學游泳啊，學要打網球啊，或者是做一次
+面試啊，做一次演講啊等等，都可以提前錄一個視頻，讓AI幫
+
+68
+00:02:22,042 --&gt; 00:02:22,052
+面試啊，做一次演講啊等等，都可以提前錄一個視頻，讓AI幫
+ 
+
+69
+00:02:22,052 --&gt; 00:02:24,722
+面試啊，做一次演講啊等等，都可以提前錄一個視頻，讓AI幫
+你分析，看看有哪些地方需要改進。
+
+70
+00:02:24,722 --&gt; 00:02:24,732
+你分析，看看有哪些地方需要改進。
+ 
+
+71
+00:02:24,732 --&gt; 00:02:28,962
+你分析，看看有哪些地方需要改進。
+作為一名教了20多年的大學老師，我發現一個學生的進步有多個快、多重取決在
+
+72
+00:02:28,962 --&gt; 00:02:28,972
+作為一名教了20多年的大學老師，我發現一個學生的進步有多個快、多重取決在
+ 
+
+73
+00:02:28,972 --&gt; 00:02:33,322
+作為一名教了20多年的大學老師，我發現一個學生的進步有多個快、多重取決在
+他的改進週期有多快。有的人 練習了10年，他
+
+74
+00:02:33,322 --&gt; 00:02:33,332
+他的改進週期有多快。有的人 練習了10年，他
+ 
+
+75
+00:02:33,332 --&gt; 00:02:37,422
+他的改進週期有多快。有的人 練習了10年，他
+只是把同樣的錯誤重複了10年。
+
+76
+00:02:37,422 --&gt; 00:02:37,432
+只是把同樣的錯誤重複了10年。
+ 
+
+77
+00:02:37,432 --&gt; 00:02:41,462
+只是把同樣的錯誤重複了10年。
+而另外一個人，他每天都練習，每天獲得回饋，每天進步一點，
+
+78
+00:02:41,462 --&gt; 00:02:41,472
+而另外一個人，他每天都練習，每天獲得回饋，每天進步一點，
+ 
+
+79
+00:02:41,472 --&gt; 00:02:45,022
+而另外一個人，他每天都練習，每天獲得回饋，每天進步一點，
+一年以後兩個人的差距可能就會很大。如果你不知道用什麼提示
+
+80
+00:02:45,022 --&gt; 00:02:45,032
+一年以後兩個人的差距可能就會很大。如果你不知道用什麼提示
+ 
+
+81
+00:02:45,032 --&gt; 00:02:49,342
+一年以後兩個人的差距可能就會很大。如果你不知道用什麼提示
+詞，可以用這個萬能的AI私人教練的提示，
+
+82
+00:02:49,342 --&gt; 00:02:49,352
+詞，可以用這個萬能的AI私人教練的提示，
+ 
+
+83
+00:02:49,352 --&gt; 00:02:52,942
+詞，可以用這個萬能的AI私人教練的提示，
+我放在評論區了，你可以直接複製使用，或者根據你的情況
+
+84
+00:02:52,942 --&gt; 00:02:52,952
+我放在評論區了，你可以直接複製使用，或者根據你的情況
+ 
+
+85
+00:02:52,952 --&gt; 00:02:53,942
+我放在評論區了，你可以直接複製使用，或者根據你的情況
+修改。
+
+86
+00:02:53,942 --&gt; 00:02:53,952
+修改。
+ 
+
+87
+00:02:53,952 --&gt; 00:02:57,942
+修改。
+現在你有一個24小時待命的私人教練了，你最想提升自己
+
+88
+00:02:57,942 --&gt; 00:02:57,952
+現在你有一個24小時待命的私人教練了，你最想提升自己
+ 
+
+89
+00:02:57,952 --&gt; 00:03:00,712
+現在你有一個24小時待命的私人教練了，你最想提升自己
+的哪一項能力呢？
+
+</pre></div><div class="raw-block" data-field="raw_source_item" data-raw-type="transcript"><div class="raw-label">YouTube 自動字幕（原文）<button class="copy-btn" id="raw_transcript_4316087744_srt" onclick="copyRaw(this,'raw_transcript_4316087744_srt')">📋 複製 SRT</button><button class="copy-btn" id="raw_transcript_4316087744_text" onclick="copyRawText(this,'raw_transcript_4316087744_text')">📋 複製純文字</button></div><pre>1
+00:00:00,239 --&gt; 00:00:04,629
+
+AI時代最幸福的事就是一般人自由請起最好的私
+
+2
+00:00:04,629 --&gt; 00:00:04,639
+AI時代最幸福的事就是一般人自由請起最好的私
+ 
+
+3
+00:00:04,639 --&gt; 00:00:09,510
+AI時代最幸福的事就是一般人自由請起最好的私
+教了。而且啊，這個教練他不嫌你笨，不嫌你煩，還24
+
+4
+00:00:09,510 --&gt; 00:00:09,520
+教了。而且啊，這個教練他不嫌你笨，不嫌你煩，還24
+ 
+
+5
+00:00:09,520 --&gt; 00:00:14,510
+教了。而且啊，這個教練他不嫌你笨，不嫌你煩，還24
+小時待命你。有沒有發現一些有錢人家的孩子為什麼學東西
+
+6
+00:00:14,510 --&gt; 00:00:14,520
+小時待命你。有沒有發現一些有錢人家的孩子為什麼學東西
+ 
+
+7
+00:00:14,520 --&gt; 00:00:15,990
+小時待命你。有沒有發現一些有錢人家的孩子為什麼學東西
+可以很快？
+
+8
+00:00:15,990 --&gt; 00:00:16,000
+可以很快？
+ 
+
+9
+00:00:16,000 --&gt; 00:00:20,110
+可以很快？
+這也不是因為他們很聰明，而是因為他們擁有了一個非常重要的
+
+10
+00:00:20,110 --&gt; 00:00:20,120
+這也不是因為他們很聰明，而是因為他們擁有了一個非常重要的
+ 
+
+11
+00:00:20,120 --&gt; 00:00:25,309
+這也不是因為他們很聰明，而是因為他們擁有了一個非常重要的
+資源，就是高品質的指導和回饋。學滑雪有私人作業，學
+
+12
+00:00:25,309 --&gt; 00:00:25,319
+資源，就是高品質的指導和回饋。學滑雪有私人作業，學
+ 
+
+13
+00:00:25,319 --&gt; 00:00:29,869
+資源，就是高品質的指導和回饋。學滑雪有私人作業，學
+網球也有私人教，學演講有演講老師專業指導，甚至怎麼
+
+14
+00:00:29,869 --&gt; 00:00:29,879
+網球也有私人教，學演講有演講老師專業指導，甚至怎麼
+ 
+
+15
+00:00:29,879 --&gt; 00:00:33,530
+網球也有私人教，學演講有演講老師專業指導，甚至怎麼
+做生意，怎麼談判，怎麼跟人打交道都有人指導。
+
+16
+00:00:33,530 --&gt; 00:00:33,540
+做生意，怎麼談判，怎麼跟人打交道都有人指導。
+ 
+
+17
+00:00:33,540 --&gt; 00:00:37,730
+做生意，怎麼談判，怎麼跟人打交道都有人指導。
+而大部分普通人呢，主打一個自生自滅，完全靠自己摸索，
+
+18
+00:00:37,730 --&gt; 00:00:37,740
+而大部分普通人呢，主打一個自生自滅，完全靠自己摸索，
+ 
+
+19
+00:00:37,740 --&gt; 00:00:42,170
+而大部分普通人呢，主打一個自生自滅，完全靠自己摸索，
+自己悟，那就慢得多 了。但是呢，從現在開始，這種情況完全
+
+20
+00:00:42,170 --&gt; 00:00:42,180
+自己悟，那就慢得多 了。但是呢，從現在開始，這種情況完全
+ 
+
+21
+00:00:42,180 --&gt; 00:00:46,530
+自己悟，那就慢得多 了。但是呢，從現在開始，這種情況完全
+變了，因為有AI，它不僅能讀文字、看圖片，而且現在
+
+22
+00:00:46,530 --&gt; 00:00:46,540
+變了，因為有AI，它不僅能讀文字、看圖片，而且現在
+ 
+
+23
+00:00:46,540 --&gt; 00:00:50,530
+變了，因為有AI，它不僅能讀文字、看圖片，而且現在
+還能分析你上傳的視頻，結合這個畫面和聲音來觀察你
+
+24
+00:00:50,530 --&gt; 00:00:50,540
+還能分析你上傳的視頻，結合這個畫面和聲音來觀察你
+ 
+
+25
+00:00:50,540 --&gt; 00:00:53,890
+還能分析你上傳的視頻，結合這個畫面和聲音來觀察你
+到底是怎麼樣做一的，有什麼可以改進的地方。
+
+26
+00:00:53,890 --&gt; 00:00:53,900
+到底是怎麼樣做一的，有什麼可以改進的地方。
+ 
+
+27
+00:00:53,900 --&gt; 00:00:58,730
+到底是怎麼樣做一的，有什麼可以改進的地方。
+來，我為大家秀一下，讓AI當我的私人自媒體教練。我
+
+28
+00:00:58,730 --&gt; 00:00:58,740
+來，我為大家秀一下，讓AI當我的私人自媒體教練。我
+ 
+
+29
+00:00:58,740 --&gt; 00:01:02,289
+來，我為大家秀一下，讓AI當我的私人自媒體教練。我
+做自媒體也有兩年了，常被批評。
+
+30
+00:01:02,289 --&gt; 00:01:02,299
+做自媒體也有兩年了，常被批評。
+ 
+
+31
+00:01:02,299 --&gt; 00:01:06,610
+做自媒體也有兩年了，常被批評。
+有的時候有網友就留兩個字，知道難看。我也不是他說
+
+32
+00:01:06,610 --&gt; 00:01:06,620
+有的時候有網友就留兩個字，知道難看。我也不是他說
+ 
+
+33
+00:01:06,620 --&gt; 00:01:11,530
+有的時候有網友就留兩個字，知道難看。我也不是他說
+影片難看，還是說我長得難看。這樣的回饋就很難執行啊。
+
+34
+00:01:11,530 --&gt; 00:01:11,540
+影片難看，還是說我長得難看。這樣的回饋就很難執行啊。
+ 
+
+35
+00:01:11,540 --&gt; 00:01:15,250
+影片難看，還是說我長得難看。這樣的回饋就很難執行啊。
+我把自己做的影片上傳給這個GPT專家，他讓
+
+36
+00:01:15,250 --&gt; 00:01:15,260
+我把自己做的影片上傳給這個GPT專家，他讓
+ 
+
+37
+00:01:15,260 --&gt; 00:01:19,970
+我把自己做的影片上傳給這個GPT專家，他讓
+專業導演站起來的角度分析我的表現，讓他 告訴我我哪些地方講得
+
+38
+00:01:19,970 --&gt; 00:01:19,980
+專業導演站起來的角度分析我的表現，讓他 告訴我我哪些地方講得
+ 
+
+39
+00:01:19,980 --&gt; 00:01:24,210
+專業導演站起來的角度分析我的表現，讓他 告訴我我哪些地方講得
+不夠吸引人，哪些地方的語速啊、停頓啊或者表情動作
+
+40
+00:01:24,210 --&gt; 00:01:24,220
+不夠吸引人，哪些地方的語速啊、停頓啊或者表情動作
+ 
+
+41
+00:01:24,220 --&gt; 00:01:28,089
+不夠吸引人，哪些地方的語速啊、停頓啊或者表情動作
+不合適，然後輯有什麼問題，剪怎麼修改。
+
+42
+00:01:28,089 --&gt; 00:01:28,099
+不合適，然後輯有什麼問題，剪怎麼修改。
+ 
+
+43
+00:01:28,099 --&gt; 00:01:31,769
+不合適，然後輯有什麼問題，剪怎麼修改。
+你看啊，AI分析了這一段視頻，它指出了五個地方的地方，它覺得
+
+44
+00:01:31,769 --&gt; 00:01:31,779
+你看啊，AI分析了這一段視頻，它指出了五個地方的地方，它覺得
+ 
+
+45
+00:01:31,779 --&gt; 00:01:36,930
+你看啊，AI分析了這一段視頻，它指出了五個地方的地方，它覺得
+應該改進內容的地方，從視頻的、標題封面、圖片、觀點，
+
+46
+00:01:36,930 --&gt; 00:01:36,940
+應該改進內容的地方，從視頻的、標題封面、圖片、觀點，
+ 
+
+47
+00:01:36,940 --&gt; 00:01:41,049
+應該改進內容的地方，從視頻的、標題封面、圖片、觀點，
+各個方面有哪些問題，該怎麼改進，都寫出來了。
+
+48
+00:01:41,049 --&gt; 00:01:41,059
+各個方面有哪些問題，該怎麼改進，都寫出來了。
+ 
+
+49
+00:01:41,059 --&gt; 00:01:45,689
+各個方面有哪些問題，該怎麼改進，都寫出來了。
+他說我的影片太長，然後呢封面光線偏暗，眼鏡有明顯的
+
+50
+00:01:45,689 --&gt; 00:01:45,699
+他說我的影片太長，然後呢封面光線偏暗，眼鏡有明顯的
+ 
+
+51
+00:01:45,699 --&gt; 00:01:49,970
+他說我的影片太長，然後呢封面光線偏暗，眼鏡有明顯的
+反光，還有我講的哪些內容容易引發爭議，該怎麼改變
+
+52
+00:01:49,970 --&gt; 00:01:49,980
+反光，還有我講的哪些內容容易引發爭議，該怎麼改變
+ 
+
+53
+00:01:49,980 --&gt; 00:01:51,570
+反光，還有我講的哪些內容容易引發爭議，該怎麼改變
+表達方式等等。
+
+54
+00:01:51,570 --&gt; 00:01:51,580
+表達方式等等。
+ 
+
+55
+00:01:51,580 --&gt; 00:01:55,890
+表達方式等等。
+還給了我剪輯的意見，比標題方說前五個要製造衝突，用
+
+56
+00:01:55,890 --&gt; 00:01:55,900
+還給了我剪輯的意見，比標題方說前五個要製造衝突，用
+ 
+
+57
+00:01:55,900 --&gt; 00:02:01,482
+還給了我剪輯的意見，比標題方說前五個要製造衝突，用
+數字對抗 音效依次出現等等，然後5到15秒來切小人物。
+
+58
+00:02:01,482 --&gt; 00:02:01,492
+數字對抗 音效依次出現等等，然後5到15秒來切小人物。
+ 
+
+59
+00:02:01,492 --&gt; 00:02:05,322
+數字對抗 音效依次出現等等，然後5到15秒來切小人物。
+這些回饋意見真的很專業。當然啦，AI給你的意見你不需要
+
+60
+00:02:05,322 --&gt; 00:02:05,332
+這些回饋意見真的很專業。當然啦，AI給你的意見你不需要
+ 
+
+61
+00:02:05,332 --&gt; 00:02:09,081
+這些回饋意見真的很專業。當然啦，AI給你的意見你不需要
+全部採納，但它確實讓你看到了一些你自己看不到的
+
+62
+00:02:09,081 --&gt; 00:02:09,091
+全部採納，但它確實讓你看到了一些你自己看不到的
+ 
+
+63
+00:02:09,091 --&gt; 00:02:12,882
+全部採納，但它確實讓你看到了一些你自己看不到的
+東西。就這個方法，不僅僅可以拿來做自媒體，你如果是比方說
+
+64
+00:02:12,882 --&gt; 00:02:12,892
+東西。就這個方法，不僅僅可以拿來做自媒體，你如果是比方說
+ 
+
+65
+00:02:12,892 --&gt; 00:02:17,442
+東西。就這個方法，不僅僅可以拿來做自媒體，你如果是比方說
+學英語啊，學游泳啊，學要打網球啊，或者是做一次
+
+66
+00:02:17,442 --&gt; 00:02:17,452
+學英語啊，學游泳啊，學要打網球啊，或者是做一次
+ 
+
+67
+00:02:17,452 --&gt; 00:02:22,042
+學英語啊，學游泳啊，學要打網球啊，或者是做一次
+面試啊，做一次演講啊等等，都可以提前錄一個視頻，讓AI幫
+
+68
+00:02:22,042 --&gt; 00:02:22,052
+面試啊，做一次演講啊等等，都可以提前錄一個視頻，讓AI幫
+ 
+
+69
+00:02:22,052 --&gt; 00:02:24,722
+面試啊，做一次演講啊等等，都可以提前錄一個視頻，讓AI幫
+你分析，看看有哪些地方需要改進。
+
+70
+00:02:24,722 --&gt; 00:02:24,732
+你分析，看看有哪些地方需要改進。
+ 
+
+71
+00:02:24,732 --&gt; 00:02:28,962
+你分析，看看有哪些地方需要改進。
+作為一名教了20多年的大學老師，我發現一個學生的進步有多個快、多重取決在
+
+72
+00:02:28,962 --&gt; 00:02:28,972
+作為一名教了20多年的大學老師，我發現一個學生的進步有多個快、多重取決在
+ 
+
+73
+00:02:28,972 --&gt; 00:02:33,322
+作為一名教了20多年的大學老師，我發現一個學生的進步有多個快、多重取決在
+他的改進週期有多快。有的人 練習了10年，他
+
+74
+00:02:33,322 --&gt; 00:02:33,332
+他的改進週期有多快。有的人 練習了10年，他
+ 
+
+75
+00:02:33,332 --&gt; 00:02:37,422
+他的改進週期有多快。有的人 練習了10年，他
+只是把同樣的錯誤重複了10年。
+
+76
+00:02:37,422 --&gt; 00:02:37,432
+只是把同樣的錯誤重複了10年。
+ 
+
+77
+00:02:37,432 --&gt; 00:02:41,462
+只是把同樣的錯誤重複了10年。
+而另外一個人，他每天都練習，每天獲得回饋，每天進步一點，
+
+78
+00:02:41,462 --&gt; 00:02:41,472
+而另外一個人，他每天都練習，每天獲得回饋，每天進步一點，
+ 
+
+79
+00:02:41,472 --&gt; 00:02:45,022
+而另外一個人，他每天都練習，每天獲得回饋，每天進步一點，
+一年以後兩個人的差距可能就會很大。如果你不知道用什麼提示
+
+80
+00:02:45,022 --&gt; 00:02:45,032
+一年以後兩個人的差距可能就會很大。如果你不知道用什麼提示
+ 
+
+81
+00:02:45,032 --&gt; 00:02:49,342
+一年以後兩個人的差距可能就會很大。如果你不知道用什麼提示
+詞，可以用這個萬能的AI私人教練的提示，
+
+82
+00:02:49,342 --&gt; 00:02:49,352
+詞，可以用這個萬能的AI私人教練的提示，
+ 
+
+83
+00:02:49,352 --&gt; 00:02:52,942
+詞，可以用這個萬能的AI私人教練的提示，
+我放在評論區了，你可以直接複製使用，或者根據你的情況
+
+84
+00:02:52,942 --&gt; 00:02:52,952
+我放在評論區了，你可以直接複製使用，或者根據你的情況
+ 
+
+85
+00:02:52,952 --&gt; 00:02:53,942
+我放在評論區了，你可以直接複製使用，或者根據你的情況
+修改。
+
+86
+00:02:53,942 --&gt; 00:02:53,952
+修改。
+ 
+
+87
+00:02:53,952 --&gt; 00:02:57,942
+修改。
+現在你有一個24小時待命的私人教練了，你最想提升自己
+
+88
+00:02:57,942 --&gt; 00:02:57,952
+現在你有一個24小時待命的私人教練了，你最想提升自己
+ 
+
+89
+00:02:57,952 --&gt; 00:03:00,712
+現在你有一個24小時待命的私人教練了，你最想提升自己
+的哪一項能力呢？
+
+</pre></div></details>
+
+  <footer>
+    <p>來源：<a href="https://youtube.com/shorts/OO5g-nojEZY?si=Ps6DdoE1wM39j2Jh" target="_blank" rel="noopener">https://youtube.com/shorts/OO5g-nojEZY?si=Ps6DdoE1wM39j2Jh</a></p>
+    <p>本報告由 youtube-content skill 從結構化 JSON 自動渲染，JSON 為唯一資料源。</p>
+  </footer>
+</div>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme-toggle'),s=localStorage.getItem('yt-theme');if(s==='light'){r.classList.add('light');b.textContent='☀️'}else if(!s&&window.matchMedia('(prefers-color-scheme:light)').matches){r.classList.add('light');b.textContent='☀️'}window.toggleTheme=function(){r.classList.toggle('light');var l=r.classList.contains('light');b.textContent=l?'☀️':'🌙';localStorage.setItem('yt-theme',l?'light':'dark')}})()
+
+function copyRaw(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var txt=pre.textContent;navigator.clipboard.writeText(txt).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製 SRT';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+function copyRawText(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var lines=pre.textContent.split('\n');var txt='';for(var i=0;i<lines.length;i++){var l=lines[i].trim();if(!/^\d+$/.test(l)&&!/^\d{2}:\d{2}:\d{2},\d{3}\s*-->/.test(l)&&l!==''){txt+=lines[i]+'\n'}}navigator.clipboard.writeText(txt.trim()).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製純文字';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+</script>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Hermes Docs. Powered by AI.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
