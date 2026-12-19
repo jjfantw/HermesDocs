@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>以 Codex 與 Obsidian 建構可演化的 AI 知識庫 - Hermes Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; line-height: 1.8; color: var(--fg, #333); background: var(--bg, #f8f9fa); transition: background .2s, color .2s; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .back-bar { background: var(--card, #343a40); padding: 12px 0; transition: background .2s; }
+    .back-bar a { color: var(--fg, #fff); text-decoration: none; font-size: 0.95rem; }
+    .back-bar a:hover { text-decoration: underline; }
+    .back-bar a::before { content: "← "; }
+    article { background: var(--card, #fff); border-radius: 8px; padding: 40px; margin: 24px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: background .2s, box-shadow .2s; }
+    article h1 { font-size: 1.8rem; margin-bottom: 12px; color: var(--fg, #212529); }
+    article .meta { color: var(--muted, #868e96); font-size: 0.9rem; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border, #e9ecef); }
+    article .content { font-size: 1rem; }
+    article .content p { margin-bottom: 16px; }
+    article .content img { max-width: 100%; height: auto; border-radius: 4px; margin: 16px 0; }
+    article .content pre { background: var(--card, #f1f3f5); padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content code { background: var(--card, #f1f3f5); padding: 2px 6px; border-radius: 3px; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content ul, article .content ol { margin: 8px 0 16px 24px; }
+    article .content blockquote { border-left: 4px solid var(--accent, #667eea); padding-left: 16px; color: var(--muted, #495057); margin: 16px 0; }
+    footer { background: var(--card, #343a40); color: var(--muted, #868e96); text-align: center; padding: 20px 0; font-size: 0.9rem; margin-top: 40px; transition: background .2s, color .2s; }
+
+    @media (max-width: 600px) {
+      article { padding: 20px; }
+      article h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="back-bar">
+    <div class="container">
+      <a href="../index.html">返回首頁</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <article>
+      <h1>以 Codex 與 Obsidian 建構可演化的 AI 知識庫</h1>
+      <div class="meta">
+        <span class="date">發布時間：2026-12-19 14:36</span>
+      </div>
+      <div class="content">
+        <style>
+
+:root {
+  --bg:#0f0f12; --card:#1a1a20; --fg:#e8e8ea; --muted:#9a9aa3;
+  --accent:#d4a574; --accent-soft:#f0d9b8; --border:#2a2a32; --quote-bg:#2a2018;
+}
+:root.light {
+  --bg:#f8f9fa; --card:#ffffff; --fg:#1a1a2e; --muted:#6b7280;
+  --accent:#b8860b; --accent-soft:#8b6914; --border:#e5e7eb; --quote-bg:#fef3e2;
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background:var(--bg); color:var(--fg); line-height:1.75; }
+.wrap { max-width: 800px; margin: 0 auto; padding: 40px 24px 72px; }
+header.hero { text-align:center; border-bottom:1px solid var(--border); padding-bottom:2rem; margin-bottom:2.5rem; }
+.eyebrow { color: var(--accent); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; font-weight:700; }
+h1 { margin:0 0 12px; font-size: 28px; line-height: 1.4; color:var(--fg); font-weight:700; }
+.meta { display:flex; flex-wrap:wrap; justify-content:center; gap: 8px 16px; color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+.meta a { color: var(--accent); text-decoration:none; }
+.meta a:hover { text-decoration:underline; }
+h2 { font-size: 18px; margin: 0 0 12px; padding-left: 12px; border-left: 4px solid var(--accent); color:var(--fg); }
+section { margin-bottom: 28px; }
+.card { background: var(--card); border:1px solid var(--border); border-radius: 12px; padding: 18px 24px; }
+.intro { background: var(--card); border-left: 3px solid var(--accent); padding: 1.5rem 1.75rem; border-radius: 4px; }
+.intro p { color: var(--muted); }
+.intro p + p { margin-top: 0.75rem; }
+.lesson { background: var(--card); border:1px solid var(--border); border-radius:8px; padding: 1.75rem 1.75rem 1.5rem; margin-bottom:1.25rem; }
+.lesson-head { display:flex; align-items:baseline; gap:0.75rem; margin-bottom:0.75rem; flex-wrap:wrap; }
+.lesson .num { font-family: Georgia, serif; font-size:1.6rem; font-weight:700; color: var(--accent); line-height:1; }
+.lesson h2 { flex:1; margin:0; padding:0; border:none; font-size:1.2rem; }
+.lesson .ts-badge { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12px; color: var(--muted); background: var(--card); padding:2px 8px; border-radius:999px; border:1px solid var(--border); }
+.lesson .tag { display:inline-block; background: var(--quote-bg); color: var(--accent-soft); font-size:0.8rem; padding:0.15rem 0.6rem; border-radius:3px; border:1px solid var(--accent); margin-top:0.6rem; }
+.lesson .body p { margin-top:0.5rem; color: var(--fg); }
+.lesson .body strong { color: var(--accent-soft); }
+.closing { background: linear-gradient(135deg, var(--quote-bg) 0%, var(--card) 100%); border:1px solid var(--accent); border-radius:8px; padding:2rem; text-align:center; }
+.closing .quote { font-size:1.05rem; color: var(--accent-soft); font-style:italic; line-height:1.6; }
+.lesson-cmds { margin-top:1rem; padding-top:0.75rem; border-top:1px dashed var(--border); }
+.cmds-heading { font-size:0.85rem; color: var(--accent); margin:0 0 0.5rem; font-weight:600; }
+.cmds-list { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.cmds-list li { display:inline-block; }
+.cmds-list code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12.5px; background: var(--quote-bg); color: var(--accent-soft); padding:3px 10px; border-radius:4px; border:1px solid var(--border); white-space:nowrap; }
+.key-points ol { list-style:none; margin:0; padding:0; }
+.key-points li { display:flex; gap:14px; padding:10px 0; border-bottom:1px dashed var(--border); }
+.key-points li:last-child { border-bottom:none; }
+.key-points .ts { color: var(--accent); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:13px; min-width:52px; padding-top:2px; flex-shrink:0; }
+.tags-box { display:flex; flex-wrap:wrap; gap:8px; }
+.tag-chip { background: var(--quote-bg); color: var(--accent-soft); border-radius:999px; padding:4px 12px; font-size:13px; border:1px solid var(--border); }
+.uncertain li, .glossary td { color: var(--accent-soft); }
+table.glossary { width:100%; border-collapse:collapse; font-size:13.5px; }
+table.glossary td, table.glossary th { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; }
+details.raw-appendix { border:1px dashed var(--border); border-radius:8px; padding: 4px 18px; }
+details.raw-appendix summary { cursor:pointer; padding:12px 0; color: var(--muted); font-size:13.5px; user-select:none; }
+details.raw-appendix summary:hover { color: var(--accent); }
+.raw-block { margin: 8px 0 16px; }
+.raw-block .raw-label { font-size:12px; color: var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+.raw-block pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size:13.5px; color: var(--muted); background: var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height: 420px; overflow-y:auto; }
+.raw-block .copy-btn { float:right; background:var(--card); border:1px solid var(--border); border-radius:6px; padding:3px 10px; font-size:12px; color:var(--muted); cursor:pointer; transition:all .15s; margin-top:-2px; }
+.raw-block .copy-btn:hover { color:var(--accent); border-color:var(--accent); background:var(--quote-bg); }
+.raw-block .copy-btn.copied { color:var(--accent-soft); border-color:var(--accent); background:var(--quote-bg); }
+footer { color: var(--muted); font-size:12px; text-align:center; margin-top:32px; padding-top:1.5rem; border-top:1px solid var(--border); }
+footer a { color: var(--accent); }
+@media (max-width: 600px) { h1 { font-size: 22px; } .lesson { padding: 1.25rem; } .lesson h2 { flex-basis: 100%; } }
+
+/* ── Theme toggle ─────────────────────────────────────────────── */
+.theme-toggle-wrap { position:absolute; top:0; right:0; padding:0.5rem; }
+#theme-toggle { background:none; border:1px solid var(--border); border-radius:999px; padding:4px 10px; cursor:pointer; font-size:16px; line-height:1; color:var(--fg); transition:background .15s; }
+#theme-toggle:hover { background:var(--card); }
+header.hero { position:relative; }
+
+</style>
+<div class="wrap" data-field="report">
+  <header class="hero">
+    <div class="theme-toggle-wrap"><button id="theme-toggle" onclick="toggleTheme()" aria-label="切換深淺色模式">🌙</button></div>
+    <div class="eyebrow">YouTube 影片重點整理</div>
+    <h1 data-field="title">以 Codex 與 Obsidian 建構可演化的 AI 知識庫</h1>
+    <div class="meta"><span data-field="channel">📺 令狐AI複利實驗室</span><span data-field="duration">⏱ 13:15</span><span data-field="published_date">🗓 2026-12-18</span><span data-field="original_language">🌐 zh-Hans</span><a data-field="source_url" href="https://youtu.be/bvDg-BIRGwY" target="_blank" rel="noopener">🔗 https://youtu.be/bvDg-BIRGwY</a></div>
+  </header>
+
+  <section class="intro" data-field="summary"><p>影片提出以 Obsidian 的本機 Markdown 檔案作為個人知識庫底座，搭配電腦、雲端、手機三端分工，以及本機 AI 代理人自動處理收件匣。講者示範的目標是：將文章、網頁與語音等輸入標準化、拆成原子卡片、建立雙向連結，並把每日資訊簡報沉澱回同一套知識網路。</p></section>
+  <section class="lessons" data-field="lessons"><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">01</span><h2 data-field="lesson_title">本機 Markdown 是人與 AI 共用的底座</h2><span class="ts-badge" data-field="lesson_timestamp">00:19</span></div><div class="body" data-field="lesson_body"><p>講者將 Obsidian 描述為 AI 時代的個人知識總控臺。其理由是資料以本機 <strong>Markdown 純文字</strong>保存，不被封閉雲端格式鎖住。</p><p>同一個檔案夾可同時成為人閱讀與書寫的筆記庫，以及本機 AI 代理人與自動化腳本讀寫的工作區。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">02</span><h2 data-field="lesson_title">以原子卡片和雙向連結累積知識</h2><span class="ts-badge" data-field="lesson_timestamp">02:15</span></div><div class="body" data-field="lesson_body"><p>影片主張不要只保存難以消化的長文，而要拆成每張只講一個獨立觀點的原子卡片。</p><p>新增卡片時，可用雙向連結接回舊卡片，讓新案例與既有判斷、資料或概念形成可追溯的關聯。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">03</span><h2 data-field="lesson_title">用屬性與動態檢視整理卡片</h2><span class="ts-badge" data-field="lesson_timestamp">03:53</span></div><div class="body" data-field="lesson_body"><p>影片提到在卡片頂端放入領域、來源、狀態等屬性後，可透過 Obsidian 的原生動態資料庫檢視，將散落卡片切換成看板、畫廊、閱讀清單或專案進度表。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">04</span><h2 data-field="lesson_title">三端各司其職</h2><span class="ts-badge" data-field="lesson_timestamp">04:25</span></div><div class="body" data-field="lesson_body"><p>電腦是深度工作與 AI 協作中心，處理深度閱讀、雙螢幕寫作、圖譜推演和本機代理人；雲端負責裝置間流轉與備份。</p><p>手機端則維持輕量：快速把靈感或線索語音轉文字丟進收件匣，並在通勤或零碎時間閱讀已整理好的卡片與每日簡報。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">05</span><h2 data-field="lesson_title">同步策略與本機可用性</h2><span class="ts-badge" data-field="lesson_timestamp">05:00</span></div><div class="body" data-field="lesson_body"><p>影片介紹以 Web Clipper 將網頁資料送入收件匣，並依裝置組合選擇同步。講者將 Obsidian Sync、iCloud 與 Remotely Save 分別對應不同需求。</p><p>對 iCloud 的提醒是：要在電腦與手機端保留資料的本機下載狀態；否則系統卸載檔案後，手機開啟及電腦端 AI 讀取都可能出問題。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">06</span><h2 data-field="lesson_title">讓 AI 處理收件匣與卡片整理</h2><span class="ts-badge" data-field="lesson_timestamp">07:32</span></div><div class="body" data-field="lesson_body"><p>影片把人工整理視為卡片盒難以持續的瓶頸，並提出在資料夾根目錄預先放入歸檔與拆卡規則，例如可用的核心領域屬性、何時拆出原子卡，以及原件只讀不刪除。</p><p>接著由本機 AI 代理人定時或手動清掃收件匣：填入標準屬性、把內容濃縮成原子卡片，並檢索既有卡片以補上雙向連結；使用者保留最後的判斷與思考。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">07</span><h2 data-field="lesson_title">把每日資訊簡報沉澱回知識庫</h2><span class="ts-badge" data-field="lesson_timestamp">10:23</span></div><div class="body" data-field="lesson_body"><p>影片認為只把早報發在聊天軟體或郵件，內容很快沉底且無法和舊資料連結。做法是把資訊系統的輸出直接寫入 Obsidian 的每日簡報資料夾。</p><p>如此一來，簡報中的概念可自動連向既有卡片；使用者補上的判斷也可再升級成新的永久卡片，供後續寫作、影片製作或決策使用。</p></div></article></section>
+  <section class="closing" data-field="closing_quote"><p class="quote">讓電腦、雲端與手機各司其職；由 AI 處理整理，使用者保留思考與判斷。</p></section>
+  
+
+  <section class="key-points" data-field="key_points">
+    <h2>重點時間戳索引</h2>
+    <div class="card"><ol><li data-field="key_point" data-timestamp="00:19"><span class="ts">00:19</span><span class="text" data-field="key_point_text">Obsidian 被定位為人與 AI 共同使用的個人知識總控臺，而非單純筆記軟體。</span></li><li data-field="key_point" data-timestamp="00:42"><span class="ts">00:42</span><span class="text" data-field="key_point_text">影片強調「檔案大於軟體」：筆記以本機 Markdown 純文字保存，便於長期讀取與讓 AI 直接讀寫。</span></li><li data-field="key_point" data-timestamp="02:15"><span class="ts">02:15</span><span class="text" data-field="key_point_text">卡片盒做法是把長文拆成一張只說明一個觀點的原子卡片，再以雙向連結連回既有筆記。</span></li><li data-field="key_point" data-timestamp="03:53"><span class="ts">03:53</span><span class="text" data-field="key_point_text">講者提到 Obsidian 的原生動態資料庫檢視；卡片若有領域、來源與狀態等屬性，可呈現為看板、畫廊、書單或專案表。</span></li><li data-field="key_point" data-timestamp="04:25"><span class="ts">04:25</span><span class="text" data-field="key_point_text">三端分工：電腦處理深度閱讀、寫作、圖譜推演與本機 AI；雲端負責同步與備份；手機用於快速捕捉與閱讀。</span></li><li data-field="key_point" data-timestamp="05:00"><span class="ts">05:00</span><span class="text" data-field="key_point_text">電腦端可用 Obsidian Web Clipper，將網頁內容連同原文連結送進收件匣。</span></li><li data-field="key_point" data-timestamp="05:38"><span class="ts">05:38</span><span class="text" data-field="key_point_text">跨平臺且預算充足時，影片建議 Obsidian Sync；Apple 裝置為主時可使用 iCloud，但要讓資料保持可下載，避免本機 AI 讀取到空內容。</span></li><li data-field="key_point" data-timestamp="06:20"><span class="ts">06:20</span><span class="text" data-field="key_point_text">若需要跨平臺免費同步與備份，影片提到 Remotely Save 連接自有雲端，並搭配每日 Git 版本備份。</span></li><li data-field="key_point" data-timestamp="07:32"><span class="ts">07:32</span><span class="text" data-field="key_point_text">影片把傳統卡片盒的高整理成本交給 AI：依既定規則處理歸類、標籤、拆卡與雙向連結。</span></li><li data-field="key_point" data-timestamp="10:23"><span class="ts">10:23</span><span class="text" data-field="key_point_text">每日資訊簡報應直接寫入 Obsidian 的資料夾，使新資訊從誕生時就與既有卡片及雙向連結一起沉澱。</span></li></ol></div>
+  </section>
+
+  <section class="tags" data-field="tags">
+    <h2>關鍵字</h2>
+    <div class="card tags-box"><span class="tag-chip" data-tag="Obsidian">Obsidian</span><span class="tag-chip" data-tag="Codex">Codex</span><span class="tag-chip" data-tag="AI 知識庫">AI 知識庫</span><span class="tag-chip" data-tag="卡片盒筆記">卡片盒筆記</span><span class="tag-chip" data-tag="Markdown">Markdown</span><span class="tag-chip" data-tag="雙向連結">雙向連結</span><span class="tag-chip" data-tag="知識管理">知識管理</span><span class="tag-chip" data-tag="資訊簡報">資訊簡報</span></div>
+  </section>
+
+  <section class="uncertain" data-field="uncertain_items"><h2>⚠️ 未確認 / 無法核對項目</h2><div class="card"><ul><li>逐字稿由 Whisper 產生；部分產品或功能名稱的辨識可能不精確。影片中的「Basis」推測為 Obsidian 的 Bases 功能，本文僅依語音轉寫保留為概念性描述。</li><li>影片中提及的本機代理人名稱有 ASR 漂字，未將其作為可驗證的產品清單。</li></ul></div></section>
+  <section class="glossary" data-field="asr_glossary"><h2>🎙️ ASR 漂字對照表</h2><div class="card"><table class="glossary"><tr data-field="asr_glossary_row"><td data-field="heard">Basis</td><td>→</td><td data-field="corrected">Bases（依語境推測）</td></tr><tr data-field="asr_glossary_row"><td data-field="heard">Cloud Code</td><td>→</td><td data-field="corrected">未確認；語境為本機 AI 代理人</td></tr><tr data-field="asr_glossary_row"><td data-field="heard">Remotely Safe</td><td>→</td><td data-field="corrected">Remotely Save</td></tr></table></div></section>
+  <details class="raw-appendix" data-field="raw_source"><summary>📎 原始內容（查證 / AI 追查用，非閱讀主文，點擊展開）</summary><div class="raw-block" data-field="raw_source_item" data-raw-type="transcript"><div class="raw-label">逐字稿全文<button class="copy-btn" id="raw_transcript_4349716224_srt" onclick="copyRaw(this,'raw_transcript_4349716224_srt')">📋 複製 SRT</button><button class="copy-btn" id="raw_transcript_4349716224_text" onclick="copyRawText(this,'raw_transcript_4349716224_text')">📋 複製純文字</button></div><pre>1
+00:00:00,000 --&gt; 00:00:02,360
+最近这段时间,Obsidian在全球极客圈
+
+2
+00:00:02,360 --&gt; 00:00:05,040
+创作者和超级个体手里彻底火出了圈
+
+3
+00:00:05,040 --&gt; 00:00:07,780
+很多人一开始以为它只是一款免费的笔记软件
+
+4
+00:00:07,780 --&gt; 00:00:10,020
+可真正用透了之后才会猛然发现
+
+5
+00:00:10,020 --&gt; 00:00:12,740
+看待Obsidian的维度一旦升到AI时代
+
+6
+00:00:12,740 --&gt; 00:00:14,260
+它简直好用到犯规
+
+7
+00:00:14,260 --&gt; 00:00:17,660
+之所以拳网顶尖的AI玩家都在往Obsidian迁移
+
+8
+00:00:17,660 --&gt; 00:00:19,640
+核心逻辑其实只有一句话
+
+9
+00:00:19,640 --&gt; 00:00:22,140
+Obsidian根本不只是一个记笔记的本子
+
+10
+00:00:22,140 --&gt; 00:00:26,120
+它是整个AI时代最适合人与AI相互交互的
+
+11
+00:00:26,120 --&gt; 00:00:27,300
+个人知识总控台
+
+12
+00:00:27,780 --&gt; 00:00:29,660
+过去我们用各种云端笔记软件
+
+13
+00:00:29,660 --&gt; 00:00:31,860
+写下的所有资料都被锁在商业公司的
+
+14
+00:00:31,860 --&gt; 00:00:33,460
+在线服务器和封闭格式里
+
+15
+00:00:33,460 --&gt; 00:00:35,820
+AI进不去,你也很难完整带走
+
+16
+00:00:35,820 --&gt; 00:00:39,420
+人和AI之间永远隔着一道复制难贴的后墙
+
+17
+00:00:39,420 --&gt; 00:00:42,440
+而Obsidian的掌门人提出过一条著名的底层哲学
+
+18
+00:00:42,440 --&gt; 00:00:44,020
+叫文件大于软件
+
+19
+00:00:44,020 --&gt; 00:00:46,360
+你在Obsidian里写下的每一个字
+
+20
+00:00:46,360 --&gt; 00:00:49,620
+底层全都是直接躺在你自己电脑文件夹里的
+
+21
+00:00:49,620 --&gt; 00:00:50,820
+markdown纯文本文档
+
+22
+00:00:50,820 --&gt; 00:00:53,240
+也就是任何设备都能直接打开
+
+23
+00:00:53,240 --&gt; 00:00:56,120
+哪怕50年后依然清晰可读的干净文本
+
+24
+00:00:56,120 --&gt; 00:00:58,620
+就是一个看似朴素的架构设计
+
+25
+00:00:58,620 --&gt; 00:01:00,460
+在今天撞上AI智能体之后
+
+26
+00:01:00,460 --&gt; 00:01:02,080
+爆发出了惊人的化学反应
+
+27
+00:01:02,080 --&gt; 00:01:03,420
+同一个本地文件夹
+
+28
+00:01:03,420 --&gt; 00:01:04,840
+背面是你的AI智能体
+
+29
+00:01:04,840 --&gt; 00:01:05,660
+含自动化脚本
+
+30
+00:01:05,660 --&gt; 00:01:07,780
+24小时高速读写的数字车间
+
+31
+00:01:07,780 --&gt; 00:01:08,780
+正面推开门
+
+32
+00:01:08,780 --&gt; 00:01:10,020
+就是你用着最顺眼
+
+33
+00:01:10,020 --&gt; 00:01:12,240
+连着星系图谱的私人图书馆
+
+34
+00:01:12,240 --&gt; 00:01:13,720
+你随手写进文档的一句想法
+
+35
+00:01:13,720 --&gt; 00:01:15,300
+AI下一秒就能直接读懂
+
+36
+00:01:15,300 --&gt; 00:01:16,320
+并接着往下干活
+
+37
+00:01:16,320 --&gt; 00:01:17,680
+AI夜里替你搜集
+
+38
+00:01:17,680 --&gt; 00:01:18,040
+整理
+
+39
+00:01:18,040 --&gt; 00:01:19,100
+排版好的深度报告
+
+40
+00:01:19,100 --&gt; 00:01:20,180
+你早上睁开眼
+
+41
+00:01:20,180 --&gt; 00:01:20,900
+点开Obsidian
+
+42
+00:01:20,900 --&gt; 00:01:23,200
+就能像翻阅精美杂志一样直接批阅
+
+43
+00:01:23,200 --&gt; 00:01:24,960
+今天这期精品实战教程
+
+44
+00:01:24,960 --&gt; 00:01:26,400
+我不仅会把这套融合了
+
+45
+00:01:26,400 --&gt; 00:01:27,700
+全网顶尖高手精髓的
+
+46
+00:01:27,700 --&gt; 00:01:28,620
+现代卡片和底座
+
+47
+00:01:28,620 --&gt; 00:01:29,500
+电脑云端
+
+48
+00:01:29,500 --&gt; 00:01:30,960
+手机三端黄金协同
+
+49
+00:01:30,960 --&gt; 00:01:32,460
+AI全自动归类拆卡
+
+50
+00:01:32,460 --&gt; 00:01:33,960
+以及接入个人承报系统
+
+51
+00:01:33,960 --&gt; 00:01:35,340
+想用每日信息早餐的
+
+52
+00:01:35,340 --&gt; 00:01:36,600
+完整搭建与运转过程
+
+53
+00:01:36,600 --&gt; 00:01:38,220
+从头到尾给你演示讲透
+
+54
+00:01:38,220 --&gt; 00:01:39,260
+最吸引人的是
+
+55
+00:01:39,260 --&gt; 00:01:40,580
+这一整套硬核架构
+
+56
+00:01:40,580 --&gt; 00:01:42,000
+完全不需要你自己手动
+
+57
+00:01:42,000 --&gt; 00:01:42,680
+去建文件夹
+
+58
+00:01:42,680 --&gt; 00:01:44,160
+一行行敲繁琐配置
+
+59
+00:01:44,160 --&gt; 00:01:46,000
+我已经把全套架构和规则
+
+60
+00:01:46,000 --&gt; 00:01:47,180
+打包成了一个现成的
+
+61
+00:01:47,180 --&gt; 00:01:48,320
+Obsidian全战架构师
+
+62
+00:01:48,320 --&gt; 00:01:48,820
+AI Skill
+
+63
+00:01:48,820 --&gt; 00:01:49,860
+直接交付给你
+
+64
+00:01:49,860 --&gt; 00:01:51,140
+你只需要花几分钟
+
+65
+00:01:51,140 --&gt; 00:01:52,200
+看懂它的运转心法
+
+66
+00:01:52,200 --&gt; 00:01:53,420
+最后把这个AI Skill
+
+67
+00:01:53,420 --&gt; 00:01:54,500
+交给你的本地智能体
+
+68
+00:01:54,500 --&gt; 00:01:55,620
+正能一键全自动
+
+69
+00:01:55,620 --&gt; 00:01:56,760
+把整座知识总控台
+
+70
+00:01:56,760 --&gt; 00:01:57,660
+直接搭建完成
+
+71
+00:01:57,660 --&gt; 00:02:00,140
+想把Obsidian用出十成战力
+
+72
+00:02:00,140 --&gt; 00:02:00,660
+第一步
+
+73
+00:02:00,660 --&gt; 00:02:01,540
+千万不要急着
+
+74
+00:02:01,540 --&gt; 00:02:03,140
+去装几十个花里胡哨的插件
+
+75
+00:02:03,140 --&gt; 00:02:04,840
+全网最高段位的玩家
+
+76
+00:02:04,840 --&gt; 00:02:06,020
+反而都在做减法
+
+77
+00:02:06,020 --&gt; 00:02:07,100
+先在底座里
+
+78
+00:02:07,100 --&gt; 00:02:07,660
+装进一套
+
+79
+00:02:07,660 --&gt; 00:02:08,840
+历经时间检验的
+
+80
+00:02:08,840 --&gt; 00:02:10,320
+现代卡片核架构
+
+81
+00:02:10,320 --&gt; 00:02:15,680
+熟悉知识管理的朋友都知道
+
+82
+00:02:15,680 --&gt; 00:02:17,300
+德国传奇学者卢曼
+
+83
+00:02:17,300 --&gt; 00:02:18,620
+他一辈子靠着书桌旁
+
+84
+00:02:18,620 --&gt; 00:02:19,700
+几个木头抽屉里的
+
+85
+00:02:19,700 --&gt; 00:02:20,920
+9万张手写卡片
+
+86
+00:02:20,920 --&gt; 00:02:22,280
+单枪匹马写出了
+
+87
+00:02:22,280 --&gt; 00:02:23,480
+50多部学术专著
+
+88
+00:02:23,480 --&gt; 00:02:25,160
+和几百篇高水平论文
+
+89
+00:02:25,160 --&gt; 00:02:26,520
+这套被称为Zettocaston
+
+90
+00:02:26,520 --&gt; 00:02:28,060
+也就是卡片和笔记法的
+
+91
+00:02:28,060 --&gt; 00:02:28,720
+神级架构
+
+92
+00:02:28,720 --&gt; 00:02:30,040
+之所以比传统笔记
+
+93
+00:02:30,040 --&gt; 00:02:31,120
+强出好几个维度
+
+94
+00:02:31,120 --&gt; 00:02:32,720
+是因为它彻底改掉了
+
+95
+00:02:32,720 --&gt; 00:02:34,360
+人类最低效的一个旧习惯
+
+96
+00:02:34,360 --&gt; 00:02:35,760
+按俄罗斯套娃一样
+
+97
+00:02:35,760 --&gt; 00:02:36,880
+建多层文件夹
+
+98
+00:02:36,880 --&gt; 00:02:38,600
+大多数人以前建知识库
+
+99
+00:02:38,600 --&gt; 00:02:40,200
+总喜欢先见七八层目睹
+
+100
+00:02:40,200 --&gt; 00:02:42,220
+每存一篇文章都要纠结半天
+
+101
+00:02:42,220 --&gt; 00:02:43,220
+该放进哪个抽屉
+
+102
+00:02:43,220 --&gt; 00:02:44,240
+一旦塞进去
+
+103
+00:02:44,240 --&gt; 00:02:45,280
+笔记之间就成了
+
+104
+00:02:45,280 --&gt; 00:02:46,500
+老死不想往来的孤岛
+
+105
+00:02:46,500 --&gt; 00:02:47,880
+再也不会打开第二次
+
+106
+00:02:47,880 --&gt; 00:02:49,620
+而在高手的Obsidian架构里
+
+107
+00:02:49,620 --&gt; 00:02:51,040
+最外层只留四个
+
+108
+00:02:51,040 --&gt; 00:02:52,160
+极简的一级文件夹
+
+109
+00:02:52,160 --&gt; 00:02:53,540
+多一层套娃都不要
+
+110
+00:02:53,540 --&gt; 00:02:54,820
+第一个叫收件箱
+
+111
+00:02:54,820 --&gt; 00:02:56,500
+所有临时刷到的文章
+
+112
+00:02:56,500 --&gt; 00:02:57,320
+语音闪念
+
+113
+00:02:57,320 --&gt; 00:02:58,600
+闭着眼先往这扔
+
+114
+00:02:58,600 --&gt; 00:03:00,260
+第二个叫每日城报
+
+115
+00:03:00,260 --&gt; 00:03:01,300
+专门用来接收
+
+116
+00:03:01,300 --&gt; 00:03:02,860
+每天早上自动送达的
+
+117
+00:03:02,860 --&gt; 00:03:04,340
+信息早餐和行业简报
+
+118
+00:03:04,340 --&gt; 00:03:05,740
+第三个叫卡片盒
+
+119
+00:03:05,740 --&gt; 00:03:07,060
+这是你真正沉淀
+
+120
+00:03:07,060 --&gt; 00:03:08,560
+永久智慧的核心金库
+
+121
+00:03:08,560 --&gt; 00:03:10,520
+第四个叫创作与项目
+
+122
+00:03:10,520 --&gt; 00:03:11,740
+写文章 做视频
+
+123
+00:03:11,740 --&gt; 00:03:12,700
+出商业方案
+
+124
+00:03:12,700 --&gt; 00:03:14,180
+全在这里调兵前将
+
+125
+00:03:14,180 --&gt; 00:03:15,840
+文件夹极度扁平
+
+126
+00:03:15,840 --&gt; 00:03:17,140
+成百上千条知识
+
+127
+00:03:17,140 --&gt; 00:03:18,720
+之所以还能组织得津津有条
+
+128
+00:03:18,720 --&gt; 00:03:20,400
+靠的是Obsidian最迷人的
+
+129
+00:03:20,400 --&gt; 00:03:21,440
+两把原生力气
+
+130
+00:03:21,440 --&gt; 00:03:22,820
+第一把叫原子卡片
+
+131
+00:03:22,820 --&gt; 00:03:23,740
+加双向链接
+
+132
+00:03:23,740 --&gt; 00:03:25,400
+第二把叫官方全新的
+
+133
+00:03:25,400 --&gt; 00:03:26,900
+Basis动态试图
+
+134
+00:03:26,900 --&gt; 00:03:28,020
+存进卡片盒里的东西
+
+135
+00:03:28,020 --&gt; 00:03:29,540
+绝不是一篇动辄两万字
+
+136
+00:03:29,540 --&gt; 00:03:31,220
+根本啃不动的原始长文
+
+137
+00:03:31,220 --&gt; 00:03:32,860
+而是拆解成一张卡片
+
+138
+00:03:32,860 --&gt; 00:03:34,820
+只讲透一个独立观点的原子卡片
+
+139
+00:03:34,820 --&gt; 00:03:36,160
+每当新写一张卡片
+
+140
+00:03:36,160 --&gt; 00:03:37,580
+只需要敲下两个中括号
+
+141
+00:03:37,580 --&gt; 00:03:38,800
+就能用双向链接
+
+142
+00:03:38,800 --&gt; 00:03:40,340
+把它和库里已有的老卡片
+
+143
+00:03:40,340 --&gt; 00:03:40,920
+连在一起
+
+144
+00:03:40,920 --&gt; 00:03:42,260
+这个新案例印证了
+
+145
+00:03:42,260 --&gt; 00:03:43,180
+哪条商业铁律
+
+146
+00:03:43,180 --&gt; 00:03:44,200
+那组新数据
+
+147
+00:03:44,200 --&gt; 00:03:45,860
+推翻了半年前的哪个旧判断
+
+148
+00:03:45,860 --&gt; 00:03:47,380
+点击图谱一目了然
+
+149
+00:03:47,380 --&gt; 00:03:49,360
+知识自己就会长出新的洞察
+
+150
+00:03:49,360 --&gt; 00:03:50,300
+更爽的是
+
+151
+00:03:50,300 --&gt; 00:03:51,760
+现在根本不需要像以前那样
+
+152
+00:03:51,760 --&gt; 00:03:53,240
+写复杂的代码去查笔记了
+
+153
+00:03:53,240 --&gt; 00:03:55,100
+直接打开Obsidian官方自带的
+
+154
+00:03:55,100 --&gt; 00:03:56,140
+核心功能Basis
+
+155
+00:03:56,140 --&gt; 00:03:58,220
+也就是原生动态数据库试图
+
+156
+00:03:58,220 --&gt; 00:03:59,700
+只要每张卡片顶部
+
+157
+00:03:59,700 --&gt; 00:04:01,300
+带有几行清爽的属性标签
+
+158
+00:04:01,300 --&gt; 00:04:02,520
+比如标注好领域
+
+159
+00:04:02,520 --&gt; 00:04:03,500
+来源和状态
+
+160
+00:04:03,500 --&gt; 00:04:04,440
+点一下鼠标
+
+161
+00:04:04,440 --&gt; 00:04:05,720
+散落在库里的卡片
+
+162
+00:04:05,720 --&gt; 00:04:06,760
+就能一秒切换成
+
+163
+00:04:06,760 --&gt; 00:04:08,020
+跟可视化看板一样的
+
+164
+00:04:08,020 --&gt; 00:04:08,840
+精美画廊墙
+
+165
+00:04:08,840 --&gt; 00:04:09,780
+阅读书单
+
+166
+00:04:09,780 --&gt; 00:04:10,840
+或者项目进度表
+
+167
+00:04:10,840 --&gt; 00:04:12,880
+既拥有纯文本的自由和长寿
+
+168
+00:04:12,880 --&gt; 00:04:14,400
+又拥有顶级数据库的
+
+169
+00:04:14,400 --&gt; 00:04:15,460
+颜值和掌控感
+
+170
+00:04:15,460 --&gt; 00:04:20,780
+底座立稳了
+
+171
+00:04:20,780 --&gt; 00:04:21,840
+紧接着我们来打通
+
+172
+00:04:21,840 --&gt; 00:04:22,980
+很多人最关心
+
+173
+00:04:22,980 --&gt; 00:04:25,140
+也最容易踩坑的空间布局
+
+174
+00:04:25,140 --&gt; 00:04:27,620
+电脑端 云端和手机端的
+
+175
+00:04:27,620 --&gt; 00:04:29,100
+三端黄金协同架构
+
+176
+00:04:29,100 --&gt; 00:04:31,800
+我研究了大量重度高手的日常配置
+
+177
+00:04:31,800 --&gt; 00:04:33,520
+发现真正用得爽的人
+
+178
+00:04:33,520 --&gt; 00:04:35,260
+全都遵循同一条铁律
+
+179
+00:04:35,260 --&gt; 00:04:37,000
+三端彻底分工
+
+180
+00:04:37,000 --&gt; 00:04:39,380
+绝不在错误的设备上干重活
+
+181
+00:04:39,380 --&gt; 00:04:44,840
+先看电脑端
+
+182
+00:04:44,840 --&gt; 00:04:46,620
+这是你的重装生产工坊
+
+183
+00:04:46,620 --&gt; 00:04:48,100
+与AI交互大本营
+
+184
+00:04:48,100 --&gt; 00:04:49,720
+不管是你的主力笔记本
+
+185
+00:04:49,720 --&gt; 00:04:51,400
+还是家里24小时不关机的
+
+186
+00:04:51,400 --&gt; 00:04:52,160
+桌面工作站
+
+187
+00:04:52,160 --&gt; 00:04:53,400
+所有的深度阅读
+
+188
+00:04:53,400 --&gt; 00:04:54,460
+双屏对照写作
+
+189
+00:04:54,460 --&gt; 00:04:55,480
+新系图谱推演
+
+190
+00:04:55,480 --&gt; 00:04:57,320
+以及本地AI智能体的挂载
+
+191
+00:04:57,320 --&gt; 00:04:58,880
+全部放在电脑端完成
+
+192
+00:04:58,880 --&gt; 00:04:59,980
+在电脑浏览
+
+1
+00:05:00,000 --&gt; 00:05:02,700
+你只需要装一个官方免费出品的剪藏神器
+
+2
+00:05:02,700 --&gt; 00:05:04,200
+叫Obsidian Web Clipper
+
+3
+00:05:04,200 --&gt; 00:05:06,500
+平时在网页上看到任何深度好文
+
+4
+00:05:06,500 --&gt; 00:05:08,440
+技术博客或者带字幕的长视频
+
+5
+00:05:08,440 --&gt; 00:05:09,920
+点一下浏览器右上角
+
+6
+00:05:09,920 --&gt; 00:05:12,020
+一秒钟就能播掉所有广告杂讯
+
+7
+00:05:12,020 --&gt; 00:05:14,660
+把干干净净的纯文本连同原文链接
+
+8
+00:05:14,660 --&gt; 00:05:16,160
+直接射进你的收件箱
+
+9
+00:05:16,160 --&gt; 00:05:17,980
+再看中间的云端架构
+
+10
+00:05:17,980 --&gt; 00:05:21,180
+它是连接所有设备的隐形高速血管与时光机
+
+11
+00:05:21,180 --&gt; 00:05:23,380
+因为Obsidian Room文件存在本地
+
+12
+00:05:23,380 --&gt; 00:05:25,020
+云端同步怎么选最文
+
+13
+00:05:25,020 --&gt; 00:05:28,100
+我直接按使用场景给你划清三条黄金路线
+
+14
+00:05:28,100 --&gt; 00:05:29,760
+对号入座绝不踩雷
+
+15
+00:05:29,760 --&gt; 00:05:35,860
+如果你同时混用苹果和Windows电脑
+
+16
+00:05:35,860 --&gt; 00:05:36,860
+或者安卓手机
+
+17
+00:05:36,860 --&gt; 00:05:37,900
+预算也充裕
+
+18
+00:05:37,900 --&gt; 00:05:39,180
+最省心的天花板
+
+19
+00:05:39,180 --&gt; 00:05:40,940
+直接选官方的Obsidian Sync
+
+20
+00:05:40,940 --&gt; 00:05:42,320
+它采用端到端加密
+
+21
+00:05:42,320 --&gt; 00:05:44,680
+连官方服务器自己都看不见你的一个字
+
+22
+00:05:44,680 --&gt; 00:05:46,720
+多台设备秒级增量同步
+
+23
+00:05:46,720 --&gt; 00:05:48,940
+还自带单篇笔记的历史版本回滚
+
+24
+00:05:48,940 --&gt; 00:05:50,920
+如果你手里是清一色的苹果全家桶
+
+25
+00:05:50,920 --&gt; 00:05:52,420
+Mac配iPhone和iPad
+
+26
+00:05:52,420 --&gt; 00:05:53,960
+那你连一分钱都不用花
+
+27
+00:05:53,960 --&gt; 00:05:56,340
+直接把知识库建在系统的iCloud云盘里
+
+28
+00:05:56,340 --&gt; 00:05:57,440
+就能原声打通
+
+29
+00:05:57,440 --&gt; 00:06:00,280
+但这里有一条价值千金的老兵碧坑提醒
+
+30
+00:06:00,280 --&gt; 00:06:03,160
+你必须在电脑的仿达和手机的文件APP里
+
+31
+00:06:03,160 --&gt; 00:06:05,700
+给Obsidian文章13选上保留下载
+
+32
+00:06:05,700 --&gt; 00:06:07,660
+否则系统一旦为了省空间
+
+33
+00:06:07,660 --&gt; 00:06:09,520
+自动把本地文件卸载到云端
+
+34
+00:06:09,520 --&gt; 00:06:11,800
+不仅你在手机上打开会一直转圈
+
+35
+00:06:11,800 --&gt; 00:06:14,100
+你电脑里的AI智能体去读文件时
+
+36
+00:06:14,100 --&gt; 00:06:15,220
+也会当场曝空
+
+37
+00:06:15,220 --&gt; 00:06:16,340
+勾上这个选项
+
+38
+00:06:16,340 --&gt; 00:06:18,100
+体验瞬间稳如磐石
+
+39
+00:06:18,100 --&gt; 00:06:20,700
+而如果你既想跨平台完全免费
+
+40
+00:06:20,700 --&gt; 00:06:22,780
+又想要企业级的数据双保险
+
+41
+00:06:22,780 --&gt; 00:06:23,920
+可以在插件市场
+
+42
+00:06:23,920 --&gt; 00:06:25,780
+装一个口碑极佳的同步工具
+
+43
+00:06:25,780 --&gt; 00:06:26,500
+Remotely Safe
+
+44
+00:06:26,500 --&gt; 00:06:28,420
+连上你自己的云存储空间
+
+45
+00:06:28,420 --&gt; 00:06:30,880
+电脑端再顺手让AI帮你挂一个
+
+46
+00:06:30,880 --&gt; 00:06:32,800
+每天自动提交的Git版本备份
+
+47
+00:06:32,800 --&gt; 00:06:34,520
+既有随手同步的便利
+
+48
+00:06:34,520 --&gt; 00:06:36,600
+又有随时穿越回任意一天的
+
+49
+00:06:36,600 --&gt; 00:06:37,580
+无限后悔药
+
+50
+00:06:37,580 --&gt; 00:06:39,080
+最后看手机端
+
+51
+00:06:39,080 --&gt; 00:06:40,480
+给手机彻底减负
+
+52
+00:06:40,480 --&gt; 00:06:42,240
+只做三秒闪念补手
+
+53
+00:06:42,240 --&gt; 00:06:43,900
+和随身私人阅览式
+
+54
+00:06:43,900 --&gt; 00:06:46,140
+千万别在几寸大的手机屏幕上
+
+55
+00:06:46,140 --&gt; 00:06:47,760
+折腾复杂的排版和插件
+
+56
+00:06:47,760 --&gt; 00:06:49,460
+你在手机上用Obsidian
+
+57
+00:06:49,460 --&gt; 00:06:51,220
+只干两件最舒服的事
+
+58
+00:06:51,220 --&gt; 00:06:52,960
+第一件叫急速捕捉
+
+59
+00:06:52,960 --&gt; 00:06:54,920
+走路 散步 坐车时
+
+60
+00:06:54,920 --&gt; 00:06:56,760
+脑子里突然蹦出一个好点子
+
+61
+00:06:56,760 --&gt; 00:06:58,840
+或者刷到一条值得深挖的线索
+
+62
+00:06:58,840 --&gt; 00:07:00,660
+点开手机桌面快捷入口
+
+63
+00:07:00,660 --&gt; 00:07:02,140
+直接语音转文字
+
+64
+00:07:02,140 --&gt; 00:07:03,100
+说上三句话
+
+65
+00:07:03,100 --&gt; 00:07:04,820
+三秒钟丢进收件箱
+
+66
+00:07:04,820 --&gt; 00:07:06,240
+锁平继续走路
+
+67
+00:07:06,240 --&gt; 00:07:07,320
+零心理负担
+
+68
+00:07:07,320 --&gt; 00:07:09,180
+第二件叫沉浸阅读
+
+69
+00:07:09,180 --&gt; 00:07:10,200
+通勤路上
+
+70
+00:07:10,200 --&gt; 00:07:11,120
+午休喝咖啡
+
+71
+00:07:11,120 --&gt; 00:07:12,360
+或者睡前十分钟
+
+72
+00:07:12,360 --&gt; 00:07:13,980
+掏出手机点开Obsidian
+
+73
+00:07:13,980 --&gt; 00:07:16,300
+安安静静翻看电脑端和AI
+
+74
+00:07:16,300 --&gt; 00:07:18,560
+已经替你整理排好版的精华卡片
+
+75
+00:07:18,560 --&gt; 00:07:19,420
+与每日简报
+
+76
+00:07:19,420 --&gt; 00:07:22,040
+电脑负责重装生产与AI协同
+
+77
+00:07:22,040 --&gt; 00:07:24,260
+云端负责无感流转与备份
+
+78
+00:07:24,260 --&gt; 00:07:26,960
+手机负责随时捕捉与优雅阅读
+
+79
+00:07:26,960 --&gt; 00:07:28,660
+这三端齿轮一咬合
+
+80
+00:07:28,660 --&gt; 00:07:30,200
+整套系统顺滑的
+
+81
+00:07:30,200 --&gt; 00:07:31,960
+就像长在你身上一样
+
+82
+00:07:31,960 --&gt; 00:07:32,740
+三端打通之后
+
+83
+00:07:32,740 --&gt; 00:07:34,100
+过去所有用卡片盒的人
+
+84
+00:07:34,100 --&gt; 00:07:36,120
+都会撞上最后一个现实瓶颈
+
+85
+00:07:36,120 --&gt; 00:07:37,600
+白天网收件箱里
+
+86
+00:07:37,600 --&gt; 00:07:38,920
+随手扔了那么多文章
+
+87
+00:07:38,920 --&gt; 00:07:40,180
+网页和零散语音
+
+88
+00:07:40,180 --&gt; 00:07:42,540
+晚上还得自己一篇篇打标签
+
+89
+00:07:42,540 --&gt; 00:07:43,260
+拆卡片
+
+90
+00:07:43,260 --&gt; 00:07:44,420
+找旧笔记连线
+
+91
+00:07:44,420 --&gt; 00:07:46,040
+传统卡片盒之所以
+
+92
+00:07:46,040 --&gt; 00:07:48,140
+只有极少数大学者能坚持下来
+
+93
+00:07:48,140 --&gt; 00:07:50,300
+就是因为人工当图书管理员的
+
+94
+00:07:50,300 --&gt; 00:07:51,540
+整理成本太高了
+
+95
+00:07:51,540 --&gt; 00:07:56,640
+但在今天
+
+96
+00:07:56,640 --&gt; 00:07:58,300
+借助Obsidian的纯文本底作
+
+97
+00:07:58,300 --&gt; 00:07:59,120
+我们直接把
+
+98
+00:07:59,120 --&gt; 00:08:01,640
+归类 打标 拆卡片 连双链
+
+99
+00:08:01,640 --&gt; 00:08:02,740
+这整套体力活
+
+100
+00:08:02,740 --&gt; 00:08:04,720
+百分百交给AI全自动完成
+
+101
+00:08:04,720 --&gt; 00:08:06,080
+原理极其清晰
+
+102
+00:08:06,080 --&gt; 00:08:07,000
+而且文准很
+
+103
+00:08:07,000 --&gt; 00:08:09,060
+在一键搭好的Obsidian根目录里
+
+104
+00:08:09,060 --&gt; 00:08:10,340
+已经为你内置了一份
+
+105
+00:08:10,340 --&gt; 00:08:11,420
+大白话写成的
+
+106
+00:08:11,420 --&gt; 00:08:12,760
+归档与拆卡规则
+
+107
+00:08:12,760 --&gt; 00:08:14,060
+定死了三条规矩
+
+108
+00:08:14,060 --&gt; 00:08:15,260
+全库只准用
+
+109
+00:08:15,260 --&gt; 00:08:17,000
+哪八个核心领域的标准属性
+
+110
+00:08:17,000 --&gt; 00:08:17,940
+什么样的观点
+
+111
+00:08:17,940 --&gt; 00:08:19,500
+值得拆成独立原子卡片
+
+112
+00:08:19,500 --&gt; 00:08:21,620
+以及原件只读绝不乱删
+
+113
+00:08:21,620 --&gt; 00:08:22,340
+接下来
+
+114
+00:08:22,340 --&gt; 00:08:23,940
+打开你电脑上的本地智能体
+
+115
+00:08:23,940 --&gt; 00:08:25,160
+无论是Cloud Code
+
+116
+00:08:25,160 --&gt; 00:08:26,220
+桌面端Codex
+
+117
+00:08:26,220 --&gt; 00:08:27,160
+还是Antigravity
+
+118
+00:08:27,160 --&gt; 00:08:28,340
+直接让它定时
+
+119
+00:08:28,340 --&gt; 00:08:30,020
+或者一键清扫你的收件箱
+
+120
+00:08:30,020 --&gt; 00:08:31,120
+你亲眼看着它
+
+121
+00:08:31,120 --&gt; 00:08:32,100
+在后台几分钟
+
+122
+00:08:32,100 --&gt; 00:08:32,720
+干完过去
+
+123
+00:08:32,720 --&gt; 00:08:33,920
+你要折腾一晚上的活
+
+124
+00:08:33,920 --&gt; 00:08:34,480
+第一
+
+125
+00:08:34,480 --&gt; 00:08:35,700
+它读完你乱七八糟
+
+126
+00:08:35,700 --&gt; 00:08:37,340
+塞进去的长文和语音随笔
+
+127
+00:08:37,340 --&gt; 00:08:38,880
+自动在每篇文档顶部
+
+128
+00:08:38,880 --&gt; 00:08:40,220
+填好标准化的属性栏
+
+129
+00:08:40,220 --&gt; 00:08:42,440
+属于商业思考还是AI工具
+
+130
+00:08:42,440 --&gt; 00:08:43,460
+来源是哪里
+
+131
+00:08:43,460 --&gt; 00:08:44,600
+重要度几颗星
+
+132
+00:08:44,600 --&gt; 00:08:45,820
+一旦属性填好
+
+133
+00:08:45,820 --&gt; 00:08:46,760
+前面讲的Basis
+
+134
+00:08:46,760 --&gt; 00:08:47,460
+动态试图
+
+135
+00:08:47,460 --&gt; 00:08:48,540
+当场自动归位
+
+136
+00:08:48,540 --&gt; 00:08:50,660
+你连手动拖一下文件夹的动作
+
+137
+00:08:50,660 --&gt; 00:08:51,140
+都省了
+
+138
+00:08:51,140 --&gt; 00:08:51,720
+第二
+
+139
+00:08:51,720 --&gt; 00:08:53,480
+它自动把几千字的水分挤干
+
+140
+00:08:53,480 --&gt; 00:08:54,900
+把里面最硬核的洞件
+
+141
+00:08:54,900 --&gt; 00:08:56,640
+拆解成一张张三五百字
+
+142
+00:08:56,640 --&gt; 00:08:58,660
+一卡一观点的标准原子卡片
+
+143
+00:08:58,660 --&gt; 00:09:00,040
+送进卡片盒
+
+144
+00:09:00,040 --&gt; 00:09:00,360
+第三
+
+145
+00:09:00,360 --&gt; 00:09:02,240
+也是最让人拍案叫绝的一步
+
+146
+00:09:02,240 --&gt; 00:09:03,320
+它会自动检索
+
+147
+00:09:03,320 --&gt; 00:09:04,060
+你卡片盒里
+
+148
+00:09:04,060 --&gt; 00:09:05,940
+过去半年攒下的所有旧卡片
+
+149
+00:09:05,940 --&gt; 00:09:08,300
+帮新卡片精准挂上双向链接
+
+150
+00:09:08,300 --&gt; 00:09:09,540
+甚至在卡片末尾
+
+151
+00:09:09,540 --&gt; 00:09:10,780
+贴心附上一段提示
+
+152
+00:09:10,780 --&gt; 00:09:12,540
+你今天检藏的这个新案例
+
+153
+00:09:12,540 --&gt; 00:09:14,000
+恰好可以作为你上个月
+
+154
+00:09:14,000 --&gt; 00:09:15,760
+那张艺人公司定价卡片的
+
+155
+00:09:15,760 --&gt; 00:09:16,520
+反面印证
+
+156
+00:09:16,520 --&gt; 00:09:17,160
+你看
+
+157
+00:09:17,160 --&gt; 00:09:23,500
+机器替你干完九成五的清洗
+
+158
+00:09:23,500 --&gt; 00:09:24,680
+归类和穿针影线
+
+159
+00:09:24,680 --&gt; 00:09:25,760
+你推门进来
+
+160
+00:09:25,760 --&gt; 00:09:28,120
+只管享受最后5%的思考拍板
+
+161
+00:09:28,120 --&gt; 00:09:28,920
+与灵感碰撞
+
+162
+00:09:28,920 --&gt; 00:09:31,100
+如果前面这几步已经足够惊艳
+
+163
+00:09:31,100 --&gt; 00:09:32,400
+那最后这一块拼图
+
+164
+00:09:32,400 --&gt; 00:09:33,420
+合上去的那一刻
+
+165
+00:09:33,420 --&gt; 00:09:34,860
+才是这套Obsidian架构
+
+166
+00:09:34,860 --&gt; 00:09:36,600
+真正封神的终极形态
+
+167
+00:09:36,600 --&gt; 00:09:38,120
+把它和我们的
+
+168
+00:09:38,120 --&gt; 00:09:40,040
+个人承报系统彻底接通
+
+169
+00:09:40,040 --&gt; 00:09:41,260
+在Obsidian里
+
+170
+00:09:41,260 --&gt; 00:09:42,460
+打造专属于你的
+
+171
+00:09:42,460 --&gt; 00:09:43,920
+每日信息早餐
+
+172
+00:09:43,920 --&gt; 00:09:49,120
+熟悉我频道的朋友都知道
+
+173
+00:09:49,120 --&gt; 00:09:50,120
+我们之前搭建过一套
+
+174
+00:09:50,120 --&gt; 00:09:51,480
+24小时自动巡逻的
+
+175
+00:09:51,480 --&gt; 00:09:52,300
+个人承报系统
+
+176
+00:09:52,300 --&gt; 00:09:53,680
+与其每天早上睁开眼
+
+177
+00:09:53,680 --&gt; 00:09:54,660
+被各大平台的算法
+
+178
+00:09:54,660 --&gt; 00:09:56,700
+牵着鼻子刷一两个小时碎片噪音
+
+179
+00:09:56,700 --&gt; 00:09:58,240
+不如故意知不知疲倦的
+
+180
+00:09:58,240 --&gt; 00:09:59,680
+后台脚本与AI情报源
+
+181
+00:09:59,680 --&gt; 00:10:00,500
+不访谱
+
+182
+00:10:00,500 --&gt; 00:10:01,300
+就也犯补了
+
+183
+00:10:01,300 --&gt; 00:10:02,860
+喜酒 lucky或也不可思考
+
+184
+00:10:02,860 --&gt; 00:10:19,780
+我不想论
+
+1
+00:10:00,000 --&gt; 00:10:00,760
+趁你熟税的时候
+
+2
+00:10:00,760 --&gt; 00:10:02,940
+替你把全球最硬核的一手科技突破
+
+3
+00:10:02,940 --&gt; 00:10:04,080
+核心行业数据
+
+4
+00:10:04,080 --&gt; 00:10:05,600
+你长期追踪的几个大问题
+
+5
+00:10:05,600 --&gt; 00:10:06,860
+全部过滤脱水
+
+6
+00:10:06,860 --&gt; 00:10:07,600
+核对出处
+
+7
+00:10:07,600 --&gt; 00:10:09,900
+浓缩成一份专属于你的信息早餐
+
+8
+00:10:09,900 --&gt; 00:10:11,660
+但很多人搭完早报系统后
+
+9
+00:10:11,660 --&gt; 00:10:12,820
+还差最后临门一脚
+
+10
+00:10:12,820 --&gt; 00:10:13,800
+如果你把早报
+
+11
+00:10:13,800 --&gt; 00:10:15,620
+发在聊天软件或者普通邮件里
+
+12
+00:10:15,620 --&gt; 00:10:16,620
+看的时候很爽
+
+13
+00:10:16,620 --&gt; 00:10:17,900
+看完当天就沉底了
+
+14
+00:10:17,900 --&gt; 00:10:19,740
+今天的情报和上个月的趋势
+
+15
+00:10:19,740 --&gt; 00:10:20,680
+完全连不起来
+
+16
+00:10:20,680 --&gt; 00:10:21,900
+没法沉淀成复利
+
+17
+00:10:21,900 --&gt; 00:10:23,440
+现在
+
+18
+00:10:23,440 --&gt; 00:10:25,440
+把所有承报系统的终点站
+
+19
+00:10:25,440 --&gt; 00:10:27,280
+统一焊死在你的Obsidian
+
+20
+00:10:27,280 --&gt; 00:10:28,700
+每日承报文件夹里
+
+21
+00:10:28,700 --&gt; 00:10:29,840
+你来感受一下
+
+22
+00:10:29,840 --&gt; 00:10:31,700
+从明天早上七点开始
+
+23
+00:10:31,700 --&gt; 00:10:33,240
+你的数字生活会发生
+
+24
+00:10:33,240 --&gt; 00:10:34,920
+怎样翻天覆地的变化
+
+25
+00:10:34,920 --&gt; 00:10:35,920
+凌晨时分
+
+26
+00:10:35,920 --&gt; 00:10:36,800
+你还在熟睡
+
+27
+00:10:36,800 --&gt; 00:10:38,760
+电脑或工作架里的承报系统
+
+28
+00:10:38,760 --&gt; 00:10:39,560
+悄然启动
+
+29
+00:10:39,560 --&gt; 00:10:40,780
+抓完一手信源
+
+30
+00:10:40,780 --&gt; 00:10:42,360
+提炼完高价值洞茶
+
+31
+00:10:42,360 --&gt; 00:10:43,980
+顺手把你昨天白天
+
+32
+00:10:43,980 --&gt; 00:10:45,360
+随手丢进收件箱
+
+33
+00:10:45,360 --&gt; 00:10:47,200
+没空细看的两篇深度长文
+
+34
+00:10:47,200 --&gt; 00:10:48,760
+也一并拆解完毕
+
+35
+00:10:48,760 --&gt; 00:10:49,760
+整整齐齐
+
+36
+00:10:49,760 --&gt; 00:10:51,920
+写进Obsidian的今日信息早餐
+
+37
+00:10:51,920 --&gt; 00:10:53,480
+并通过云端静默
+
+38
+00:10:53,480 --&gt; 00:10:55,140
+TOMB你的平板和手机上
+
+39
+00:10:55,140 --&gt; 00:10:56,200
+早上七点
+
+40
+00:10:56,200 --&gt; 00:10:57,260
+你端起一杯热咖啡
+
+41
+00:10:57,260 --&gt; 00:10:58,720
+不需要点开任何一个
+
+42
+00:10:58,720 --&gt; 00:10:59,780
+喧闹的社交软件
+
+43
+00:10:59,780 --&gt; 00:11:01,920
+只打开Obsidian这一个入口
+
+44
+00:11:01,920 --&gt; 00:11:07,600
+呈现在你眼前的
+
+45
+00:11:07,600 --&gt; 00:11:09,260
+是一份排版赏心悦目
+
+46
+00:11:09,260 --&gt; 00:11:10,520
+干货密度拉满的
+
+47
+00:11:10,520 --&gt; 00:11:11,660
+私人城间内餐
+
+48
+00:11:11,660 --&gt; 00:11:13,000
+全球刚发生了
+
+49
+00:11:13,000 --&gt; 00:11:14,560
+哪三条真正值得关注的
+
+50
+00:11:14,560 --&gt; 00:11:15,420
+结构性信号
+
+51
+00:11:15,420 --&gt; 00:11:17,640
+哪组长期数据出现了拐点
+
+52
+00:11:17,640 --&gt; 00:11:19,320
+昨天你随手存下的
+
+53
+00:11:19,320 --&gt; 00:11:20,500
+那个突发灵感夜里
+
+54
+00:11:20,500 --&gt; 00:11:22,700
+已经被补充了哪些扎实案例
+
+55
+00:11:22,700 --&gt; 00:11:23,640
+最妙的是
+
+56
+00:11:23,640 --&gt; 00:11:24,980
+这份信息早餐
+
+57
+00:11:24,980 --&gt; 00:11:26,260
+不是孤立的快餐
+
+58
+00:11:26,260 --&gt; 00:11:27,880
+它从诞生的第一秒起
+
+59
+00:11:27,880 --&gt; 00:11:29,240
+就长在你的卡片盒
+
+60
+00:11:29,240 --&gt; 00:11:30,220
+神经网络上
+
+61
+00:11:30,220 --&gt; 00:11:32,100
+早餐里的每一个关键概念
+
+62
+00:11:32,100 --&gt; 00:11:33,420
+都已经自动带上了
+
+63
+00:11:33,420 --&gt; 00:11:34,880
+指向你过往卡片盒的
+
+64
+00:11:34,880 --&gt; 00:11:35,600
+双向链接
+
+65
+00:11:35,600 --&gt; 00:11:36,860
+你一边喝咖啡
+
+66
+00:11:36,860 --&gt; 00:11:37,760
+一边看早餐
+
+67
+00:11:37,760 --&gt; 00:11:38,700
+哪条情报
+
+68
+00:11:38,700 --&gt; 00:11:39,640
+让你眼前一亮
+
+69
+00:11:39,640 --&gt; 00:11:40,880
+随手在旁边
+
+70
+00:11:40,880 --&gt; 00:11:42,200
+敲下两句自己的判断
+
+71
+00:11:42,200 --&gt; 00:11:44,220
+AI立刻就能把它升级成
+
+72
+00:11:44,220 --&gt; 00:11:45,980
+一张全新的永久卡片
+
+73
+00:11:45,980 --&gt; 00:11:46,820
+收进金库
+
+74
+00:11:46,820 --&gt; 00:11:47,800
+到了下午
+
+75
+00:11:47,800 --&gt; 00:11:48,500
+你要写文章
+
+76
+00:11:48,500 --&gt; 00:11:49,120
+做视频
+
+77
+00:11:49,120 --&gt; 00:11:50,600
+或者做业务决策时
+
+78
+00:11:50,600 --&gt; 00:11:52,060
+打开创作与项目
+
+79
+00:11:52,060 --&gt; 00:11:54,020
+早上刚吸收的新鲜弹药
+
+80
+00:11:54,020 --&gt; 00:11:55,960
+已经随时待命
+
+81
+00:11:55,960 --&gt; 00:11:56,140
+你看
+
+82
+00:11:56,140 --&gt; 00:11:57,720
+当别人还在十几个软件
+
+83
+00:11:57,720 --&gt; 00:11:59,100
+和满屏收藏家之间
+
+84
+00:11:59,100 --&gt; 00:11:59,980
+疲于奔命时
+
+85
+00:11:59,980 --&gt; 00:12:01,580
+你已经把整套信息流
+
+86
+00:12:01,580 --&gt; 00:12:02,780
+彻底收拢成了一座
+
+87
+00:12:02,780 --&gt; 00:12:04,920
+秩序井然的个人指挥部
+
+88
+00:12:04,920 --&gt; 00:12:06,820
+外面有全自动运转的
+
+89
+00:12:06,820 --&gt; 00:12:07,420
+承报系统
+
+90
+00:12:07,420 --&gt; 00:12:08,260
+每天清晨
+
+91
+00:12:08,260 --&gt; 00:12:09,780
+为你端上信息早餐
+
+92
+00:12:09,780 --&gt; 00:12:11,520
+里面有卡片盒架构
+
+93
+00:12:11,520 --&gt; 00:12:12,720
+与AI自动归类
+
+94
+00:12:12,720 --&gt; 00:12:14,100
+替你把每一滴营养
+
+95
+00:12:14,100 --&gt; 00:12:15,560
+长成参天大树
+
+96
+00:12:15,560 --&gt; 00:12:16,340
+手边
+
+97
+00:12:16,340 --&gt; 00:12:16,840
+电脑
+
+98
+00:12:16,840 --&gt; 00:12:17,280
+云端
+
+99
+00:12:17,280 --&gt; 00:12:17,820
+手机
+
+100
+00:12:17,820 --&gt; 00:12:19,300
+三端各司其职
+
+101
+00:12:19,300 --&gt; 00:12:20,140
+人写字
+
+102
+00:12:20,140 --&gt; 00:12:20,900
+AI秒动
+
+103
+00:12:20,900 --&gt; 00:12:21,720
+AI干活
+
+104
+00:12:21,720 --&gt; 00:12:22,520
+人秒看
+
+105
+00:12:22,520 --&gt; 00:12:24,880
+这才是Obsidian在AI时代
+
+106
+00:12:24,880 --&gt; 00:12:26,120
+真正让人着迷
+
+107
+00:12:26,120 --&gt; 00:12:27,000
+一旦用上
+
+108
+00:12:27,000 --&gt; 00:12:29,120
+就再也回不去的终极魅力
+
+109
+00:12:29,120 --&gt; 00:12:31,480
+正如开头和各位主公承诺的
+
+110
+00:12:31,480 --&gt; 00:12:33,200
+今天演示的这一整套架构
+
+111
+00:12:33,200 --&gt; 00:12:34,600
+你完全不需要自己
+
+112
+00:12:34,600 --&gt; 00:12:35,920
+丛林手动拼装
+
+113
+00:12:35,920 --&gt; 00:12:37,320
+我已经把四抽屉
+
+114
+00:12:37,320 --&gt; 00:12:38,380
+现代卡片盒底座
+
+115
+00:12:38,380 --&gt; 00:12:39,380
+官方Basis
+
+116
+00:12:39,380 --&gt; 00:12:40,560
+零代码试图配置
+
+117
+00:12:40,560 --&gt; 00:12:41,720
+三端同步
+
+118
+00:12:41,720 --&gt; 00:12:42,560
+B坑清单
+
+119
+00:12:42,560 --&gt; 00:12:43,840
+AI自动归类
+
+120
+00:12:43,840 --&gt; 00:12:44,700
+拆卡规则
+
+121
+00:12:44,700 --&gt; 00:12:45,540
+以及对接
+
+122
+00:12:45,540 --&gt; 00:12:46,820
+每日信息早餐的
+
+123
+00:12:46,820 --&gt; 00:12:48,000
+标准承报模板
+
+124
+00:12:48,000 --&gt; 00:12:49,440
+全部封装进了
+
+125
+00:12:49,440 --&gt; 00:12:50,960
+这套开箱即用的
+
+126
+00:12:50,960 --&gt; 00:12:52,500
+Obsidian全战架构师
+
+127
+00:12:52,500 --&gt; 00:12:53,200
+AI skill
+
+128
+00:12:53,200 --&gt; 00:12:54,320
+把它加载进
+
+129
+00:12:54,320 --&gt; 00:12:55,580
+你的本地AI智能体
+
+130
+00:12:55,580 --&gt; 00:12:56,620
+输入一句话
+
+131
+00:12:56,620 --&gt; 00:12:57,360
+几分钟
+
+132
+00:12:57,360 --&gt; 00:12:58,920
+就能在你的电脑和手机上
+
+133
+00:12:58,920 --&gt; 00:13:00,240
+把整座总控台
+
+134
+00:13:00,240 --&gt; 00:13:02,140
+一键自动通电跑通
+
+135
+00:13:02,140 --&gt; 00:13:03,700
+今晚就花十分钟
+
+136
+00:13:03,700 --&gt; 00:13:05,140
+把这座属于你自己的
+
+137
+00:13:05,140 --&gt; 00:13:06,060
+纯文本城堡
+
+138
+00:13:06,060 --&gt; 00:13:06,700
+建起来吧
+
+139
+00:13:06,700 --&gt; 00:13:07,920
+明天早上七点
+
+140
+00:13:07,920 --&gt; 00:13:08,740
+端起热咖啡
+
+141
+00:13:08,740 --&gt; 00:13:09,740
+在Obsidian里
+
+142
+00:13:09,740 --&gt; 00:13:10,680
+检阅你的第一份
+
+143
+00:13:10,680 --&gt; 00:13:11,840
+专属信息早餐
+
+144
+00:13:11,840 --&gt; 00:13:12,780
+我是令狐
+
+145
+00:13:12,780 --&gt; 00:13:13,680
+我们下期再见
+
+146
+00:13:13,680 --&gt; 00:13:14,980
+00分钟
+
+147
+00:13:14,980 --&gt; 00:13:15,680
+20分钟
+
+148
+00:13:30,100 --&gt; 00:13:30,860
+Sut Sacred
+</pre></div></details>
+
+  <footer>
+    <p>來源：<a href="https://youtu.be/bvDg-BIRGwY" target="_blank" rel="noopener">https://youtu.be/bvDg-BIRGwY</a></p>
+    <p>本報告由 youtube-content skill 從結構化 JSON 自動渲染，JSON 為唯一資料源。</p>
+  </footer>
+</div>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme-toggle'),s=localStorage.getItem('yt-theme');if(s==='light'){r.classList.add('light');b.textContent='☀️'}else if(!s&&window.matchMedia('(prefers-color-scheme:light)').matches){r.classList.add('light');b.textContent='☀️'}window.toggleTheme=function(){r.classList.toggle('light');var l=r.classList.contains('light');b.textContent=l?'☀️':'🌙';localStorage.setItem('yt-theme',l?'light':'dark')}})()
+
+function copyRaw(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var txt=pre.textContent;navigator.clipboard.writeText(txt).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製 SRT';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+function copyRawText(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var lines=pre.textContent.split('\n');var txt='';for(var i=0;i<lines.length;i++){var l=lines[i].trim();if(!/^\d+$/.test(l)&&!/^\d{2}:\d{2}:\d{2},\d{3}\s*-->/.test(l)&&l!==''){txt+=lines[i]+'\n'}}navigator.clipboard.writeText(txt.trim()).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製純文字';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+</script>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Hermes Docs. Powered by AI.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
