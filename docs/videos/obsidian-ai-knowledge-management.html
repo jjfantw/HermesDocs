@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我如何用obsidian+AI做知識管理&amp;內容創作？🤔 - Hermes Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; line-height: 1.8; color: var(--fg, #333); background: var(--bg, #f8f9fa); transition: background .2s, color .2s; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .back-bar { background: var(--card, #343a40); padding: 12px 0; transition: background .2s; }
+    .back-bar a { color: var(--fg, #fff); text-decoration: none; font-size: 0.95rem; }
+    .back-bar a:hover { text-decoration: underline; }
+    .back-bar a::before { content: "← "; }
+    article { background: var(--card, #fff); border-radius: 8px; padding: 40px; margin: 24px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: background .2s, box-shadow .2s; }
+    article h1 { font-size: 1.8rem; margin-bottom: 12px; color: var(--fg, #212529); }
+    article .meta { color: var(--muted, #868e96); font-size: 0.9rem; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border, #e9ecef); }
+    article .content { font-size: 1rem; }
+    article .content p { margin-bottom: 16px; }
+    article .content img { max-width: 100%; height: auto; border-radius: 4px; margin: 16px 0; }
+    article .content pre { background: var(--card, #f1f3f5); padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content code { background: var(--card, #f1f3f5); padding: 2px 6px; border-radius: 3px; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content ul, article .content ol { margin: 8px 0 16px 24px; }
+    article .content blockquote { border-left: 4px solid var(--accent, #667eea); padding-left: 16px; color: var(--muted, #495057); margin: 16px 0; }
+    footer { background: var(--card, #343a40); color: var(--muted, #868e96); text-align: center; padding: 20px 0; font-size: 0.9rem; margin-top: 40px; transition: background .2s, color .2s; }
+
+    @media (max-width: 600px) {
+      article { padding: 20px; }
+      article h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="back-bar">
+    <div class="container">
+      <a href="../index.html">返回首頁</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <article>
+      <h1>我如何用obsidian+AI做知識管理&amp;內容創作？🤔</h1>
+      <div class="meta">
+        <span class="date">發布時間：2026-12-19 16:39</span>
+      </div>
+      <div class="content">
+        <style>
+
+:root {
+  --bg:#0f0f12; --card:#1a1a20; --fg:#e8e8ea; --muted:#9a9aa3;
+  --accent:#d4a574; --accent-soft:#f0d9b8; --border:#2a2a32; --quote-bg:#2a2018;
+}
+:root.light {
+  --bg:#f8f9fa; --card:#ffffff; --fg:#1a1a2e; --muted:#6b7280;
+  --accent:#b8860b; --accent-soft:#8b6914; --border:#e5e7eb; --quote-bg:#fef3e2;
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background:var(--bg); color:var(--fg); line-height:1.75; }
+.wrap { max-width: 800px; margin: 0 auto; padding: 40px 24px 72px; }
+header.hero { text-align:center; border-bottom:1px solid var(--border); padding-bottom:2rem; margin-bottom:2.5rem; }
+.eyebrow { color: var(--accent); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; font-weight:700; }
+h1 { margin:0 0 12px; font-size: 28px; line-height: 1.4; color:var(--fg); font-weight:700; }
+.meta { display:flex; flex-wrap:wrap; justify-content:center; gap: 8px 16px; color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+.meta a { color: var(--accent); text-decoration:none; }
+.meta a:hover { text-decoration:underline; }
+h2 { font-size: 18px; margin: 0 0 12px; padding-left: 12px; border-left: 4px solid var(--accent); color:var(--fg); }
+section { margin-bottom: 28px; }
+.card { background: var(--card); border:1px solid var(--border); border-radius: 12px; padding: 18px 24px; }
+.intro { background: var(--card); border-left: 3px solid var(--accent); padding: 1.5rem 1.75rem; border-radius: 4px; }
+.intro p { color: var(--muted); }
+.intro p + p { margin-top: 0.75rem; }
+.lesson { background: var(--card); border:1px solid var(--border); border-radius:8px; padding: 1.75rem 1.75rem 1.5rem; margin-bottom:1.25rem; }
+.lesson-head { display:flex; align-items:baseline; gap:0.75rem; margin-bottom:0.75rem; flex-wrap:wrap; }
+.lesson .num { font-family: Georgia, serif; font-size:1.6rem; font-weight:700; color: var(--accent); line-height:1; }
+.lesson h2 { flex:1; margin:0; padding:0; border:none; font-size:1.2rem; }
+.lesson .ts-badge { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12px; color: var(--muted); background: var(--card); padding:2px 8px; border-radius:999px; border:1px solid var(--border); }
+.lesson .tag { display:inline-block; background: var(--quote-bg); color: var(--accent-soft); font-size:0.8rem; padding:0.15rem 0.6rem; border-radius:3px; border:1px solid var(--accent); margin-top:0.6rem; }
+.lesson .body p { margin-top:0.5rem; color: var(--fg); }
+.lesson .body strong { color: var(--accent-soft); }
+.closing { background: linear-gradient(135deg, var(--quote-bg) 0%, var(--card) 100%); border:1px solid var(--accent); border-radius:8px; padding:2rem; text-align:center; }
+.closing .quote { font-size:1.05rem; color: var(--accent-soft); font-style:italic; line-height:1.6; }
+.lesson-cmds { margin-top:1rem; padding-top:0.75rem; border-top:1px dashed var(--border); }
+.cmds-heading { font-size:0.85rem; color: var(--accent); margin:0 0 0.5rem; font-weight:600; }
+.cmds-list { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.cmds-list li { display:inline-block; }
+.cmds-list code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12.5px; background: var(--quote-bg); color: var(--accent-soft); padding:3px 10px; border-radius:4px; border:1px solid var(--border); white-space:nowrap; }
+.key-points ol { list-style:none; margin:0; padding:0; }
+.key-points li { display:flex; gap:14px; padding:10px 0; border-bottom:1px dashed var(--border); }
+.key-points li:last-child { border-bottom:none; }
+.key-points .ts { color: var(--accent); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:13px; min-width:52px; padding-top:2px; flex-shrink:0; }
+.tags-box { display:flex; flex-wrap:wrap; gap:8px; }
+.tag-chip { background: var(--quote-bg); color: var(--accent-soft); border-radius:999px; padding:4px 12px; font-size:13px; border:1px solid var(--border); }
+.uncertain li, .glossary td { color: var(--accent-soft); }
+table.glossary { width:100%; border-collapse:collapse; font-size:13.5px; }
+table.glossary td, table.glossary th { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; }
+details.raw-appendix { border:1px dashed var(--border); border-radius:8px; padding: 4px 18px; }
+details.raw-appendix summary { cursor:pointer; padding:12px 0; color: var(--muted); font-size:13.5px; user-select:none; }
+details.raw-appendix summary:hover { color: var(--accent); }
+.raw-block { margin: 8px 0 16px; }
+.raw-block .raw-label { font-size:12px; color: var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+.raw-block pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size:13.5px; color: var(--muted); background: var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height: 420px; overflow-y:auto; }
+.raw-block .copy-btn { float:right; background:var(--card); border:1px solid var(--border); border-radius:6px; padding:3px 10px; font-size:12px; color:var(--muted); cursor:pointer; transition:all .15s; margin-top:-2px; }
+.raw-block .copy-btn:hover { color:var(--accent); border-color:var(--accent); background:var(--quote-bg); }
+.raw-block .copy-btn.copied { color:var(--accent-soft); border-color:var(--accent); background:var(--quote-bg); }
+footer { color: var(--muted); font-size:12px; text-align:center; margin-top:32px; padding-top:1.5rem; border-top:1px solid var(--border); }
+footer a { color: var(--accent); }
+@media (max-width: 600px) { h1 { font-size: 22px; } .lesson { padding: 1.25rem; } .lesson h2 { flex-basis: 100%; } }
+
+/* ── Theme toggle ─────────────────────────────────────────────── */
+.theme-toggle-wrap { position:absolute; top:0; right:0; padding:0.5rem; }
+#theme-toggle { background:none; border:1px solid var(--border); border-radius:999px; padding:4px 10px; cursor:pointer; font-size:16px; line-height:1; color:var(--fg); transition:background .15s; }
+#theme-toggle:hover { background:var(--card); }
+header.hero { position:relative; }
+
+</style>
+<div class="wrap" data-field="report">
+  <header class="hero">
+    <div class="theme-toggle-wrap"><button id="theme-toggle" onclick="toggleTheme()" aria-label="切換深淺色模式">🌙</button></div>
+    <div class="eyebrow">YouTube 影片重點整理</div>
+    <h1 data-field="title">我如何用obsidian+AI做知識管理&amp;內容創作？🤔</h1>
+    <div class="meta"><span data-field="channel">📺 ami.moment</span><span data-field="duration">⏱ 07:19</span><span data-field="published_date">🗓 2026-04-09</span><span data-field="original_language">🌐 zh-Hant</span><a data-field="source_url" href="https://www.youtube.com/watch?v=hJauYIVE69k" target="_blank" rel="noopener">🔗 https://www.youtube.com/watch?v=hJauYIVE69k</a></div>
+  </header>
+
+  <section class="intro" data-field="summary"><p>影片分享創作者以 Obsidian 搭配 AI 進行知識管理與內容創作的兩個使用場景。她先指出，單純收藏與記錄容易成為知識囤積，重點在於讓輸入能被再次利用並轉成輸出。第一個場景是把 Apple Books 的畫線內容匯入 Obsidian，再透過 Codex 與自訂 skill 整理成讀書筆記；工作流也會為關鍵概念產生術語卡。第二個場景是先以手機語音在 Obsidian 捕捉碎片想法，再讓 AI 依寫作 skill 將口述稿整理為可發佈的文章結構。她強調，不是要 AI 從零代寫，而是先提供自己的觀點作為原料。影片最後也提到 JSON Canvas 可協助把腳本或文章整理成思維框架，並預告日後會分享從零建立個人內容創作與知識管理系統的方法。</p></section>
+  <section class="lessons" data-field="lessons"><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">01</span><h2 data-field="lesson_title">先把知識管理從「囤積」轉向「再利用」</h2><span class="ts-badge" data-field="lesson_timestamp">00:00</span></div><div class="body" data-field="lesson_body"><p>影片一開始將痛點定義為：許多筆記軟體的使用，停在收藏與記下內容，之後很少回看或二次利用。</p><p>創作者轉用 Obsidian 並加上 AI，是為了把閱讀畫線、碎片想法等輸入，轉成可發佈的推文、文章或影片腳本。</p><span class="tag" data-field="lesson_tag">核心問題</span></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">02</span><h2 data-field="lesson_title">她使用的工具分工</h2><span class="ts-badge" data-field="lesson_timestamp">00:44</span></div><div class="body" data-field="lesson_body"><p>她用 Obsidian 作為承載筆記與文字的地方，並將模型比喻為協助料理內容的大廚；片中使用的是 Codex。</p><p>她也在 VS Code 中以 skill 文件寫下需求、輸入、輸出與工作流，再配合 Obsidian 外掛來提高效率。</p><span class="tag" data-field="lesson_tag">工具組合</span></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">03</span><h2 data-field="lesson_title">讀書畫線：從 Apple Books 匯入、整理到輸出</h2><span class="ts-badge" data-field="lesson_timestamp">01:27</span></div><div class="body" data-field="lesson_body"><p>她以 Obsidian 外掛將 Apple Books 的畫線內容匯入，並能自訂模板；示範的欄位包括日期、原文摘錄與回到原文的資訊。</p><p>完成匯入後，她在 Obsidian 內呼叫 Codex、提供檔案路徑並要求整理讀書筆記。這類操作能執行，是因為事先把流程寫成 skill 文件並反覆溝通優化。</p><p>工作流還會抽取如機會成本等術語並加上解釋。她將這種術語卡視為擴展知識邊界的做法。</p><span class="tag" data-field="lesson_tag">知識管理</span></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">04</span><h2 data-field="lesson_title">內容創作：先保存自己的原料，再交給 AI 整理</h2><span class="ts-badge" data-field="lesson_timestamp">04:23</span></div><div class="body" data-field="lesson_body"><p>她不建議讓 AI 從零開始寫作，因為成稿可能帶有明顯的 AI 腔調。她改從自己的口述與碎片化念頭開始。</p><p>Obsidian 文稿庫放在 iCloud，讓手機與電腦同步；她在 iPhone 首頁放置日記捷徑，以語音先捕捉想法，即使語句尚未整理也沒關係。</p><p>坐下來工作時，再呼叫 Codex，利用寫作 skill 將口述稿轉成可發佈的文章結構。這樣保留自己的邏輯與觀點，讓 AI 負責結構化整理。</p><span class="tag" data-field="lesson_tag">寫作流程</span></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">05</span><h2 data-field="lesson_title">把腳本變成思維框架</h2><span class="ts-badge" data-field="lesson_timestamp">06:19</span></div><div class="body" data-field="lesson_body"><p>若不想逐字照著腳本念，她會用名為 JSON Canvas 的 skill，把腳本或文章整理成較清楚的思維框架。</p><p>影片最後指出，這套方法仍有可探索之處；未來可能再分享完整的個人內容創作與知識管理系統。</p><span class="tag" data-field="lesson_tag">延伸工具</span></div></article></section>
+  <section class="closing" data-field="closing_quote"><p class="quote">她希望自己不再只是知識的囤積者，而能重新利用並分享所學。</p></section>
+  
+
+  <section class="key-points" data-field="key_points">
+    <h2>重點時間戳索引</h2>
+    <div class="card"><ol><li data-field="key_point" data-timestamp="00:00"><span class="ts">00:00</span><span class="text" data-field="key_point_text">提出問題：筆記軟體中的收藏與記錄若沒有再利用，容易淪為知識囤積；她希望用 Obsidian 加 AI 將輸入轉成輸出。</span></li><li data-field="key_point" data-timestamp="00:44"><span class="ts">00:44</span><span class="text" data-field="key_point_text">說明工具組合：Obsidian 作為筆記容器、把文字與筆記匯入、以模型（她使用 Codex）處理內容、在 VS Code 以 skills 定義工作方式，並搭配 Obsidian 外掛。</span></li><li data-field="key_point" data-timestamp="01:27"><span class="ts">01:27</span><span class="text" data-field="key_point_text">讀書筆記流程：透過 Obsidian 外掛匯入 Apple Books 畫線，並可設定匯入模板、選擇特定書目與保留日期、原文摘錄及回到原文的資訊。</span></li><li data-field="key_point" data-timestamp="02:36"><span class="ts">02:36</span><span class="text" data-field="key_point_text">匯入後，她在 Obsidian 內透過可呼叫終端機的外掛啟動 Codex，提供檔案路徑並要求整理讀書筆記；背後的規格寫在由需求迭代而成的 skill 文件。</span></li><li data-field="key_point" data-timestamp="03:40"><span class="ts">03:40</span><span class="text" data-field="key_point_text">工作流會針對如機會成本等關鍵概念建立術語卡；她認為這有助於理解概念並改善閱讀體驗，讓知識能被重新利用與分享。</span></li><li data-field="key_point" data-timestamp="04:23"><span class="ts">04:23</span><span class="text" data-field="key_point_text">內容創作場景：她認為 AI 從零寫出的稿子往往不理想，改以 Obsidian 收集自己的碎片想法，將靈感先保存下來。</span></li><li data-field="key_point" data-timestamp="05:01"><span class="ts">05:01</span><span class="text" data-field="key_point_text">她把 Obsidian 文稿庫放在 iCloud，同步手機與電腦；以 iPhone 首頁捷徑用語音先記下想法，之後再讓 AI 梳理。</span></li><li data-field="key_point" data-timestamp="05:32"><span class="ts">05:32</span><span class="text" data-field="key_point_text">透過 Codex 與寫作 skill，將口述稿整理成可發佈的文章結構；skill 參考風格化文章生成器的 prompt，再加入她自己的需求，並安裝降低 AI 腔調的 skill。</span></li><li data-field="key_point" data-timestamp="06:19"><span class="ts">06:19</span><span class="text" data-field="key_point_text">需要不逐字念稿時，可用 Obsidian CEO 製作的 JSON Canvas skill，將腳本或文章整理成較清晰的思維框架。</span></li><li data-field="key_point" data-timestamp="06:42"><span class="ts">06:42</span><span class="text" data-field="key_point_text">收尾說明本片並非手把手教學，未來可能以直播分享如何從零建立個人內容創作與知識管理系統，也提到 Obsidian CLI 的潛力。</span></li></ol></div>
+  </section>
+
+  <section class="tags" data-field="tags">
+    <h2>關鍵字</h2>
+    <div class="card tags-box"><span class="tag-chip" data-tag="Obsidian">Obsidian</span><span class="tag-chip" data-tag="AI">AI</span><span class="tag-chip" data-tag="知識管理">知識管理</span><span class="tag-chip" data-tag="內容創作">內容創作</span><span class="tag-chip" data-tag="Apple Books">Apple Books</span><span class="tag-chip" data-tag="Codex">Codex</span><span class="tag-chip" data-tag="Skills">Skills</span><span class="tag-chip" data-tag="JSON Canvas">JSON Canvas</span></div>
+  </section>
+
+  <section class="uncertain" data-field="uncertain_items"><h2>⚠️ 未確認 / 無法核對項目</h2><div class="card"><ul><li>逐字稿中的部分產品／人名可能為自動字幕辨識結果；本報告僅保留影片逐字稿可支持的內容，未核對影片畫面中的外掛與 skill 名稱拼寫。</li></ul></div></section>
+  
+  <details class="raw-appendix" data-field="raw_source"><summary>📎 原始內容（查證 / AI 追查用，非閱讀主文，點擊展開）</summary><div class="raw-block" data-field="raw_source_item" data-raw-type="description"><div class="raw-label">YouTube 影片說明（原文）<button class="copy-btn" id="raw_description_4351529792_srt" onclick="copyRaw(this,'raw_description_4351529792_srt')">📋 複製 SRT</button><button class="copy-btn" id="raw_description_4351529792_text" onclick="copyRawText(this,'raw_description_4351529792_text')">📋 複製純文字</button></div><pre>如果你也對AI充滿好奇、想用它解決實際問題，歡迎加入我們「用AI發電」的空間。我的專屬早鳥折扣連結：https://pathunfold.com/ami
+
+🔖 Timestamps
+00:00 需要什么工具
+01:24 知識管理
+04:23 內容創作
+06:42 下期預告!
+
+📱 instagram
+https://www.instagram.com/ami.moment05
+
+🎵 音樂
+▪ Epidemic Sound
+https://share.epidemicsound.com/02jspz
+▪ Artlist - Get 2 months Free 
+https://artlist.io/referral/773735ce-d034-4055-9ff9-a43a29d105c8
+
+📷 相機&amp;鏡頭
+▪ Sony ZV-E10 M2
+Sony 11mm F1.8
+▪ FUJIFILM X-E5
+TTArtisan 35mm F1.4
+
+🎤 麥克風
+DJI Mic 
+
+📰 訂閱我的Newsletter˖°.
+https://amimoment.substack.com/
+分享「我的創業故事」、「生活感悟」和「學到的知識」
+借由輸出的方式來幫助我更好的吸收每天輸入的知識
+
+✍🏼 我的品牌˖°.
+https://www.amoment.com.co
+https://hk.pinkoi.com/store/amomentstore
+
+👩🏻‍💻關於我! ˖°.
+Hi 我是ami:)，一個從投行PR辭職，目前正在做影片創作 / 個人品牌 / AI社群的女生。
+在這個頻道，會有關於我的「創業故事💰」「個人成長👧🏻」「旅行VLOG✈️」
+也會分享我知道的「相機&amp;攝影📷」和「效率數碼📱」的小技巧。</pre></div><div class="raw-block" data-field="raw_source_item" data-raw-type="transcript"><div class="raw-label">YouTube 字幕逐字稿（原文）<button class="copy-btn" id="raw_transcript_4351530112_srt" onclick="copyRaw(this,'raw_transcript_4351530112_srt')">📋 複製 SRT</button><button class="copy-btn" id="raw_transcript_4351530112_text" onclick="copyRawText(this,'raw_transcript_4351530112_text')">📋 複製純文字</button></div><pre>0:00 好
+0:00 屏幕前的你不知道是不是跟我一樣
+0:02 很多時候你在用筆記軟件
+0:03 做的其實不是知識管理
+0:05 而是知識囤積的一個動作
+0:07 就很多東西你收藏了記下了
+0:09 很難再有二次利用
+0:10 或者說再去看它們的機會
+0:12 那我之前用notion的時候呢
+0:14 就是有這樣子的一個痛點
+0:15 那直到我開始轉向obsidian
+0:17 發現加上AI之後
+0:19 它就打通了任督二脈
+0:20 所以今天呢
+0:21 我就想跟大家分享一下
+0:22 我是如何用obsidian加上AI
+0:25 去把我的輸入轉化為輸出
+0:27 比如每天看書划線的句子
+0:28 如何變成這種可以直接發佈的推文
+0:31 我的碎片想法又怎麼樣
+0:33 從一個口述稿
+0:34 變成一篇完整的影片腳本
+0:39 okay那vibe coding如烹小鮮
+0:41 就是你在做這樣一盤菜之前呢
+0:43 我想先跟大家分享一下
+0:44 我用到的一些工具
+0:45 那首先你得有obsidian
+0:46 （這很廢話）
+0:47 就是你要一個鍋子裝東西對吧
+0:49 那其次呢
+0:50 你得把一些你的筆記啊
+0:51 或者說文字搬到obsidian裡面來
+0:53 這樣就有了文字的一些食材
+0:55 那其次呢你得請一個大廚
+0:57 就是一個模型
+0:58 那我這裡用的是Codex
+0:59 你也可以用其它的隨便你
+1:03 其次就是你得編一本食譜
+1:05 在這個食譜裡面放上一些skills
+1:07 就是告訴它你要怎麼樣去做這道菜
+1:09 那這裡呢
+1:10 我用的是vs code的代碼編輯器
+1:13 最後就是你有一些啊
+1:15 這個obsidian的插件非常好用
+1:17 這也可以幫你提效
+1:18 就是我把它作為一個
+1:20 有點像調味料的
+1:21 這樣的一個角色吧
+1:27 那首先我用obsidian加上AI
+1:29 解決我的一個痛點
+1:30 就是讀書筆記的整理
+1:32 那我以前看書的時候呢
+1:33 經常就是划線
+1:35 最後複製粘貼到我的
+1:37 @#$%!@#$...
+1:39 obsidian裡面
+1:40 很少有回顧的時候
+1:41 就囤積在那裡
+1:42 但是現在呢
+1:43 就是我做了一個全自動的
+1:45 讀書筆記整理的工作流
+1:48 那現在大部分
+1:49 我都在用這個
+1:50 蘋果自帶的AppleBooks去看書
+1:52 因為obsidian裡面呢
+1:53 它有一個很美妙的插件
+1:55 可以直接導入
+1:56 你Apple Books裡面的畫線內容
+1:58 那你可以自定義去設置它導入的模板
+2:01 那像我就這樣的設置
+2:02 比如上個月我在看「財富階梯」
+2:05 非常好的一本書
+2:05 推薦給大家
+2:06 那它這樣導出來呢
+2:07 就是按照我的要求
+2:09 比如日期
+2:10 原文摘抄
+2:11 以及這個它可以導回原文
+2:14 那我也可以選擇導入特定的書目
+2:16 比如按command+p
+2:17 選擇導入你想要的那本書
+2:19 那這個在插件的使用文檔
+2:21 裡面寫的非常的清楚
+2:22 大家只要看一下就可以明白了
+2:24 那現在呢
+2:25 我就只要今天讀完書
+2:26 按一下它就可以幫我全部導出來
+2:29 好那現在我們已經解決了
+2:31 這個輸入自動化整理的步驟
+2:33 接下來呢我就想
+2:34 讓AI去幫我促進輸出
+2:36 那我在Obsidian裡面呢
+2:38 裝了一個可以調用終端的插件
+2:40 這樣我只要點開之後呢
+2:41 就可以呼出我的Codex
+2:43 複製文件的路徑
+2:45 粘貼給它
+2:46 告訴它「幫我整理讀書筆記」
+2:48 它就會生成這樣子的一個文檔
+2:52 那這一整一個
+2:53 像魔法少女一樣咪哩嘛哩哄
+2:55 一句話就可以讓它
+2:56 做這麼多事情的背後原理呢
+2:58 就在這個skill的文檔裡面
+3:00 那我呢是在VS Code的裡面
+3:03 把我的這個需求提給它
+3:05 讓它根據我的這個需求寫成一個skill
+3:08 那我可以給大家看一下
+3:09 這個最終的文檔就在這裡
+3:11 那這是我跟AI經過幾輪的
+3:13 溝通、優化之後
+3:14 寫出來的這樣一個技能指導手冊
+3:16 就像我之前提到的這個菜譜
+3:19 那你可以看到它的輸入是什麼
+3:21 以及我希望它輸出什麼東西
+3:23 還有它的整個工作流等等
+3:29 那至此呢我這個自動讀書
+3:31 整理並輸出的工作流就完成了
+3:33 我每天就只要「看書-划線-整理-輸出」
+3:37 那這樣我就能更好的吸收
+3:38 當天讀到的一些知識
+3:40 那在這個流程中呢
+3:41 我還加了一個我覺得
+3:42 比較有意思的點
+3:43 就是這個術語卡
+3:45 因為我在上學的時候
+3:46 我很喜歡翻字典
+3:47 就是看我不會的一些詞
+3:49 所以我覺得很有意思
+3:50 那在讀書的時候呢
+3:51 我希望AI在幫我處理的時候
+3:53 比如說像遇到
+3:54 機會成本之類的關鍵概念
+3:56 或者說單獨術語
+3:57 就可以抽出來解釋一下
+3:59 這樣每知道一點
+4:00 我就覺得我的知識邊界
+4:01 被拓寬了一些些
+4:03 所以現在的這個工作流呢
+4:04 讓我的整個閱讀體驗會更好一些
+4:06 因為我覺得
+4:07 我不再是一個知識的囤積者
+4:09 而是能夠把我學到的看到的東西
+4:11 給它重新利用起來
+4:12 甚至分享出來
+4:13 這樣也許能夠影響更多的人
+4:16 對我來說也是一個很大的幫助
+4:17 所以這是我覺得obsidian+ai
+4:19 對我來說很實用的一個場景之一
+4:22 好那第二個我覺得很實用的
+4:23 obsidian+ai的使用場景
+4:25 就是腳本寫作
+4:31 因為我一直覺得
+4:32 如果你讓AI從零開始寫一個東西的話
+4:35 那個稿子出來是完全不能看的
+4:37 一股人機味
+4:38 那之前我看到
+4:39 一口新飯的Ray哥有分享過
+4:41 我發現了一個更好的方式讓AI去寫作
+4:43 就是從口述稿開始
+4:45 之前我也看張咋啦有分享過
+4:47 一個很顛覆我固有觀念的一句話
+4:49 碎片的輸出、集中的輸入
+4:52 就是靈感易逝，捕捉應當時
+4:54 所以我現在呢
+4:55 就是用這個obsidian
+4:56 去記錄我一些碎片化的念頭
+4:59 那我現在這個obsidian的文稿庫呢
+5:01 是放在我的這個icloud裡面
+5:03 所以手機跟電腦都能及時的同步
+5:05 所以只要有想法的話呢
+5:07 我在這個我的iPhone主頁上
+5:08 有設置一個日記的捷徑
+5:11 你點開之後呢
+5:12 我就可以通過語音輸入的方式
+5:15 把我現在這個想法先給它留住
+5:24 就是你可以隨便說
+5:25 就是說的亂七八糟都沒關係
+5:27 就是你要把你的這個想法給先捉下來
+5:30 到時候讓AI去幫你梳理
+5:32 當我坐下來的時候呢
+5:33 我就可以點開這個終端
+5:34 調出我的Codex
+5:36 讓它幫我使用寫文章的這個skill
+5:39 把我的口述稿
+5:40 整理成可發佈的文章結構
+5:42 那這樣的話呢
+5:43 我就不是讓AI從0開始再寫
+5:45 而是用我的一些觀點當做原料
+5:47 再讓AI去做結構化的整理
+5:50 那這個skill的製作呢
+5:51 也是參考了我之前上那個
+5:52 folder as an app的課裡面
+5:54 就是有一個風格化文章生成器的prompt
+5:57 以及加上了我的一些需求
+5:58 做成了這樣子的一個skill
+6:01 那之前我還在那個skills market裡面
+6:03 發現了一個很有意思
+6:04 就是可以降低AI人機味的一個skill
+6:07 我也把它裝了進去
+6:08 那這樣的話呢
+6:09 就能夠讓這個文章輸出的時候
+6:11 沒有那麼人機味
+6:12 同時也保留了我的一個邏輯跟觀點
+6:15 所以基本上能夠達到80%
+6:18 我期望的這個水平
+6:19 好那再進一步
+6:20 如果有的時候
+6:21 我不想逐字逐句地
+6:22 按照這個腳本念的話
+6:23 我也可以讓它生成一個思維導圖
+6:26 比如說用這個obsidian CEO
+6:27 他自己創造的這個skill
+6:29 叫json canvas
+6:30 它就可以把你的這個腳本
+6:32 或者是你看到的文章
+6:33 給它梳理成一個更清晰的思維框架
+6:36 所以不知道大家有沒有發現
+6:37 我最近的更新頻率還算挺高的
+6:40 那我的小秘密就在這裡
+6:42 好啦那這就是我
+6:42 用obsidian+ai去做的一些事情
+6:45 我知道可能對於有些人來說
+6:46 聽起來還是有一點一頭霧水
+6:48 就是這個視頻呢
+6:49 也沒有辦法手把手的教大家
+6:51 不過我會用AI發電
+6:53 可能之後通過直播的形式
+6:54 跟大家分享
+6:55 我是如何從0搭建出來這樣子
+6:57 一整套個人的內容創作
+7:00 以及知識管理的體系
+7:02 那包括說其實obsidian
+7:04 它還有這個新出的Obsiidan CLI
+7:05 也能很大程度上節省你的TOKEN去
+7:07 完成很多事情
+7:08 我覺得它是還有很多
+7:10 可以挖掘的寶藏的一個app
+7:12 所以到時候我再學多一點
+7:14 跟大家分享
+7:15 那這期就到這邊
+7:16 我是ami！下期見bye bye</pre></div></details>
+
+  <footer>
+    <p>來源：<a href="https://www.youtube.com/watch?v=hJauYIVE69k" target="_blank" rel="noopener">https://www.youtube.com/watch?v=hJauYIVE69k</a></p>
+    <p>本報告由 youtube-content skill 從結構化 JSON 自動渲染，JSON 為唯一資料源。</p>
+  </footer>
+</div>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme-toggle'),s=localStorage.getItem('yt-theme');if(s==='light'){r.classList.add('light');b.textContent='☀️'}else if(!s&&window.matchMedia('(prefers-color-scheme:light)').matches){r.classList.add('light');b.textContent='☀️'}window.toggleTheme=function(){r.classList.toggle('light');var l=r.classList.contains('light');b.textContent=l?'☀️':'🌙';localStorage.setItem('yt-theme',l?'light':'dark')}})()
+
+function copyRaw(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var txt=pre.textContent;navigator.clipboard.writeText(txt).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製 SRT';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+function copyRawText(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var lines=pre.textContent.split('\n');var txt='';for(var i=0;i<lines.length;i++){var l=lines[i].trim();if(!/^\d+$/.test(l)&&!/^\d{2}:\d{2}:\d{2},\d{3}\s*-->/.test(l)&&l!==''){txt+=lines[i]+'\n'}}navigator.clipboard.writeText(txt.trim()).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製純文字';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+</script>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Hermes Docs. Powered by AI.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
