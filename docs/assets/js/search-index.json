@@ -1,5 +1,11 @@
 [
   {
+    "title": "用 Codex + Obsidian 復刻卡帕西的 LLM Wiki，打造會自我進化的第二大腦 - Hermes Docs",
+    "url": "videos/codex-obsidian-llm-wiki.html",
+    "date": "2026-12-23 12:52",
+    "content": "用 Codex + Obsidian 復刻卡帕西的 LLM Wiki，打造會自我進化的第二大腦 - Hermes Docs 返回首頁 用 Codex + Obsidian 復刻卡帕西的 LLM Wiki，打造會自我進化的第二大腦 發布時間：2026-12-23 20:52 🌙 YouTube 影片重點整理 用 Codex + Obsidian 復刻卡帕西的 LLM Wiki，打造會自我進化的第二大腦 📺 令狐AI複利實驗室 ⏱ 10:24 🗓 2026-12-19 🌐 zh-Hans 🔗 https://youtu.be/FGy-J626Rnc 影片以卡帕西提出的 LLM Wiki 架構為例，示範用 Codex 與 Obsidian 建立個人第二大腦。講者把系統分成保留第一手資料的 Raw、負責編譯概念與關聯的 Wiki，以及將知識用於產出與決策的 Projects 三層。影片在範例中匯入五份中英文資料，由 Codex 產生概念卡、公司卡與雙向連結，並以來源連結與操作紀錄保留可追溯性。講者也示範讓新資料與既有卡片衝突時，以人工定稿鎖保留原文、把新資訊另列供人確認。最後，影片把知識庫延伸"
+  },
+  {
     "title": "Skydive 兩大開源平替五天破三萬星！五美元晶片跑 4G＋Anthropic 驗證語言【GitHub 一週熱點 #5】 - Hermes Docs",
     "url": "videos/github-weekly-open-source-2026w51.html",
     "date": "2026-12-23 12:45",
