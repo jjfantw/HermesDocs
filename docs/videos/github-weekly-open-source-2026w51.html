@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skydive 兩大開源平替五天破三萬星！五美元晶片跑 4G＋Anthropic 驗證語言【GitHub 一週熱點 #5】 - Hermes Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; line-height: 1.8; color: var(--fg, #333); background: var(--bg, #f8f9fa); transition: background .2s, color .2s; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .back-bar { background: var(--card, #343a40); padding: 12px 0; transition: background .2s; }
+    .back-bar a { color: var(--fg, #fff); text-decoration: none; font-size: 0.95rem; }
+    .back-bar a:hover { text-decoration: underline; }
+    .back-bar a::before { content: "← "; }
+    article { background: var(--card, #fff); border-radius: 8px; padding: 40px; margin: 24px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: background .2s, box-shadow .2s; }
+    article h1 { font-size: 1.8rem; margin-bottom: 12px; color: var(--fg, #212529); }
+    article .meta { color: var(--muted, #868e96); font-size: 0.9rem; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border, #e9ecef); }
+    article .content { font-size: 1rem; }
+    article .content p { margin-bottom: 16px; }
+    article .content img { max-width: 100%; height: auto; border-radius: 4px; margin: 16px 0; }
+    article .content pre { background: var(--card, #f1f3f5); padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content code { background: var(--card, #f1f3f5); padding: 2px 6px; border-radius: 3px; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content ul, article .content ol { margin: 8px 0 16px 24px; }
+    article .content blockquote { border-left: 4px solid var(--accent, #667eea); padding-left: 16px; color: var(--muted, #495057); margin: 16px 0; }
+    footer { background: var(--card, #343a40); color: var(--muted, #868e96); text-align: center; padding: 20px 0; font-size: 0.9rem; margin-top: 40px; transition: background .2s, color .2s; }
+
+    @media (max-width: 600px) {
+      article { padding: 20px; }
+      article h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="back-bar">
+    <div class="container">
+      <a href="../index.html">返回首頁</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <article>
+      <h1>Skydive 兩大開源平替五天破三萬星！五美元晶片跑 4G＋Anthropic 驗證語言【GitHub 一週熱點 #5】</h1>
+      <div class="meta">
+        <span class="date">發布時間：2026-12-23 20:45</span>
+      </div>
+      <div class="content">
+        <style>
+
+:root {
+  --bg:#0f0f12; --card:#1a1a20; --fg:#e8e8ea; --muted:#9a9aa3;
+  --accent:#d4a574; --accent-soft:#f0d9b8; --border:#2a2a32; --quote-bg:#2a2018;
+}
+:root.light {
+  --bg:#f8f9fa; --card:#ffffff; --fg:#1a1a2e; --muted:#6b7280;
+  --accent:#b8860b; --accent-soft:#8b6914; --border:#e5e7eb; --quote-bg:#fef3e2;
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background:var(--bg); color:var(--fg); line-height:1.75; }
+.wrap { max-width: 800px; margin: 0 auto; padding: 40px 24px 72px; }
+header.hero { text-align:center; border-bottom:1px solid var(--border); padding-bottom:2rem; margin-bottom:2.5rem; }
+.eyebrow { color: var(--accent); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; font-weight:700; }
+h1 { margin:0 0 12px; font-size: 28px; line-height: 1.4; color:var(--fg); font-weight:700; }
+.meta { display:flex; flex-wrap:wrap; justify-content:center; gap: 8px 16px; color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+.meta a { color: var(--accent); text-decoration:none; }
+.meta a:hover { text-decoration:underline; }
+h2 { font-size: 18px; margin: 0 0 12px; padding-left: 12px; border-left: 4px solid var(--accent); color:var(--fg); }
+section { margin-bottom: 28px; }
+.card { background: var(--card); border:1px solid var(--border); border-radius: 12px; padding: 18px 24px; }
+.intro { background: var(--card); border-left: 3px solid var(--accent); padding: 1.5rem 1.75rem; border-radius: 4px; }
+.intro p { color: var(--muted); }
+.intro p + p { margin-top: 0.75rem; }
+.lesson { background: var(--card); border:1px solid var(--border); border-radius:8px; padding: 1.75rem 1.75rem 1.5rem; margin-bottom:1.25rem; }
+.lesson-head { display:flex; align-items:baseline; gap:0.75rem; margin-bottom:0.75rem; flex-wrap:wrap; }
+.lesson .num { font-family: Georgia, serif; font-size:1.6rem; font-weight:700; color: var(--accent); line-height:1; }
+.lesson h2 { flex:1; margin:0; padding:0; border:none; font-size:1.2rem; }
+.lesson .ts-badge { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12px; color: var(--muted); background: var(--card); padding:2px 8px; border-radius:999px; border:1px solid var(--border); }
+.lesson .tag { display:inline-block; background: var(--quote-bg); color: var(--accent-soft); font-size:0.8rem; padding:0.15rem 0.6rem; border-radius:3px; border:1px solid var(--accent); margin-top:0.6rem; }
+.lesson .body p { margin-top:0.5rem; color: var(--fg); }
+.lesson .body strong { color: var(--accent-soft); }
+.closing { background: linear-gradient(135deg, var(--quote-bg) 0%, var(--card) 100%); border:1px solid var(--accent); border-radius:8px; padding:2rem; text-align:center; }
+.closing .quote { font-size:1.05rem; color: var(--accent-soft); font-style:italic; line-height:1.6; }
+.lesson-cmds { margin-top:1rem; padding-top:0.75rem; border-top:1px dashed var(--border); }
+.cmds-heading { font-size:0.85rem; color: var(--accent); margin:0 0 0.5rem; font-weight:600; }
+.cmds-list { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.cmds-list li { display:inline-block; }
+.cmds-list code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12.5px; background: var(--quote-bg); color: var(--accent-soft); padding:3px 10px; border-radius:4px; border:1px solid var(--border); white-space:nowrap; }
+.key-points ol { list-style:none; margin:0; padding:0; }
+.key-points li { display:flex; gap:14px; padding:10px 0; border-bottom:1px dashed var(--border); }
+.key-points li:last-child { border-bottom:none; }
+.key-points .ts { color: var(--accent); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:13px; min-width:52px; padding-top:2px; flex-shrink:0; }
+.tags-box { display:flex; flex-wrap:wrap; gap:8px; }
+.tag-chip { background: var(--quote-bg); color: var(--accent-soft); border-radius:999px; padding:4px 12px; font-size:13px; border:1px solid var(--border); }
+.uncertain li, .glossary td { color: var(--accent-soft); }
+table.glossary { width:100%; border-collapse:collapse; font-size:13.5px; }
+table.glossary td, table.glossary th { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; }
+details.raw-appendix { border:1px dashed var(--border); border-radius:8px; padding: 4px 18px; }
+details.raw-appendix summary { cursor:pointer; padding:12px 0; color: var(--muted); font-size:13.5px; user-select:none; }
+details.raw-appendix summary:hover { color: var(--accent); }
+.raw-block { margin: 8px 0 16px; }
+.raw-block .raw-label { font-size:12px; color: var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+.raw-block pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size:13.5px; color: var(--muted); background: var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height: 420px; overflow-y:auto; }
+.raw-block .copy-btn { float:right; background:var(--card); border:1px solid var(--border); border-radius:6px; padding:3px 10px; font-size:12px; color:var(--muted); cursor:pointer; transition:all .15s; margin-top:-2px; }
+.raw-block .copy-btn:hover { color:var(--accent); border-color:var(--accent); background:var(--quote-bg); }
+.raw-block .copy-btn.copied { color:var(--accent-soft); border-color:var(--accent); background:var(--quote-bg); }
+footer { color: var(--muted); font-size:12px; text-align:center; margin-top:32px; padding-top:1.5rem; border-top:1px solid var(--border); }
+footer a { color: var(--accent); }
+@media (max-width: 600px) { h1 { font-size: 22px; } .lesson { padding: 1.25rem; } .lesson h2 { flex-basis: 100%; } }
+
+/* ── Theme toggle ─────────────────────────────────────────────── */
+.theme-toggle-wrap { position:absolute; top:0; right:0; padding:0.5rem; }
+#theme-toggle { background:none; border:1px solid var(--border); border-radius:999px; padding:4px 10px; cursor:pointer; font-size:16px; line-height:1; color:var(--fg); transition:background .15s; }
+#theme-toggle:hover { background:var(--card); }
+header.hero { position:relative; }
+
+</style>
+<div class="wrap" data-field="report">
+  <header class="hero">
+    <div class="theme-toggle-wrap"><button id="theme-toggle" onclick="toggleTheme()" aria-label="切換深淺色模式">🌙</button></div>
+    <div class="eyebrow">YouTube 影片重點整理</div>
+    <h1 data-field="title">Skydive 兩大開源平替五天破三萬星！五美元晶片跑 4G＋Anthropic 驗證語言【GitHub 一週熱點 #5】</h1>
+    <div class="meta"><span data-field="channel">📺 逃離預設值</span><span data-field="duration">⏱ 14:26</span><span data-field="published_date">🗓 2026-12-21</span><span data-field="original_language">🌐 zh-Hant</span><a data-field="source_url" href="https://www.youtube.com/watch?v=JJs2NMchCAg" target="_blank" rel="noopener">🔗 https://www.youtube.com/watch?v=JJs2NMchCAg</a></div>
+  </header>
+
+  <section class="intro" data-field="summary"><p>本片整理 2026 年 12 月 15 日至 20 日的 GitHub 週榜，將主題概括為「全面奪回控制權」。內容依章節介紹八個專案：NoModem、ACE-Music-V1-Flash、cursor/plugins、Magnitude、f*ck_data_brokers、Anthropic Rattle、Opensky 與 Freefall。影片也把 Opensky 與 Freefall 放在 OpenAI Skydive 的開源替代脈絡下比較，並在最後提供八個專案的分組選用矩陣。描述同時列出 NoModem 的行動通訊合規提醒、Rattle 的研究預覽限制，以及資料仲介刪除信工具的法律責任提醒。</p></section>
+  <section class="lessons" data-field="lessons"><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">01</span><h2 data-field="lesson_title">本週主題：全面奪回控制權</h2><span class="ts-badge" data-field="lesson_timestamp">00:00</span></div><div class="body" data-field="lesson_body"><p>影片將 2026 年 12 月 15 日至 20 日的週榜概括為「全面奪回控制權」，並選出八個新專案說明。</p><span class="tag" data-field="lesson_tag">GitHub 週榜</span></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">02</span><h2 data-field="lesson_title">NoModem：ESP32-S3 自造 4G LTE</h2><span class="ts-badge" data-field="lesson_timestamp">00:54</span></div><div class="body" data-field="lesson_body"><p>描述將 NoModem 定位為以五美元 ESP32-S3、免數據機晶片自造 4G LTE 的專案。</p><p>影片描述提醒：其掃描器預設關閉所有發射程式；行動通訊涉及授權頻段，對公開基地臺發射須遵守當地無線電法規。</p><span class="tag" data-field="lesson_tag">NoModem</span></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">03</span><h2 data-field="lesson_title">ACE-Music-V1-Flash：本機即時串流音樂生成</h2><span class="ts-badge" data-field="lesson_timestamp">02:22</span></div><div class="body" data-field="lesson_body"><p>章節將 ACE-Music-V1-Flash 描述為可在本機即時串流生成整首歌曲的專案。</p><span class="tag" data-field="lesson_tag">ACE Music</span></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">04</span><h2 data-field="lesson_title">Cursor 官方代理外掛工作流</h2><span class="ts-badge" data-field="lesson_timestamp">03:53</span></div><div class="body" data-field="lesson_body"><p>cursor/plugins 章節聚焦官方外掛規格，以及 379 款代理工作流程。</p><span class="tag" data-field="lesson_tag">Cursor</span></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">05</span><h2 data-field="lesson_title">Magnitude：跨硬體層級執行本機模型</h2><span class="ts-badge" data-field="lesson_timestamp">05:11</span></div><div class="body" data-field="lesson_body"><p>影片把 Magnitude 介紹為以 Rust 製作、可跨 GPU、RAM 與 SSD 跑本機大模型的引擎。</p><span class="tag" data-field="lesson_tag">Magnitude</span></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">06</span><h2 data-field="lesson_title">f*ck_data_brokers：向資料仲介提出刪除要求</h2><span class="ts-badge" data-field="lesson_timestamp">07:00</span></div><div class="body" data-field="lesson_body"><p>這個專案以單一 Python 檔案向 600 多個資料仲介發出刪除信。</p><p>影片描述明示這不是法律意見；以使用者名義寄出的信函，其法律責任由寄件人承擔。</p><span class="tag" data-field="lesson_tag">資料隱私</span></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">07</span><h2 data-field="lesson_title">Rattle：形式化驗證系統程式語言</h2><span class="ts-badge" data-field="lesson_timestamp">08:33</span></div><div class="body" data-field="lesson_body"><p>anthropics/rattle 被描述為 Anthropic 開源的形式化驗證系統程式語言，並把 AI 寫碼與數學正確性證明放在同一脈絡討論。</p><p>官方描述標示 Rattle 為研究預覽版、未經安全稽覈且官方不維護，不應用於正式上線環境或驗證不受信任程式碼。</p><span class="tag" data-field="lesson_tag">Anthropic</span></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">08</span><h2 data-field="lesson_title">Skydive 的兩個開源替代方案</h2><span class="ts-badge" data-field="lesson_timestamp">10:17</span></div><div class="body" data-field="lesson_body"><p>影片先介紹 Opensky：全平臺、可完全離線的 OpenAI Skydive 開源替代方案。</p><p>接著介紹 Freefall，並依描述比較兩者；Freefall 在五天內累積 2.7 萬星。</p><span class="tag" data-field="lesson_tag">Skydive</span></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">09</span><h2 data-field="lesson_title">以選用矩陣收束八個專案</h2><span class="ts-badge" data-field="lesson_timestamp">13:12</span></div><div class="body" data-field="lesson_body"><p>最後一段以八個專案的分組選用矩陣作為收束。</p><span class="tag" data-field="lesson_tag">選用矩陣</span></div></article></section>
+  <section class="closing" data-field="closing_quote"><p class="quote">影片以八個新專案的分組選用矩陣收尾。</p></section>
+  
+
+  <section class="key-points" data-field="key_points">
+    <h2>重點時間戳索引</h2>
+    <div class="card"><ol><li data-field="key_point" data-timestamp="00:00"><span class="ts">00:00</span><span class="text" data-field="key_point_text">總覽本週「全面奪回控制權」主題與八個全新專案。</span></li><li data-field="key_point" data-timestamp="00:54"><span class="ts">00:54</span><span class="text" data-field="key_point_text">NoModem：以 ESP32-S3、免數據機晶片的方式自造 4G LTE。</span></li><li data-field="key_point" data-timestamp="02:22"><span class="ts">02:22</span><span class="text" data-field="key_point_text">ACE-Music-V1-Flash：在本機即時串流生成整首歌曲。</span></li><li data-field="key_point" data-timestamp="03:53"><span class="ts">03:53</span><span class="text" data-field="key_point_text">cursor/plugins：Cursor 官方外掛規格與 379 款代理工作流程。</span></li><li data-field="key_point" data-timestamp="05:11"><span class="ts">05:11</span><span class="text" data-field="key_point_text">Magnitude：跨 GPU、RAM 與 SSD 執行本機大模型的 Rust 引擎。</span></li><li data-field="key_point" data-timestamp="07:00"><span class="ts">07:00</span><span class="text" data-field="key_point_text">f*ck_data_brokers：單檔 Python 工具，向 600 多個資料仲介發出刪除信。</span></li><li data-field="key_point" data-timestamp="08:33"><span class="ts">08:33</span><span class="text" data-field="key_point_text">anthropics/rattle：Anthropic 開源的形式化驗證系統程式語言。</span></li><li data-field="key_point" data-timestamp="10:17"><span class="ts">10:17</span><span class="text" data-field="key_point_text">Opensky：支援全平臺且可完全離線的 OpenAI Skydive 開源替代方案。</span></li><li data-field="key_point" data-timestamp="11:33"><span class="ts">11:33</span><span class="text" data-field="key_point_text">Freefall：五天累積 2.7 萬星的 Skydive 開源專案，並與 Opensky 比較。</span></li><li data-field="key_point" data-timestamp="13:12"><span class="ts">13:12</span><span class="text" data-field="key_point_text">以八個專案的分組選用矩陣收尾。</span></li></ol></div>
+  </section>
+
+  <section class="tags" data-field="tags">
+    <h2>關鍵字</h2>
+    <div class="card tags-box"><span class="tag-chip" data-tag="GitHub 週榜">GitHub 週榜</span><span class="tag-chip" data-tag="開源專案">開源專案</span><span class="tag-chip" data-tag="Freefall">Freefall</span><span class="tag-chip" data-tag="Opensky">Opensky</span><span class="tag-chip" data-tag="Skydive">Skydive</span><span class="tag-chip" data-tag="Anthropic">Anthropic</span><span class="tag-chip" data-tag="Rattle">Rattle</span><span class="tag-chip" data-tag="Magnitude">Magnitude</span><span class="tag-chip" data-tag="ACE Music">ACE Music</span><span class="tag-chip" data-tag="NoModem">NoModem</span><span class="tag-chip" data-tag="Cursor">Cursor</span></div>
+  </section>
+
+  <section class="uncertain" data-field="uncertain_items"><h2>⚠️ 未確認 / 無法核對項目</h2><div class="card"><ul><li>本報告依影片官方描述與章節時間軸整理；影片未提供可用字幕，未另以逐字稿或 Whisper 核對各段細節。</li></ul></div></section>
+  
+  <details class="raw-appendix" data-field="raw_source"><summary>📎 原始內容（查證 / AI 追查用，非閱讀主文，點擊展開）</summary><div class="raw-block" data-field="raw_source_item" data-raw-type="description"><div class="raw-label">YouTube 官方影片描述（原文）<button class="copy-btn" id="raw_description_4341278272_srt" onclick="copyRaw(this,'raw_description_4341278272_srt')">📋 複製 SRT</button><button class="copy-btn" id="raw_description_4341278272_text" onclick="copyRawText(this,'raw_description_4341278272_text')">📋 複製純文字</button></div><pre>這週（2026.12.15 – 2026.12.20）的 GitHub 週榜簡直是一場「全面奪回控制權之週」！
+五美元 Wi-Fi 晶片（ESP32-S3）免數據機晶片、免 SIM 卡純靠軟體變出 4G LTE 手機；Anthropic 無預警開源相依型別系統程式語言 Rattle，讓 AI 寫碼同時附上數學正確性證明；上週才發表的 OpenAI Skydive 不到七天就被開源社群殺出 Freefall 與 Opensky 兩大免費平替狂掃三萬星！加上跨 GPU/RAM/SSD 零寫入損耗跑大模型的 Magnitude、本機即時串流生整首歌的 ACE Music V1 Flash、單檔反殺 600+ 資料仲介的 Python 腳本與 Cursor 官方 379 款代理外掛庫——本集保留官方原名次不改榜，跳過前作已深拆的 #2 forma（Sculta）與 #4 iDroid，一口氣把本週前十裡 8 個全新專案徹底拆透，全片 14 分半、直講底層原理、實測數據與真實坑點！
+
+[章節時間軸]
+00:00 本週總覽：全面奪回控制權與八大全新深拆
+00:54 #10 NoModem：五美元 ESP32-S3 免數據機晶片自造 4G LTE
+02:22 #9 ACE-Music-V1-Flash：本機即時串流生成整首歌
+03:53 #8 cursor/plugins：官方外掛規格與 379 款代理工作流
+05:11 #6 Magnitude：跨 GPU、RAM 與 SSD 跑本機大模型的 Rust 引擎
+07:00 #5 f*ck_data_brokers：單檔 Python 向 600+ 資料仲介發刪除信
+08:33 #3 anthropics/rattle：Anthropic 開源形式化驗證系統程式語言
+10:17 #7 Opensky：全平台＋可全離線的 OpenAI Skydive 開源平替
+11:33 #1 Freefall：五天狂掃 2.7 萬星的 Skydive 開源霸主與雙雄橫評
+13:12 本週八大專案分組選用矩陣
+
+[合規與安全提醒]
+- #10 NoModem 內建掃描器預設關閉所有發射程式；行動通訊屬於授權頻段，發射連線僅限屏蔽實驗室與授權測試基地台，未經許可對公開基地台發射於多數地區均屬違法，請務必遵守當地無線電法規。
+- #3 anthropics/rattle 為研究預覽版，未經安全稽核且官方不維護，切勿用於正式上線環境或驗證不受信任程式碼。
+- #5 f*ck_data_brokers.py 非法律意見，使用者以自身名義寄出之信函法律責任由寄件人自行承擔。</pre></div></details>
+
+  <footer>
+    <p>來源：<a href="https://www.youtube.com/watch?v=JJs2NMchCAg" target="_blank" rel="noopener">https://www.youtube.com/watch?v=JJs2NMchCAg</a></p>
+    <p>本報告由 youtube-content skill 從結構化 JSON 自動渲染，JSON 為唯一資料源。</p>
+  </footer>
+</div>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme-toggle'),s=localStorage.getItem('yt-theme');if(s==='light'){r.classList.add('light');b.textContent='☀️'}else if(!s&&window.matchMedia('(prefers-color-scheme:light)').matches){r.classList.add('light');b.textContent='☀️'}window.toggleTheme=function(){r.classList.toggle('light');var l=r.classList.contains('light');b.textContent=l?'☀️':'🌙';localStorage.setItem('yt-theme',l?'light':'dark')}})()
+
+function copyRaw(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var txt=pre.textContent;navigator.clipboard.writeText(txt).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製 SRT';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+function copyRawText(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var lines=pre.textContent.split('\n');var txt='';for(var i=0;i<lines.length;i++){var l=lines[i].trim();if(!/^\d+$/.test(l)&&!/^\d{2}:\d{2}:\d{2},\d{3}\s*-->/.test(l)&&l!==''){txt+=lines[i]+'\n'}}navigator.clipboard.writeText(txt.trim()).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製純文字';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+</script>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Hermes Docs. Powered by AI.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
