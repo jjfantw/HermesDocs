@@ -1,5 +1,11 @@
 [
   {
+    "title": "Rust 是什麼？Codex、Claude、Copilot 為何採用它？ - Hermes Docs",
+    "url": "videos/rust-ownership-ai-tools.html",
+    "date": "2027-01-01 02:57",
+    "content": "Rust 是什麼？Codex、Claude、Copilot 為何採用它？ - Hermes Docs 返回首頁 Rust 是什麼？Codex、Claude、Copilot 為何採用它？ 發布時間：2027-01-01 10:57 🌙 YouTube 影片重點整理 Rust 是什麼？Codex、Claude、Copilot 為何採用它？ 📺 亞裏－科技 AI 分享 ⏱ 09:30 🗓 2026-12-29 🌐 zh-Hans 🔗 https://www.youtube.com/watch?v=k4w-KWuxz4A Rust 的關鍵不只是快，而是把許多記憶體錯誤擋在編譯階段，又不需要靠垃圾回收器定期清理。影片用所有權、離開作用域時釋放資源，以及借用規則解釋這個取捨，再用打包工具、Android、AI 工具與 Bun 的案例說明：同樣改用 Rust，各團隊想解決的問題並不一樣。 01 為什麼記憶體需要管理？ 01:12 影片把記憶體比作有編號的格子：資料需要空間時先佔用，用完就歸還。沒歸還會累積用量；歸還後還用舊位置，可能碰到別的資料；同一塊歸還兩次，可能讓兩份資料重疊。 自行管理讓開發者"
+  },
+  {
     "title": "GitHub 第一名 50 萬顆星的 AI 技能，我竟然沒裝 #Shorts - Hermes Docs",
     "url": "videos/github-rea-reverse-engineering.html",
     "date": "2026-12-24 05:20",
