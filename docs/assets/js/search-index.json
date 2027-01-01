@@ -1,5 +1,11 @@
 [
   {
+    "title": "AI 給的結果用不上？用 Skill、MCP、API 補齊資料與標準 - Hermes Docs",
+    "url": "videos/skill-mcp-api-data-and-standards.html",
+    "date": "2027-01-01 03:01",
+    "content": "AI 給的結果用不上？用 Skill、MCP、API 補齊資料與標準 - Hermes Docs 返回首頁 AI 給的結果用不上？用 Skill、MCP、API 補齊資料與標準 發布時間：2027-01-01 11:01 🌙 YouTube 影片重點整理 AI 給的結果用不上？用 Skill、MCP、API 補齊資料與標準 📺 亞里－科技 AI 分享 ⏱ 05:55 🗓 2026-12-30 🌐 zh-Hans 🔗 https://www.youtube.com/watch?v=Z9EE1Ym1oE8 創作者把 AI 做不好工作拆成兩個問題：沒有可用的資料，或不知道你怎麼判斷結果好不好。API 和 MCP 處理資料與外部工具的存取，Skill 則記下你的做法和標準。影片用替 Windows 新手挑 AI 開源工具來說明：先讓 AI 查到 GitHub 資料，再按明確條件挑選，不把熱門當成適合。最後示範兩個動作：接上 MCP 後試著把結果存入騰訊文件，以及把一次滿意的做法存成 Skill。 01 先分辨缺資料還是缺標準 00:41 查不到資料 ，先處理 API 或 MCP； 查得到卻選不"
+  },
+  {
     "title": "Rust 是什麼？Codex、Claude、Copilot 為何採用它？ - Hermes Docs",
     "url": "videos/rust-ownership-ai-tools.html",
     "date": "2027-01-01 02:57",
