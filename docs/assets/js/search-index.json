@@ -1,5 +1,11 @@
 [
   {
+    "title": "pstack：Lauren Tan 的四套 AI 開發工作法 - Hermes Docs",
+    "url": "videos/pstack-ai-workflow.html",
+    "date": "2027-01-01 06:12",
+    "content": "pstack：Lauren Tan 的四套 AI 開發工作法 - Hermes Docs 返回首頁 pstack：Lauren Tan 的四套 AI 開發工作法 發布時間：2027-01-01 14:12 🌙 YouTube 影片重點整理 pstack：Lauren Tan 的四套 AI 開發工作法 📺 小牛資訊 ⏱ 2:48 🗓 2026-12-31 🌐 zh 🔗 https://youtube.com/shorts/hiG6gpMe7gs 影片以 Lauren Tan 開源的 pstack 為例，介紹如何把 AI 開發拆成任務調度、可重用的工作流、可查驗的交付和防止錯誤重演。影片最後指出，最該優先自動化的不是多寫程式碼，而是事後驗收、修補和清理的時間。 01 調度者不寫程式碼 0:31 不要把需求、實作、修正與測試全塞進同一個對話。影片中的 Meta 代理只拆解和分派任務，由五個專責代理分別處理使用者回饋、新功能、問題修正、測試驗收及程式碼清理。 02 把工程經驗做成可重用指令 1:01 影片介紹 Setup pstack：分配模型的推理預算，由較強的模型決定架構、較快的模型負責執"
+  },
+  {
     "title": "AI 給的結果用不上？用 Skill、MCP、API 補齊資料與標準 - Hermes Docs",
     "url": "videos/skill-mcp-api-data-and-standards.html",
     "date": "2027-01-01 03:01",

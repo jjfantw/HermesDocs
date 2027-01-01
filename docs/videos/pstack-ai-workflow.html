@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pstack：Lauren Tan 的四套 AI 開發工作法 - Hermes Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; line-height: 1.8; color: var(--fg, #333); background: var(--bg, #f8f9fa); transition: background .2s, color .2s; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .back-bar { background: var(--card, #343a40); padding: 12px 0; transition: background .2s; }
+    .back-bar a { color: var(--fg, #fff); text-decoration: none; font-size: 0.95rem; }
+    .back-bar a:hover { text-decoration: underline; }
+    .back-bar a::before { content: "← "; }
+    article { background: var(--card, #fff); border-radius: 8px; padding: 40px; margin: 24px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: background .2s, box-shadow .2s; }
+    article h1 { font-size: 1.8rem; margin-bottom: 12px; color: var(--fg, #212529); }
+    article .meta { color: var(--muted, #868e96); font-size: 0.9rem; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border, #e9ecef); }
+    article .content { font-size: 1rem; }
+    article .content p { margin-bottom: 16px; }
+    article .content img { max-width: 100%; height: auto; border-radius: 4px; margin: 16px 0; }
+    article .content pre { background: var(--card, #f1f3f5); padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content code { background: var(--card, #f1f3f5); padding: 2px 6px; border-radius: 3px; font-size: 0.9rem; border: 1px solid var(--border, transparent); }
+    article .content ul, article .content ol { margin: 8px 0 16px 24px; }
+    article .content blockquote { border-left: 4px solid var(--accent, #667eea); padding-left: 16px; color: var(--muted, #495057); margin: 16px 0; }
+    footer { background: var(--card, #343a40); color: var(--muted, #868e96); text-align: center; padding: 20px 0; font-size: 0.9rem; margin-top: 40px; transition: background .2s, color .2s; }
+
+    @media (max-width: 600px) {
+      article { padding: 20px; }
+      article h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="back-bar">
+    <div class="container">
+      <a href="../index.html">返回首頁</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <article>
+      <h1>pstack：Lauren Tan 的四套 AI 開發工作法</h1>
+      <div class="meta">
+        <span class="date">發布時間：2027-01-01 14:12</span>
+      </div>
+      <div class="content">
+        <style>
+
+:root {
+  --bg:#0f0f12; --card:#1a1a20; --fg:#e8e8ea; --muted:#9a9aa3;
+  --accent:#d4a574; --accent-soft:#f0d9b8; --border:#2a2a32; --quote-bg:#2a2018;
+}
+:root.light {
+  --bg:#f8f9fa; --card:#ffffff; --fg:#1a1a2e; --muted:#6b7280;
+  --accent:#b8860b; --accent-soft:#8b6914; --border:#e5e7eb; --quote-bg:#fef3e2;
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background:var(--bg); color:var(--fg); line-height:1.75; }
+.wrap { max-width: 800px; margin: 0 auto; padding: 40px 24px 72px; }
+header.hero { text-align:center; border-bottom:1px solid var(--border); padding-bottom:2rem; margin-bottom:2.5rem; }
+.eyebrow { color: var(--accent); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; font-weight:700; }
+h1 { margin:0 0 12px; font-size: 28px; line-height: 1.4; color:var(--fg); font-weight:700; }
+.meta { display:flex; flex-wrap:wrap; justify-content:center; gap: 8px 16px; color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+.meta a { color: var(--accent); text-decoration:none; }
+.meta a:hover { text-decoration:underline; }
+h2 { font-size: 18px; margin: 0 0 12px; padding-left: 12px; border-left: 4px solid var(--accent); color:var(--fg); }
+section { margin-bottom: 28px; }
+.card { background: var(--card); border:1px solid var(--border); border-radius: 12px; padding: 18px 24px; }
+.intro { background: var(--card); border-left: 3px solid var(--accent); padding: 1.5rem 1.75rem; border-radius: 4px; }
+.intro p { color: var(--muted); }
+.intro p + p { margin-top: 0.75rem; }
+.lesson { background: var(--card); border:1px solid var(--border); border-radius:8px; padding: 1.75rem 1.75rem 1.5rem; margin-bottom:1.25rem; }
+.lesson-head { display:flex; align-items:baseline; gap:0.75rem; margin-bottom:0.75rem; flex-wrap:wrap; }
+.lesson .num { font-family: Georgia, serif; font-size:1.6rem; font-weight:700; color: var(--accent); line-height:1; }
+.lesson h2 { flex:1; margin:0; padding:0; border:none; font-size:1.2rem; }
+.lesson .ts-badge { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12px; color: var(--muted); background: var(--card); padding:2px 8px; border-radius:999px; border:1px solid var(--border); }
+.lesson .tag { display:inline-block; background: var(--quote-bg); color: var(--accent-soft); font-size:0.8rem; padding:0.15rem 0.6rem; border-radius:3px; border:1px solid var(--accent); margin-top:0.6rem; }
+.lesson .body p { margin-top:0.5rem; color: var(--fg); }
+.lesson .body strong { color: var(--accent-soft); }
+.closing { background: linear-gradient(135deg, var(--quote-bg) 0%, var(--card) 100%); border:1px solid var(--accent); border-radius:8px; padding:2rem; text-align:center; }
+.closing .quote { font-size:1.05rem; color: var(--accent-soft); font-style:italic; line-height:1.6; }
+.lesson-cmds { margin-top:1rem; padding-top:0.75rem; border-top:1px dashed var(--border); }
+.cmds-heading { font-size:0.85rem; color: var(--accent); margin:0 0 0.5rem; font-weight:600; }
+.cmds-list { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.cmds-list li { display:inline-block; }
+.cmds-list code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12.5px; background: var(--quote-bg); color: var(--accent-soft); padding:3px 10px; border-radius:4px; border:1px solid var(--border); white-space:nowrap; }
+.key-points ol { list-style:none; margin:0; padding:0; }
+.key-points li { display:flex; gap:14px; padding:10px 0; border-bottom:1px dashed var(--border); }
+.key-points li:last-child { border-bottom:none; }
+.key-points .ts { color: var(--accent); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:13px; min-width:52px; padding-top:2px; flex-shrink:0; }
+.tags-box { display:flex; flex-wrap:wrap; gap:8px; }
+.tag-chip { background: var(--quote-bg); color: var(--accent-soft); border-radius:999px; padding:4px 12px; font-size:13px; border:1px solid var(--border); }
+.uncertain li, .glossary td { color: var(--accent-soft); }
+table.glossary { width:100%; border-collapse:collapse; font-size:13.5px; }
+table.glossary td, table.glossary th { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; }
+details.raw-appendix { border:1px dashed var(--border); border-radius:8px; padding: 4px 18px; }
+details.raw-appendix summary { cursor:pointer; padding:12px 0; color: var(--muted); font-size:13.5px; user-select:none; }
+details.raw-appendix summary:hover { color: var(--accent); }
+.raw-block { margin: 8px 0 16px; }
+.raw-block .raw-label { font-size:12px; color: var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+.raw-block pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size:13.5px; color: var(--muted); background: var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height: 420px; overflow-y:auto; }
+.raw-block .copy-btn { float:right; background:var(--card); border:1px solid var(--border); border-radius:6px; padding:3px 10px; font-size:12px; color:var(--muted); cursor:pointer; transition:all .15s; margin-top:-2px; }
+.raw-block .copy-btn:hover { color:var(--accent); border-color:var(--accent); background:var(--quote-bg); }
+.raw-block .copy-btn.copied { color:var(--accent-soft); border-color:var(--accent); background:var(--quote-bg); }
+footer { color: var(--muted); font-size:12px; text-align:center; margin-top:32px; padding-top:1.5rem; border-top:1px solid var(--border); }
+footer a { color: var(--accent); }
+@media (max-width: 600px) { h1 { font-size: 22px; } .lesson { padding: 1.25rem; } .lesson h2 { flex-basis: 100%; } }
+
+/* ── Theme toggle ─────────────────────────────────────────────── */
+.theme-toggle-wrap { position:absolute; top:0; right:0; padding:0.5rem; }
+#theme-toggle { background:none; border:1px solid var(--border); border-radius:999px; padding:4px 10px; cursor:pointer; font-size:16px; line-height:1; color:var(--fg); transition:background .15s; }
+#theme-toggle:hover { background:var(--card); }
+header.hero { position:relative; }
+
+</style>
+<div class="wrap" data-field="report">
+  <header class="hero">
+    <div class="theme-toggle-wrap"><button id="theme-toggle" onclick="toggleTheme()" aria-label="切換深淺色模式">🌙</button></div>
+    <div class="eyebrow">YouTube 影片重點整理</div>
+    <h1 data-field="title">pstack：Lauren Tan 的四套 AI 開發工作法</h1>
+    <div class="meta"><span data-field="channel">📺 小牛資訊</span><span data-field="duration">⏱ 2:48</span><span data-field="published_date">🗓 2026-12-31</span><span data-field="original_language">🌐 zh</span><a data-field="source_url" href="https://youtube.com/shorts/hiG6gpMe7gs" target="_blank" rel="noopener">🔗 https://youtube.com/shorts/hiG6gpMe7gs</a></div>
+  </header>
+
+  <section class="intro" data-field="summary"><p>影片以 Lauren Tan 開源的 pstack 為例，介紹如何把 AI 開發拆成任務調度、可重用的工作流、可查驗的交付和防止錯誤重演。影片最後指出，最該優先自動化的不是多寫程式碼，而是事後驗收、修補和清理的時間。</p></section>
+  <section class="lessons" data-field="lessons"><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">01</span><h2 data-field="lesson_title">調度者不寫程式碼</h2><span class="ts-badge" data-field="lesson_timestamp">0:31</span></div><div class="body" data-field="lesson_body"><p>不要把需求、實作、修正與測試全塞進同一個對話。影片中的 Meta 代理只拆解和分派任務，由五個專責代理分別處理使用者回饋、新功能、問題修正、測試驗收及程式碼清理。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">02</span><h2 data-field="lesson_title">把工程經驗做成可重用指令</h2><span class="ts-badge" data-field="lesson_timestamp">1:01</span></div><div class="body" data-field="lesson_body"><p>影片介紹 Setup pstack：分配模型的推理預算，由較強的模型決定架構、較快的模型負責執行。Potato Mode 則要求先找根因，再動程式碼。影片也提到可替代理加上視覺化操作介面的指令，但轉錄無法確認其精確拼法。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">03</span><h2 data-field="lesson_title">用實際操作錄影驗收</h2><span class="ts-badge" data-field="lesson_timestamp">1:27</span></div><div class="body" data-field="lesson_body"><p>AI 說已修好，不表示原本點不動的按鈕已經能用。影片要求改完後啟動應用程式、模擬使用者的點擊操作，並把測試錄影和程式碼一起交付。</p></div></article><article class="lesson" data-field="lesson"><div class="lesson-head"><span class="num">04</span><h2 data-field="lesson_title">別讓錯誤範例變成下一次的答案</h2><span class="ts-badge" data-field="lesson_timestamp">1:49</span></div><div class="body" data-field="lesson_body"><p>影片舉例：一段錯誤的計時器修正，在五週內被 AI 仿寫到 183 處。影片提出三步：刪掉錯誤示範、把可驗證的問題寫成自動檢查規則，再把無法自動檢查的經驗寫進長期記憶。</p><p>影片在結尾補充，即使把部分工作交給 AI 夜間執行，支付和登入等高風險模組仍保留人工審批。</p></div></article></section>
+  
+  
+
+  <section class="key-points" data-field="key_points">
+    <h2>重點時間戳索引</h2>
+    <div class="card"><ol><li data-field="key_point" data-timestamp="0:31"><span class="ts">0:31</span><span class="text" data-field="key_point_text">讓不寫程式碼的 Meta 調度代理拆解任務並分派給五種專責代理。</span></li><li data-field="key_point" data-timestamp="1:01"><span class="ts">1:01</span><span class="text" data-field="key_point_text">把模型分工、先查根因再改碼，以及操作介面等工程經驗包成可重用的指令。</span></li><li data-field="key_point" data-timestamp="1:27"><span class="ts">1:27</span><span class="text" data-field="key_point_text">改完後啟動應用程式，模擬使用者操作，交付測試錄影作為驗收證據。</span></li><li data-field="key_point" data-timestamp="1:49"><span class="ts">1:49</span><span class="text" data-field="key_point_text">清掉錯誤範例，把能自動驗證的問題寫成檢查規則，其餘經驗寫入長期記憶。</span></li><li data-field="key_point" data-timestamp="2:24"><span class="ts">2:24</span><span class="text" data-field="key_point_text">影片稱這套做法讓 AI 能在夜間執行低風險工作；支付與登入等高風險模組仍保留人工審批。</span></li></ol></div>
+  </section>
+
+  <section class="tags" data-field="tags">
+    <h2>關鍵字</h2>
+    <div class="card tags-box"><span class="tag-chip" data-tag="pstack">pstack</span><span class="tag-chip" data-tag="Lauren Tan">Lauren Tan</span><span class="tag-chip" data-tag="AI 開發">AI 開發</span><span class="tag-chip" data-tag="工作流">工作流</span><span class="tag-chip" data-tag="測試驗收">測試驗收</span><span class="tag-chip" data-tag="程式碼品質">程式碼品質</span></div>
+  </section>
+
+  <section class="uncertain" data-field="uncertain_items"><h2>⚠️ 未確認 / 無法核對項目</h2><div class="card"><ul><li>YouTube 未提供可用字幕；時間戳依 Whisper 語音轉錄。指令名稱不等同可直接執行的完整語法。</li></ul></div></section>
+  <section class="glossary" data-field="asr_glossary"><h2>🎙️ ASR 漂字對照表</h2><div class="card"><table class="glossary"><tr data-field="asr_glossary_row"><td data-field="heard">P-Stack</td><td>→</td><td data-field="corrected">pstack（依影片官方描述）</td></tr><tr data-field="asr_glossary_row"><td data-field="heard">MakeBoat UI</td><td>→</td><td data-field="corrected">視覺化操作介面指令；拼法未確認</td></tr></table></div></section>
+  <details class="raw-appendix" data-field="raw_source"><summary>📎 原始內容（查證 / AI 追查用，非閱讀主文，點擊展開）</summary><div class="raw-block" data-field="raw_source_item" data-raw-type="transcript"><div class="raw-label">逐字稿全文<button class="copy-btn" id="raw_transcript_4371052352_srt" onclick="copyRaw(this,'raw_transcript_4371052352_srt')">📋 複製 SRT</button><button class="copy-btn" id="raw_transcript_4371052352_text" onclick="copyRawText(this,'raw_transcript_4371052352_text')">📋 複製純文字</button></div><pre>1
+00:00:00,000 --&gt; 00:00:02,820
+为什么别人用AI写代码能一个人同时维护好几个项目
+
+2
+00:00:02,820 --&gt; 00:00:04,420
+而你开三个窗口就手忙脚乱
+
+3
+00:00:04,420 --&gt; 00:00:06,180
+每天花两小时只会AI
+
+4
+00:00:06,180 --&gt; 00:00:08,240
+却要花三小时帮AI擦屁股
+
+5
+00:00:08,240 --&gt; 00:00:09,520
+2026年12月下旬
+
+6
+00:00:09,520 --&gt; 00:00:12,000
+曾在Meta Netflix担任资深工程师
+
+7
+00:00:12,000 --&gt; 00:00:14,140
+担任React编译器核心成员
+
+8
+00:00:14,140 --&gt; 00:00:16,740
+现任职于Cursor的硅谷大神Lauren Tan
+
+9
+00:00:16,740 --&gt; 00:00:18,740
+也就是圈内熟知的土豆姐
+
+10
+00:00:18,740 --&gt; 00:00:21,900
+直接开源了自己压箱底的工程套件P-Stack
+
+11
+00:00:21,900 --&gt; 00:00:23,700
+整整60个技能模块
+
+12
+00:00:23,700 --&gt; 00:00:25,280
+22套实战工作流
+
+13
+00:00:25,280 --&gt; 00:00:28,180
+把虾写代码彻底改造成了工业级自动化
+
+14
+00:00:28,180 --&gt; 00:00:31,460
+想直接抄作业核心就看他的四套硬核打法
+
+15
+00:00:31,460 --&gt; 00:00:34,620
+第一招给AI招一个绝对不写代码的主管
+
+16
+00:00:34,620 --&gt; 00:00:35,940
+普通人最大的问题
+
+17
+00:00:35,940 --&gt; 00:00:39,160
+就是把需求写代码修漏洞测试
+
+18
+00:00:39,160 --&gt; 00:00:41,020
+全塞进同一个对话窗口
+
+19
+00:00:41,020 --&gt; 00:00:42,040
+上下文一乱
+
+20
+00:00:42,040 --&gt; 00:00:43,400
+AI就开始胡言乱语
+
+21
+00:00:43,400 --&gt; 00:00:46,540
+土豆姐专门建了一个名叫Meta的调度智能体
+
+22
+00:00:46,540 --&gt; 00:00:48,060
+她一行代码都不写
+
+23
+00:00:48,060 --&gt; 00:00:49,560
+只负责拆解任务
+
+24
+00:00:49,560 --&gt; 00:00:51,560
+派活给五个专业子智能体
+
+25
+00:00:51,560 --&gt; 00:00:53,140
+一个专门收用户反馈
+
+26
+00:00:53,140 --&gt; 00:00:54,260
+一个写新功能
+
+27
+00:00:54,260 --&gt; 00:00:55,100
+一个修漏洞
+
+28
+00:00:55,100 --&gt; 00:00:56,280
+一个跑测试验收
+
+29
+00:00:56,280 --&gt; 00:00:58,460
+最后一个专门清理垃圾代码
+
+30
+00:00:58,460 --&gt; 00:01:01,060
+一个人直接带出一支标准研发团队
+
+31
+00:01:01,060 --&gt; 00:01:01,780
+第二招
+
+32
+00:01:01,780 --&gt; 00:01:04,700
+把个人工程经验封装成可复用的命令
+
+33
+00:01:04,700 --&gt; 00:01:06,600
+在开源的P-Stack里
+
+34
+00:01:06,600 --&gt; 00:01:09,420
+最值得优先上手的是三个核心指令
+
+35
+00:01:09,420 --&gt; 00:01:10,840
+用Setup P-Stack
+
+36
+00:01:10,840 --&gt; 00:01:13,040
+自动分配不同模型的推理预算
+
+37
+00:01:13,040 --&gt; 00:01:15,040
+让强模型做架构决策
+
+38
+00:01:15,040 --&gt; 00:01:16,380
+快模型做执行
+
+39
+00:01:16,380 --&gt; 00:01:17,720
+用Potato Mode
+
+40
+00:01:17,720 --&gt; 00:01:20,680
+一键调用整套先深后快的工程工作流
+
+41
+00:01:20,680 --&gt; 00:01:23,080
+强制AI先查根因再动代码
+
+42
+00:01:23,080 --&gt; 00:01:27,180
+用MakeBoat UI直接给自己的智能体套上可视化操作界面
+
+43
+00:01:27,180 --&gt; 00:01:28,020
+第三招
+
+44
+00:01:28,020 --&gt; 00:01:30,100
+强制AI交出验收视频
+
+45
+00:01:30,100 --&gt; 00:01:31,340
+杜绝嘴炮修复
+
+46
+00:01:31,340 --&gt; 00:01:33,180
+玩过AI编程的人都懂
+
+47
+00:01:33,180 --&gt; 00:01:35,320
+AI嘴上说漏洞已彻底修复
+
+48
+00:01:35,320 --&gt; 00:01:37,340
+你一打开页面按钮还是点不动
+
+49
+00:01:37,340 --&gt; 00:01:39,880
+土豆姐的铁绿教证明它真的能跑
+
+50
+00:01:39,880 --&gt; 00:01:41,260
+AI改完代码后
+
+51
+00:01:41,260 --&gt; 00:01:42,800
+必须自己启动应用
+
+52
+00:01:42,800 --&gt; 00:01:44,720
+模拟真实用户点击操作
+
+53
+00:01:44,720 --&gt; 00:01:47,320
+甚至把整个运行测试过程录制下来
+
+54
+00:01:47,320 --&gt; 00:01:49,660
+和代码一起当成验收证据交给你
+
+55
+00:01:49,660 --&gt; 00:01:52,600
+第四招最致命也是最值钱的工程心法
+
+56
+00:01:52,600 --&gt; 00:01:54,380
+斩断烂代码滚雪球
+
+57
+00:01:54,380 --&gt; 00:01:55,880
+它曾踩过一个大坑
+
+58
+00:01:55,880 --&gt; 00:01:58,900
+项目里留了一段写歪的定时器修复方案
+
+59
+00:01:58,900 --&gt; 00:02:00,100
+短短五周内
+
+60
+00:02:00,100 --&gt; 00:02:02,500
+AI就顺着这段烂代码照猫画虎
+
+61
+00:02:02,500 --&gt; 00:02:04,600
+把它复制进了183个地方
+
+62
+00:02:04,600 --&gt; 00:02:05,760
+原因很简单
+
+63
+00:02:05,760 --&gt; 00:02:08,060
+你代码库里留下的每一段烂代码
+
+64
+00:02:08,060 --&gt; 00:02:10,760
+都会成为AI下一次写代码的参考答案
+
+65
+00:02:10,760 --&gt; 00:02:12,340
+所以每次修完问题
+
+66
+00:02:12,340 --&gt; 00:02:14,380
+必须立刻执行三步闭环
+
+67
+00:02:14,380 --&gt; 00:02:14,940
+第一
+
+68
+00:02:14,940 --&gt; 00:02:17,480
+彻底清掉错误的示范代码
+
+69
+00:02:17,480 --&gt; 00:02:20,680
+第二 把踩过的坑写成自动检查规则
+
+70
+00:02:20,680 --&gt; 00:02:24,140
+第三 把无法自动检查的经验写进长期记忆
+
+71
+00:02:24,140 --&gt; 00:02:25,800
+只有把这四步全部跑通
+
+72
+00:02:25,800 --&gt; 00:02:27,800
+它才敢在睡前扔下一句指令
+
+73
+00:02:27,800 --&gt; 00:02:29,080
+让AI通宵干活
+
+74
+00:02:29,080 --&gt; 00:02:30,700
+天亮直接合并代码
+
+75
+00:02:30,700 --&gt; 00:02:34,060
+只对支付 登录等高危模块保留人工审批
+
+76
+00:02:34,060 --&gt; 00:02:36,820
+如果你每天花两小时指挥AI写代码
+
+77
+00:02:36,820 --&gt; 00:02:38,820
+却花三小时帮它擦屁股
+
+78
+00:02:38,820 --&gt; 00:02:40,660
+记住土豆姐最核心的逻辑
+
+79
+00:02:40,660 --&gt; 00:02:42,400
+最该优先自动化的
+
+80
+00:02:42,400 --&gt; 00:02:43,860
+恰恰是后面那三小时
+
+81
+00:02:43,860 --&gt; 00:02:45,460
+你现在用AI写代码
+
+82
+00:02:45,460 --&gt; 00:02:46,860
+最头疼的是哪个环节
+
+83
+00:02:46,860 --&gt; 00:02:47,820
+评论区聊聊
+
+</pre></div></details>
+
+  <footer>
+    <p>來源：<a href="https://youtube.com/shorts/hiG6gpMe7gs" target="_blank" rel="noopener">https://youtube.com/shorts/hiG6gpMe7gs</a></p>
+    <p>本報告由 youtube-content skill 從結構化 JSON 自動渲染，JSON 為唯一資料源。</p>
+  </footer>
+</div>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme-toggle'),s=localStorage.getItem('yt-theme');if(s==='light'){r.classList.add('light');b.textContent='☀️'}else if(!s&&window.matchMedia('(prefers-color-scheme:light)').matches){r.classList.add('light');b.textContent='☀️'}window.toggleTheme=function(){r.classList.toggle('light');var l=r.classList.contains('light');b.textContent=l?'☀️':'🌙';localStorage.setItem('yt-theme',l?'light':'dark')}})()
+
+function copyRaw(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var txt=pre.textContent;navigator.clipboard.writeText(txt).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製 SRT';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+function copyRawText(btn,blockId){var pre=btn.closest('.raw-block').querySelector('pre');if(!pre)return;var lines=pre.textContent.split('\n');var txt='';for(var i=0;i<lines.length;i++){var l=lines[i].trim();if(!/^\d+$/.test(l)&&!/^\d{2}:\d{2}:\d{2},\d{3}\s*-->/.test(l)&&l!==''){txt+=lines[i]+'\n'}}navigator.clipboard.writeText(txt.trim()).then(function(){btn.textContent='✅ 已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent='📋 複製純文字';btn.classList.remove('copied')},2000)}).catch(function(){alert('複製失敗，請手動選取文字後複製')})}
+</script>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Hermes Docs. Powered by AI.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
